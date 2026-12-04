@@ -22,7 +22,7 @@ const FAKE = owned => `window.__iap = { owned: ${owned}, calls: [] }; window.Cap
     await p.click('[data-mode=day]'); await p.waitForTimeout(150); ok(await p.isVisible('#s-day'), '開場動畫不擋點擊（還在播的時候也能按）'); await p.click('#s-day [data-home]');
     await p.waitForTimeout(1900); ok(await p.evaluate(() => !document.querySelector('#splash')), '1.9 秒後開場動畫拿掉');
     ok(await p.evaluate(() => [...document.querySelectorAll('.m-lock')].every(e => e.hidden)) && !(await p.evaluate(() => window.__tt.APP)), '網頁版：沒有鎖、沒有試玩標籤');
-    for (const m of ['match', 'shop']) { await p.click(`[data-mode=${m}]`); await p.waitForTimeout(150); ok(await p.isVisible(`#s-${m}`), `網頁版：${m} 直接玩`); await p.click(`#s-${m} [data-home]`); await p.waitForTimeout(100); }
+    for (const m of ['match', 'order']) { await p.click(`[data-mode=${m}]`); await p.waitForTimeout(150); ok(await p.isVisible(`#s-${m}`), `網頁版：${m} 直接玩`); await p.click(`#s-${m} [data-home]`); await p.waitForTimeout(100); }
     await p.click('#go-set'); ok(await p.isHidden('#set-unlock'), '網頁版：設定沒有「解鎖全部遊戲」');
     await p.locator('#go-about').scrollIntoViewIfNeeded(); await p.click('#go-about'); await p.locator('#about-privacy').scrollIntoViewIfNeeded(); await p.click('#about-privacy'); await p.waitForTimeout(100);
     ok(await p.isVisible('#o-gate') && !/−/.test(await p.textContent('#gate-q')), '隱私權政策：先過簡單的家長關卡');
@@ -57,9 +57,9 @@ const FAKE = owned => `window.__iap = { owned: ${owned}, calls: [] }; window.Cap
   { const p = await open(FAKE(true)); await p.waitForTimeout(400);
     ok(await p.evaluate(() => window.__tt.UL().ok), '商店說買過：打開就自己解鎖');
     await p.click('#go-set'); ok(await p.isVisible('.app-only') && await p.isHidden('#set-unlock'), `設定的家長區：「${await p.textContent('#set-unlockD')}」`); await p.close(); }
-  { const p = await open(FAKE(false) + ` localStorage.setItem('tick-town-unlock', JSON.stringify({ ok: false, trial: { match: 3, shop: 3, versus: 3 } }));`); await p.waitForTimeout(300);
+  { const p = await open(FAKE(false) + ` localStorage.setItem('tick-town-unlock', JSON.stringify({ ok: false, trial: { match: 3, order: 3, versus: 3 } }));`); await p.waitForTimeout(300);
     const ids = await p.evaluate(() => { const r = new Set(); for (let i = 0; i < 40; i++) { const d = window.__tt.DB(); d.daily = { tasks: [], date: '' }; window.__tt.Quest.ensure(); window.__tt.DB().daily.tasks.forEach(t => r.add(t.id)); } return [...r]; });
-    ok(!ids.some(i => ['match', 'shop', 'vs'].includes(i)), `試玩都用完：每日任務不出配對、修鐘店、雙人（${ids.join(' ')}）`);
+    ok(!ids.some(i => ['match', 'order', 'vs'].includes(i)), `試玩都用完：每日任務不出配對、誰先誰後、雙人（${ids.join(' ')}）`);
     await p.click('#go-set'); await p.click('#set-unlock'); await p.waitForTimeout(100); ok(await p.isVisible('#o-gate'), '設定「解鎖全部遊戲」→ 家長關卡'); await solve(p); await p.waitForTimeout(200);
     await p.click('#buy-restore'); await p.waitForTimeout(300); ok(/沒有找到/.test(await p.textContent('#buy-msg')), `恢復購買（沒買過）：「${await p.textContent('#buy-msg')}」`);
     ok(p.errs.length === 0, `無錯誤 ${p.errs.join(' | ')}`); await p.close(); }
