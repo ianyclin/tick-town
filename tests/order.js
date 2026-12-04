@@ -44,6 +44,7 @@ const URL = process.env.TT_URL || 'http://localhost:8124/index.html';
     const inView = sel => p.evaluate(sel => [...document.querySelectorAll(sel)].every(e => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; }), sel);
     ok((await p.$$('#ogrid .ocard')).length === 4 && await inView('#ogrid .ocard'), `${tag} 4 張卡都在畫面內`);
     ok(await p.evaluate(() => document.querySelectorAll('#ogrid .ocard svg').length >= 2), `${tag} 至少兩張是指針鐘`);
+    ok(await p.evaluate(() => { const T = window.__tt, c = {}; for (let i = 0; i < 100; i++) { T.Order.start(); T.Order.s().q.cards.forEach(x => c[x.r] = Math.max(c[x.r] || 0, T.Order.s().q.cards.filter(y => y.r === x.r).length)); } T.Order.start(); return Object.values(c).every(n => n <= 2); }), `${tag} 同一種樣子（指針、數字、文字）最多兩張`);
     if (level === 3) ok(await p.evaluate(() => [...document.querySelectorAll('#ogrid .ocard')].filter(c => c.querySelector('svg')).every(c => c.querySelector('.oper') && c.querySelector('.oper').textContent.length > 0)), `${tag} 等級 3 的指針鐘下面寫時段`);
     ok(await p.evaluate(() => [...document.querySelectorAll('#ogrid .ocard .wd, #ogrid .ocard .dg')].every(e => e.scrollWidth <= e.parentElement.clientWidth + 1)), `${tag} 卡上的字沒有跑出卡片`);
     if (SHOT) { await p.waitForTimeout(2000); await p.screenshot({ path: `${SHOT}/order-${lang}.png` }); }

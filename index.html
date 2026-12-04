@@ -2021,10 +2021,10 @@ const Order = (() => {
     }
     return out;
   }
-  // 卡片的樣子：前兩個（容易搞混的那一對）一定是指針鐘，另外兩張隨機。英文的文字跟數字差不多，只有整點半點才用；西班牙文加 15 分；等級 3 的英文不用文字（說不出上下午）
+  // 卡片的樣子：前兩個（容易搞混的那一對）一定是指針鐘，另外兩張是數字或文字（同一種最多兩張）。英文的文字跟數字差不多，只有整點半點才用；西班牙文加 15 分；等級 3 的英文不用文字（說不出上下午）
   function reps(ts) {
     const L = DB.set.level;
-    return ts.map((t, i) => { if (i < 2) return 'a'; const m = t % 60, r = ['a', 'd']; if (LANG === 'en' ? (L !== 3 && m % 30 === 0) : LANG === 'es' ? m % 15 === 0 : true) r.push('w'); return r[rnd(0, r.length - 1)]; });
+    return ts.map((t, i) => { if (i < 2) return 'a'; const m = t % 60, r = ['d'];   /* 指針鐘已經有兩張了：同一種樣子最多兩張 */ if (LANG === 'en' ? (L !== 3 && m % 30 === 0) : LANG === 'es' ? m % 15 === 0 : true) r.push('w'); return r[rnd(0, r.length - 1)]; });
   }
   const say = t => { const w = timeWords(t); return DB.set.level !== 3 ? w.main : LANG === 'en' ? `${w.digital} ${w.ampm}` : timePhrase(w); };
   function face(t, r) {
