@@ -55,8 +55,8 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
     await solve(p); await p.waitForTimeout(200); d = await db(); ok(d.pet.released.length === 1 && d.pet.kind === 'bear' && d.daily.badges === 15, `${lang} 刪掉一隻夥伴，徽章留著`);
     await p.click('#pdel-list [data-i="0"]'); await solve(p); await p.waitForTimeout(200); d = await db(); ok(d.pet.kind === '' && d.pet.acorn === 325, `${lang} 刪掉現在的寵物，橡果留著`);
     // 每日任務拿到徽章剛好解鎖配件 → 提示
-    await p.evaluate(TODAY => { localStorage.setItem('tick-town-v1', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('tick-town-v1')), { daily: { badges: 19, date: TODAY, tasks: ['read', 'set', 'shop'].map(id => ({ id, n: 2, p: 0, done: false })) } }))); }, today()); await p.reload(); await p.waitForTimeout(400);
-    await p.evaluate(() => { for (const id of ['read', 'set', 'shop']) { window.__tt.Quest.add(id); window.__tt.Quest.add(id); } }); await p.waitForTimeout(3200);
+    await p.evaluate(TODAY => { localStorage.setItem('tick-town-v1', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('tick-town-v1')), { daily: { badges: 19, date: TODAY, tasks: ['read', 'set', 'order'].map(id => ({ id, n: 2, p: 0, done: false })) } }))); }, today()); await p.reload(); await p.waitForTimeout(400);
+    await p.evaluate(() => { for (const id of ['read', 'set', 'order']) { window.__tt.Quest.add(id); window.__tt.Quest.add(id); } }); await p.waitForTimeout(3200);
     d = await db(); ok(d.daily.badges === 20 && /披風|cape|망토/i.test(await p.textContent('#toast')), `${lang} 每日任務拿到第 20 個徽章就說新配件：${await p.textContent('#toast')}`);
     ok(errs.length === 0, `${lang} 無錯誤 ${errs.join(' | ')}`); await p.context().close();
   }
