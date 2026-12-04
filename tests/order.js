@@ -46,7 +46,7 @@ const URL = process.env.TT_URL || 'http://localhost:8124/index.html';
     ok(await p.evaluate(() => document.querySelectorAll('#ogrid .ocard svg').length >= 2), `${tag} 至少兩張是指針鐘`);
     if (level === 3) ok(await p.evaluate(() => [...document.querySelectorAll('#ogrid .ocard')].filter(c => c.querySelector('svg')).every(c => c.querySelector('.oper') && c.querySelector('.oper').textContent.length > 0)), `${tag} 等級 3 的指針鐘下面寫時段`);
     ok(await p.evaluate(() => [...document.querySelectorAll('#ogrid .ocard .wd, #ogrid .ocard .dg')].every(e => e.scrollWidth <= e.parentElement.clientWidth + 1)), `${tag} 卡上的字沒有跑出卡片`);
-    if (SHOT) await p.screenshot({ path: `${SHOT}/order-${lang}.png` });
+    if (SHOT) { await p.waitForTimeout(2000); await p.screenshot({ path: `${SHOT}/order-${lang}.png` }); }
     const cards = () => p.evaluate(() => window.__tt.Order.s().q.cards.map(c => c.t));
     let ts = await cards(), sorted = ts.slice().sort((a, b) => a - b);
     // 點錯：說那張是幾點、不會變綠；同一步錯兩次，最早那張發亮

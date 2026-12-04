@@ -22,7 +22,7 @@ const URL = process.env.TT_URL || 'http://localhost:8124/index.html';
     await p.click('[data-game=quick]'); await p.click('[data-opp=cpu]'); await p.click('#vs-start'); await p.waitForTimeout(400);
     ok(await inView('#v-optsA .opt') && await p.isHidden('#v-optsB'), `${tag} 快問快答：下面三張答案卡在畫面內，機器人那邊沒有`);
     ok(await p.evaluate(() => (document.querySelector('#clockA').getBoundingClientRect().bottom <= document.querySelector('#v-optsA').getBoundingClientRect().top + 1)), `${tag} 鐘沒有蓋到答案卡`);
-    if (SHOT) await p.screenshot({ path: `${SHOT}/vs-quick-${lang}.png` });
+    if (SHOT) { await p.waitForTimeout(2000); await p.screenshot({ path: `${SHOT}/vs-quick-${lang}.png` }); }
     await p.click('#v-optsA .opt:not([data-t=ok])'); await p.waitForTimeout(100);
     ok(await p.evaluate(() => document.querySelector('#v-optsA').classList.contains('lock')), `${tag} 點錯：停一下`);
     await p.click('#v-optsA .opt[data-t=ok]', { force: true }); await p.waitForTimeout(100);

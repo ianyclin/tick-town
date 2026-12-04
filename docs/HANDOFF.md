@@ -1,17 +1,17 @@
-# 交接（2026-11-27）
+# 交接（2026-12-04）
 
 給接手的 session：先讀 `CLAUDE.md`（架構與慣例）、`ROADMAP.md`（待辦），再看這份（現在做到哪、下一步）。Ian 不是工程師，回報用繁體中文（台灣用語）、白話、說清楚每一步會造成什麼。
 
 ## 現況一句話
 
-遊戲 1.0 做完、上線在網站；iOS 版 build 3 已在 TestFlight；App Store Connect 的「App 資訊」「App 隱私權」「價格與供應狀況」都填好了，**正在填版本頁（1.0 準備提交），還沒送審**。
+遊戲 1.0 做完、上線在網站；iOS 版 build 3 已在 TestFlight；App Store Connect 的「App 資訊」「App 隱私權」「價格與供應狀況」都填好了，**正在填版本頁（1.0 準備提交），還沒送審**。2026-12-04 Ian 決定送審前先換玩法（拿掉修鐘店、加誰先誰後、兩個人一起改成三個小遊戲、加「還要等多久」），所以要上傳 **build 4**，版本頁的描述、截圖（7 張）、內購說明都要換新的（`docs/store-listing.md`、`store/screenshots/`）。
 
 ## 程式與網站
 
 - 單檔 `index.html`，**main 就是正式版**：推到 main → Cloudflare Pages 自動部署 `https://tick-town.sanbaofang.com`（GitHub Pages 也還開著）。
 - Ian 的長期指示：**測試全過就直接上線**（merge 到 main、push），做到最後不用一直問。
 - 開發分支 `claude/pet-fix` 已全部併進 main（最後是 017762a）。新工作開新的 `claude/<主題>` 分支，commit 訊息繁體中文一句話。
-- 測試：22 組 Playwright（`tests/*.js`，清單見 `CLAUDE.md`；`petcare` 是寵物照顧那一組），全部跑一次約 20 分鐘，最後一次全過是 build 3 那一版。跑法：本機 `python3 -m http.server 8124`，`NODE_PATH=/opt/node-tools/node_modules:$(npm root -g) node tests/<名字>.js`。
+- 測試：23 組 Playwright（`tests/*.js`，清單見 `CLAUDE.md`；`petcare` 是寵物照顧那一組），全部跑一次約 20 分鐘，最後一次全過是 build 3 那一版。跑法：本機 `python3 -m http.server 8124`，`NODE_PATH=/opt/node-tools/node_modules:$(npm root -g) node tests/<名字>.js`。
 - 改了介面文字要重切字型：`python3 -I tools/make-fonts.py <放 Google Fonts ttf 的資料夾>`。
 
 ## iOS／App Store Connect 進度
@@ -43,7 +43,7 @@
 - 撞名的經驗：「Tick-Tock Town: Telling Time／Clock Practice／Turtle & Bunny」、日文「チクタクタウン：…」、「カメとウサギ：とけいの よみかた」都被說已被使用。同一個頁面只要一個語言有錯，整頁都存不進去，先移除那個語言再存。韓文、英國版第一個候選名稱就成功（如果 Ian 其實用了備用名稱，要改 `store/listing.json`）。
 - **遊戲裡的英、日、韓、西文標題還是「Tick-Tock Town／チクタクタウン／째깍 마을／Pueblo Tictac」**，跟商店名稱不一樣。要不要把遊戲裡的標題也改成跟商店一致，**還沒決定**（Claude 提過全改成「龜兔」系列，Ian 還沒說好）。
 - 副標題已改成凸顯特色（烏龜兔子指針、錯哪裡練哪裡），各語言在 `store/listing.json`。
-- 每次再上傳要把 `ios/App/App.xcodeproj/project.pbxproj` 的 `CURRENT_PROJECT_VERSION` 加一（現在是 3），commit 進 main，再請本機 session 上傳。
+- 每次再上傳要把 `ios/App/App.xcodeproj/project.pbxproj` 的 `CURRENT_PROJECT_VERSION` 加一（現在是 4），commit 進 main，再請本機 session 上傳。
 
 ## 送審後
 
