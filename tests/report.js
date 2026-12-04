@@ -1,5 +1,5 @@
 // 家長報告：答題會記到每天的紀錄、報告列出最常搞混的錯法和建議、沒有紀錄時的說明、壞掉的紀錄會修好、只留 28 天、
-// 五種語言都放得下、關掉回設定；介紹九九流星隊的卡要過家長關卡才打開
+// 五種語言都放得下、關掉回設定；設定頁的九九流星隊介紹卡要過家長關卡才打開（App 開 App Store）
 const { chromium } = require('playwright');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const URL = 'http://localhost:8124/index.html';
@@ -40,14 +40,16 @@ const KEY = `(i => { const d = new Date(); d.setDate(d.getDate() - i); return d.
     ok(await p.$$eval('.rep-err .pc svg', e => e.length) === 3, '每一種旁邊有一座小鐘');
     ok(/144/.test(await p.textContent('#rep-body')), '有星圖的統計');
     const fit = await p.evaluate(() => { const r = document.querySelector('#o-report .card').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }); ok(fit, '報告卡在畫面內（內容多的時候卡片裡面捲動）');
-    // 介紹九九流星隊：要過家長關卡
-    await p.evaluate(() => document.querySelector('#o-report [data-promo]').scrollIntoView()); ok(await p.evaluate(() => { const i = document.querySelector('#o-report .promo img'); return i.complete && i.naturalWidth > 0; }), '九九流星隊的圖示載得出來');
-    await p.click('#o-report [data-promo]'); await p.waitForTimeout(200); ok(await p.isVisible('#o-gate') && !(await p.evaluate(() => window.__opened)), '按「去看看」先出家長關卡，還沒打開網頁');
-    const q = await p.textContent('#gate-q'), m = q.match(/(\d+)\s*\+\s*(\d+)\s*×\s*(\d+)/), ans = String(+m[1] + m[2] * m[3]);
-    for (const ch of ans) await p.click(`#gate-keys [data-k="${ch}"]`); await p.waitForTimeout(300);
-    ok(/jiujiu\.sanbaofang\.com/.test(await p.evaluate(() => window.__opened || '')), `算對才打開 ${await p.evaluate(() => window.__opened)}`);
+    ok((await p.$$('#o-report .promo')).length === 0, '報告裡不再放九九流星隊的介紹（移到設定頁）');
     await p.click('#rep-close'); ok(await p.isHidden('#o-report') && await p.isVisible('#o-set'), '關掉回到設定');
     await p.click('#go-report'); await p.keyboard.press('Escape'); ok(await p.isHidden('#o-report') && await p.isVisible('#o-set'), 'Esc 也回到設定');
+    ok(p.errs.length === 0, `無錯誤 ${p.errs.join(' | ')}`); await p.close(); }
+  // 介紹九九流星隊：在設定頁家長區最下面，要過家長關卡；網頁版開九九的網頁版
+  { const p = await open(`key => (${BASE})`); await p.click('#go-set'); await p.waitForTimeout(200);
+    await p.evaluate(() => document.querySelector('#o-set [data-promo]').scrollIntoView()); ok(await p.evaluate(() => { const i = document.querySelector('#o-set .promo img'); return i.complete && i.naturalWidth > 0; }), '設定頁有九九流星隊的介紹，圖示載得出來');
+    await p.click('#o-set [data-promo]'); await p.waitForTimeout(200); ok(await p.isVisible('#o-gate') && !(await p.evaluate(() => window.__opened)), '按「去看看」先出家長關卡，還沒打開網頁');
+    { const q = await p.textContent('#gate-q'), m = q.match(/(\d+)\s*\+\s*(\d+)\s*×\s*(\d+)/); for (const ch of String(+m[1] + m[2] * m[3])) await p.click(`#gate-keys [data-k="${ch}"]`); await p.waitForTimeout(300); }
+    ok(/jiujiu\.sanbaofang\.com/.test(await p.evaluate(() => window.__opened || '')), `網頁版算對才打開九九的網頁版 ${await p.evaluate(() => window.__opened)}`);
     ok(p.errs.length === 0, `無錯誤 ${p.errs.join(' | ')}`); await p.close(); }
   // 沒有紀錄：說明怎麼開始；舊存檔（沒有每天的紀錄、只有權重）也列得出最常搞混的
   { const p = await open(`key => (${BASE})`); await p.click('#go-set'); await p.click('#go-report'); await p.waitForTimeout(200);
@@ -76,13 +78,16 @@ const KEY = `(i => { const d = new Date(); d.setDate(d.getDate() - i); return d.
     ok(await p.isVisible('#o-buy') && /學習報告/.test(await p.textContent('#buy-list')), '過關才到購買卡，上面寫了會多學習報告的完整內容');
     await p.click('#buy-go'); await p.waitForTimeout(600); const t2 = await p.textContent('#rep-body');
     ok((await p.$$('.rep-err[data-err] p')).length === 9 && /7:50/.test(t2) && (await p.$$('#rep-unlock')).length === 0, '買了以後報告馬上出現例子和建議');
+    await p.click('#buy-close'); await p.click('#rep-close'); await p.evaluate(() => { window.open = u => { window.__opened = u; return null; }; document.querySelector('#o-set [data-promo]').scrollIntoView(); }); await p.click('#o-set [data-promo]'); await p.waitForTimeout(200);
+    { const q = await p.textContent('#gate-q'), m = q.match(/(\d+)\s*\+\s*(\d+)\s*×\s*(\d+)/); for (const ch of String(+m[1] + m[2] * m[3])) await p.click(`#gate-keys [data-k="${ch}"]`); await p.waitForTimeout(300); }
+    ok(await p.evaluate(() => window.__opened) === 'https://apps.apple.com/app/id6833805364', `iPhone App 的介紹卡開 App Store 頁 ${await p.evaluate(() => window.__opened)}`);
     ok(p.errs.length === 0, `App 無錯誤 ${p.errs.join(' | ')}`); await p.close(); }
   // 五種語言 × 小螢幕：報告卡在畫面內、字沒有跑出卡片、沒有漏翻（看得到 key 的名字就是漏了）
   for (const lang of ['zh-Hant', 'en', 'ja', 'ko', 'es']) for (const [w, h] of [[320, 568], [820, 1180]]) {
     const p = await open(SEED.replace(`lang: 'zh-Hant'`, `lang: '${lang}'`), { width: w, height: h }); await p.click('#go-set'); await p.click('#go-report'); await p.waitForTimeout(300);
     const r = await p.evaluate(() => { const c = document.querySelector('#o-report .card'), cr = c.getBoundingClientRect(); const over = [...c.querySelectorAll('*')].filter(e => { const x = e.getBoundingClientRect(); return x.width && (x.left < cr.left - 1 || x.right > cr.right + 1); }).length; return { fit: cr.top >= 0 && cr.bottom <= innerHeight && cr.right <= innerWidth, over, sw: c.scrollWidth - c.clientWidth, txt: c.innerText }; });
     ok(r.fit && r.over === 0 && r.sw <= 0, `${lang} ${w}x${h} 報告卡在畫面內、沒有東西跑出卡片（超出 ${r.over} 個、橫向多 ${r.sw}px）`);
-    ok(!/rep\.|promo\.|err\./.test(r.txt) && r.txt.length > 300, `${lang} ${w}x${h} 沒有漏翻`);
+    ok(!/rep\.|err\./.test(r.txt) && r.txt.length > 300, `${lang} ${w}x${h} 沒有漏翻`);
     if (w === 320) { await p.click('#rep-close'); await p.click('#go-about'); await p.waitForTimeout(200); ok(await p.evaluate(() => { const e = document.querySelector('#o-about .promo'); const c = document.querySelector('#o-about .card').getBoundingClientRect(), r = e.getBoundingClientRect(); return r.left >= c.left && r.right <= c.right && !!e.querySelector('b').textContent; }), `${lang} 關於頁也有介紹卡，沒有跑出卡片`); }
     ok(p.errs.length === 0, `${lang} ${w}x${h} 無錯誤 ${p.errs.join(' | ')}`); await p.close();
   }

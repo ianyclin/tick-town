@@ -383,9 +383,10 @@ h1{color:#fff;text-shadow:0 2px 0 #e58aa2,0 4px 0 rgba(150,70,95,.35),0 6px 10px
 .rep-head b{font-size:16px;line-height:1.3;display:block}.rep-head b::first-letter{text-transform:uppercase}.rep-head small{font-size:12px;color:#c0392b;font-weight:700}
 .rep-err p i{font-style:normal;font-weight:900;color:#245f9e;margin-right:6px;font-size:12px;background:#dcecff;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .rep-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#f3e3d2;box-shadow:var(--clay-in)}.rep-bar i{display:block}.rep-bar .s{background:#ffd84a}.rep-bar .l{background:#ffc070}.rep-bar .w{background:#ff9d8f}
-.promo{display:flex;align-items:center;gap:10px;background:var(--pan);box-shadow:var(--clay-s);border-radius:18px;padding:10px 12px;text-align:left}
+.promo{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--pan);box-shadow:var(--clay-s);border-radius:18px;padding:10px 12px;text-align:left}
 .promo img{width:56px;height:56px;border-radius:13px;flex:none;box-shadow:0 3px 6px rgba(110,70,60,.25)}
-.promo div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.promo small{font-size:12px;color:var(--muted);font-weight:700}.promo b{font-size:17px}.promo span{font-size:13px;color:var(--muted)}
+@media (max-width:420px){.promo{grid-template-columns:56px minmax(0,1fr)}.promo .setbtn{grid-column:1/-1;justify-self:end}}   /* 窄手機：按鈕放到下一行，名字和介紹才不會擠成一字一行 */
+.promo div{min-width:0;display:flex;flex-direction:column;line-height:1.3}.promo small{font-size:12px;color:var(--muted);font-weight:700}.promo b{font-size:17px}.promo span{font-size:13px;color:var(--muted)}
 #pet-show,#pet-pick{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}   /* 寵物頁：蛋、名字、進度條、餵食鈕都置中 */
 .pet-nm{display:flex;align-items:center;justify-content:center;gap:8px}.pet-nm .link-btn{min-height:44px;padding:0 14px;font-size:14px;color:var(--ink);text-shadow:none}
 .pname-egg{width:120px;height:120px;margin:0 auto}.pname-egg svg{width:100%;height:100%;overflow:visible}
@@ -636,6 +637,7 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
     <div class="row"><span class="lab"><span data-t="set.backup"></span><small class="sub" data-t="set.backupD"></small></span><button class="setbtn" type="button" id="go-backup" data-t="set.backupGo"></button></div>
     <div class="row"><span class="lab" id="set-resetP"></span><button class="danger" type="button" id="set-reset" data-t="set.reset"></button></div>
     <div class="row"><span class="lab"><span data-t="set.del"></span><small class="sub" id="set-delD"></small></span><button class="danger" type="button" id="set-del" data-t="set.delGo"></button></div>
+    <div class="promo"><img src="assets/promo/jiujiu.webp" alt=""><div><small data-t="promo.t"></small><b data-t="promo.name"></b><span data-t="promo.d"></span></div><button class="setbtn" type="button" data-promo="jiujiu" data-t="promo.go"></button></div>
     <div class="legal" data-t="legal"></div>
   </div>
 </div>
@@ -698,7 +700,6 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
   <div class="card report">
     <div class="hhead"><h3 id="rep-title"></h3><button class="xbtn" type="button" id="rep-close" data-ta="close" data-ic="close"></button></div>
     <div id="rep-body" class="btn-col"></div>
-    <div class="promo"><img src="assets/promo/jiujiu.webp" alt=""><div><small data-t="promo.t"></small><b data-t="promo.name"></b><span data-t="promo.d"></span></div><button class="setbtn" type="button" data-promo="jiujiu" data-t="promo.go"></button></div>
     <p class="legal" data-t="rep.note"></p>
   </div>
 </div>
@@ -2522,7 +2523,7 @@ const Versus = (() => {
 // ---------- 家長報告（設定的家長區）：這 7 天練了多少、最常搞混的是哪幾種錯（每一種附例子、遊戲裡怎麼練、在家怎麼練）、星圖點亮多少。只看這台裝置的紀錄
 const REP_ERRS = ['hourLate', 'minIndex', 'handSwap', 'halfHour', 'minOne', 'carry', 'ampm', 'read12'];   // 報告會講的錯法（差一格、小時看錯、判不出來的不講，沒有具體的建議）
 const REP_EX = { hourLate: [7, 50], minIndex: [7, 20], handSwap: [3, 40], halfHour: [6, 30], minOne: [4, 23], carry: [2, 50], ampm: [15, 20], read12: [12, 30] };   // 每種錯法旁邊那座小鐘的時刻
-const JIUJIU_URL = 'https://jiujiu.sanbaofang.com/';   // 九九流星隊（同一位作者）；打開前要過家長關卡；名字和一句話用 App Store 上各語言的名稱和副標題（九九 repo 的 store/listing.json）
+const JIUJIU_URL = IOS ? 'https://apps.apple.com/app/id6833805364' : 'https://jiujiu.sanbaofang.com/';   // 九九流星隊（同一位作者）：iPhone／iPad 的 App 開 App Store 頁，網頁版開九九的網頁版（任何裝置都能玩）；打開前要過家長關卡；名字和一句話用 App Store 上各語言的名稱和副標題（九九 repo 的 store/listing.json）
 const Report = (() => {
   function data(now = new Date()) {
     const key = i => { const d = new Date(now); d.setDate(d.getDate() - i); return dayKey(d); };
