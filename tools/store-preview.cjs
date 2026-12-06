@@ -31,11 +31,13 @@ const audioTap = () => {
   };
 };
 // 開一個會錄影的頁面：Chrome 的畫面串流（CDP screencast）收原解析度的 JPEG
-async function rec(browser, lang, name) {
+// music：各段只錄音效（music 關），音樂另外錄一整條（bed）墊在底下，段落切換時音樂才不會斷掉重來
+async function rec(browser, lang, name, music = false) {
   const ctx = await browser.newContext({ viewport: { width: DEV.w, height: DEV.h }, deviceScaleFactor: DEV.s, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.addInitScript(audioTap);
-  await page.addInitScript(`if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('tick-town-v1', ${JSON.stringify(SAVE(lang, true))}); }`);
+  const save = JSON.parse(SAVE(lang, true)); save.set.music = music;
+  await page.addInitScript(`if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('tick-town-v1', ${JSON.stringify(JSON.stringify(save))}); }`);
   await page.goto(URL); await wait(2300);
   await page.mouse.click(5, DEV.h - 5);   // 碰一下才會出聲（瀏覽器規定）；點在草地角落，不會按到東西
   const dir = fs.mkdtempSync(path.join(tmp, name + '-')), frames = [], t0 = Date.now() / 1000;
@@ -143,10 +145,15 @@ async function capPng(browser, lang, text, f) {
           '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', '-t', String(d), outp]);
         parts.push(outp); console.log(' ', lang, k, aud ? 'audio' : 'no audio');
       }
+      // 一整條音樂：進小鎮的一天（遊戲中的音樂）不動，錄 total + 2 秒
+      const total = plan.reduce((a, [k]) => a + SEC[k], 0);
+      const br = await rec(browser, lang, 'bed', true); await br.page.click('[data-mode=day]'); const bs = br.t() + 0.6; await wait((total + 2) * 1000);
+      const bed = (await done(br)).aud; if (!bed) console.error('  沒錄到音樂', lang);
       const list = path.join(tmp, `${lang}.txt`); fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
       const dir = path.join(root, 'store', 'preview', lang); fs.mkdirSync(dir, { recursive: true });
       const out = path.join(dir, 'preview-886x1920.mp4');
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-af', 'loudnorm=I=-16:TP=-1.5',
+      const mix = bed ? ['-i', bed.file, '-filter_complex', `[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start=${Math.max(0, bs - bed.off)}:duration=${total},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=${total - 1.5}:d=1.5[m];[0:a][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5[a]`, '-map', '0:v', '-map', '[a]'] : ['-af', 'loudnorm=I=-16:TP=-1.5'];
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, ...mix,
         '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-b:v', '11M', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', out]);
       console.log(lang, out);
     }
