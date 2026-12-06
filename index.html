@@ -475,8 +475,10 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
 @media (max-height:640px){.task .say{font-size:17px}.bubble{font-size:17px}.words{font-size:18px}.scene{font-size:17px}}
 @media (min-width:700px) and (min-height:700px){.mode{font-size:18px}.task .say{font-size:22px}.bubble{font-size:21px}}
 /* 寵物改名：名字旁邊一顆筆（Ian 2026-12-06：比「改名字」字樣省地方），字留在 aria-label */
-.pen-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--pan);box-shadow:var(--clay-s);cursor:pointer}
-.pen-btn .ic{width:26px;height:26px}.pen-btn:active{transform:translateY(2px)}
+/* 看起來小（30px 圓），點得到的範圍還是 44px */
+.pen-btn{flex:none;position:relative;width:44px;height:44px;margin:0 -6px;border:0;padding:0;display:grid;place-items:center;background:none;cursor:pointer}
+.pen-btn::before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--pan);box-shadow:var(--clay-s)}
+.pen-btn .ic{position:relative;width:18px;height:18px}.pen-btn:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
