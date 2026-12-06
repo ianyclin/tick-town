@@ -4,7 +4,7 @@
 
 ## 現況一句話
 
-遊戲 1.0 做完、上線在網站；iOS 版 build 3 已在 TestFlight；App Store Connect 的「App 資訊」「App 隱私權」「價格與供應狀況」都填好了，**正在填版本頁（1.0 準備提交），還沒送審**。2026-12-04 Ian 決定送審前先換玩法（拿掉修鐘店、加誰先誰後、兩個人一起改成三個小遊戲、加「還要等多久」），所以要上傳 **build 4**，版本頁的描述、截圖（7 張）、內購說明都要換新的（`docs/store-listing.md`、`store/screenshots/`）。
+遊戲 1.0 做完、上線在網站；iOS 版 build 3 已在 TestFlight；App Store Connect 的「App 資訊」「App 隱私權」「價格與供應狀況」都填好了，**正在填版本頁（1.0 準備提交），還沒送審**。2026-12-04 Ian 決定送審前先換玩法（拿掉修鐘店、加誰先誰後、兩個人一起改成三個小遊戲、加「還要等多久」），所以要上傳 **build 5**，版本頁的描述、截圖（7 張）、內購說明都要換新的（`docs/store-listing.md`、`store/screenshots/`）。
 
 ## 程式與網站
 
