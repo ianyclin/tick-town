@@ -17,10 +17,12 @@ const SHOT = process.argv[2];
     ok(await p.isVisible('#o-pname') && /小松|Nutty|リスリス|다래|Nuez/.test(await p.inputValue('#pname-in')) && (await p.$$('#pname-sug button')).length === 4, `${lang} 選了蛋先取名字，預設帶入建議的名字`);
     await p.click('#pname-ok'); await p.waitForTimeout(200);
     ok(await p.isVisible('#pet-show') && /小松|Nutty|リスリス|다래|Nuez/.test(await p.textContent('#pet-name')), `${lang} 選了松鼠：${(await p.textContent('#pet-name')).trim()}`);
-    await p.click('#pet-feed'); await p.waitForTimeout(100); let d = await db(); ok(d.pet.fed === 10 && d.pet.acorn === 15, `${lang} 餵一次 fed=10 acorn=15`);
-    await p.click('#pet-feed'); await p.waitForTimeout(100); ok(await p.isDisabled('#pet-feed') && /5/.test(await p.textContent('#pet-feed')), `${lang} 橡果不夠按不下：${await p.textContent('#pet-feed')}`);
-    await p.evaluate(() => { window.__tt.Pet.earn(100); window.__tt.Pet.render(); }); await p.click('#pet-feed'); await p.waitForTimeout(500);
-    d = await db(); ok(d.pet.fed === 30 && /幼體|Baby|あかちゃん|아기|Bebé/.test(await p.textContent('#pet-name')) && await p.isVisible('#toast'), `${lang} 餵到 30 升幼體：${await p.textContent('#toast')}`);
+    ok(!(await p.$('#pet-feed')), `${lang} 沒有「餵橡果」鈕（照顧就會長大）`);
+    await p.click('[data-care=cookie]'); await p.waitForTimeout(700); let d = await db(); ok(d.pet.fed === 10 && d.pet.acorn === 15, `${lang} 買餅乾：長大 10、橡果 -10`);
+    await p.click('[data-care=cookie]'); await p.waitForTimeout(700); d = await db(); ok(d.pet.fed === 20 && d.pet.acorn === 5, `${lang} 再買一次`);
+    await p.click('[data-care=cookie]', { force: true }); await p.waitForTimeout(700); d = await db(); ok(d.pet.fed === 20 && /5/.test(await p.textContent('#toast')), `${lang} 橡果不夠：${await p.textContent('#toast')}`);
+    await p.evaluate(() => { window.__tt.Pet.earn(100); window.__tt.Pet.render(); }); await p.click('[data-care=cookie]'); await p.waitForTimeout(1800);
+    d = await db(); ok(d.pet.fed === 30 && /幼體|Baby|あかちゃん|아기|Bebé/.test(await p.textContent('#pet-name')) && await p.isVisible('#toast'), `${lang} 長到 30 升幼體：${await p.textContent('#toast')}`);
     // 配件：徽章 5 → 蝴蝶結、圍巾、墨鏡可戴，帽子不行
     await p.click('[data-gear=glasses]'); await p.waitForTimeout(100); d = await db(); ok(d.pet.wear.face === 'glasses' && /data-g="glasses"/.test(await p.innerHTML('#pet-stage')), `${lang} 戴墨鏡`);
     await p.click('[data-gear=hat]', { force: true }); await p.waitForTimeout(100); d = await db(); ok(d.pet.wear.head === '' && /1/.test(await p.textContent('#toast')), `${lang} 帽子還差 1 個徽章：${await p.textContent('#toast')}`);
