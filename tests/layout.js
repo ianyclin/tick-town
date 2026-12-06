@@ -1,10 +1,11 @@
 // 版面：各尺寸讀鐘鍵盤在畫面內、首次開啟模式鈕在畫面內、雙人把手與返回鈕、toast 位置
+// iPhone Duo（Apple 公布的 Safari 內尺寸）：外螢幕 382×580、並排兩個視窗 385×571、內螢幕直拿 669×867、橫拿 951×585；466×678 是九九截圖用的大小
 const { chromium } = require('playwright');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const SHOT = process.argv[2];
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
-  for (const [w, h] of [[320, 568], [360, 640], [375, 667], [390, 844], [414, 736], [466, 678], [626, 890], [820, 1180], [1024, 768]]) for (const lang of ['zh-Hant', 'en', 'ja', 'ko', 'es']) {
+  for (const [w, h] of [[320, 568], [360, 640], [375, 667], [390, 844], [414, 736], [382, 580], [385, 571], [669, 867], [951, 585], [466, 678], [820, 1180], [1024, 768]]) for (const lang of ['zh-Hant', 'en', 'ja', 'ko', 'es']) {
     const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(`localStorage.setItem('tick-town-v1', JSON.stringify({ set: { lang: '${lang}', sound: false, level: 3 } }));`);   // hinted:false 首次開啟
     await p.goto('http://localhost:8124/index.html'); await p.waitForTimeout(250);

@@ -113,6 +113,7 @@ One non-consumable purchase that unlocks Match, In order and Two players (each c
 |---|---|---|
 | `store/screenshots/apple-iphone-6.3/` | 1206 × 2622 | App Store「配備動態島的 iPhone」（**必填**；這格不收 6.9 吋的 1320 × 2868） |
 | `store/screenshots/apple-ipad-13/` | 2064 × 2752 | App Store iPad 13 吋（**必填**，專案支援 iPad） |
+| `store/screenshots/apple-duo-outer/`、`apple-duo-inner/` | 1398 × 2034、2007 × 2853 | App Store「iPhone Duo」外螢幕、內螢幕（2027 年 4 月起必填；傳了才有「Made for iPhone Duo」）。照九九用 466×678、669×951 的畫面拍 |
 | `store/screenshots/google-phone/` | 1080 × 2160 | Google Play 手機 |
 | `store/graphic/feature-<語言>.png` | 1024 × 500 | Google Play 主圖 |
 | `store/hero/universal-5244x2950.png` | 5244 × 2950 | App Store「標題和搜尋結果」素材（選填；傳這一張通用的就好，上傳後用「預覽」看兩種裁切）。另有 `title-3840x1646.png`、`search-3840x2560.png` 可以分開傳。ChatGPT 生成的 3D 劇照風主視覺（原圖 `art/hero-raw/hero.png`，`tools/make-hero.py` 放大、裁切） |
