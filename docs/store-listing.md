@@ -690,8 +690,8 @@ In-app purchase (one non-consumable, ticktown.unlock_all): Town Day, What time?,
 Fastest path to the purchase screen: Settings (gear icon, top right) -> For grown-ups -> Unlock all games -> "View" -> solve the parental gate -> purchase card (price, Buy, Restore purchase, Use a promo code).
 Parental gate: solve the arithmetic shown, e.g. 5 + 2 x 13 = 31 (multiply first). Three wrong answers lock it for 30 seconds.
 
-The only links that leave the app are the privacy policy (About page) and a link to the author's other app (9x9 Meteor Squad, in About and at the bottom of the Progress report). Both are behind the same parental gate.
-Acorns (used to feed the pet) are earned only by answering questions and cannot be bought.
+The only links that leave the app are the privacy policy (About page) and a link to the author's other app (9x9 Meteor Squad, in About and in Settings for grown-ups). Both are behind the same parental gate.
+Acorns (spent on treats that care for and grow the pet) are earned only by answering questions and cannot be bought.
 ```
 
 > 不要在備註裡提「網頁版免費」（4.2 最低功能的風險）。送審前付費協議、銀行、稅表要全部「有效」，而且**要在 TestFlight 看到購買鈕上的價錢**，不然審核員看到讀不到商品會退件。
@@ -726,6 +726,7 @@ One non-consumable purchase that unlocks Match, In order and Two players (each c
 |---|---|---|
 | `store/screenshots/apple-iphone-6.3/` | 1206 × 2622 | App Store「配備動態島的 iPhone」（**必填**；這格不收 6.9 吋的 1320 × 2868） |
 | `store/screenshots/apple-ipad-13/` | 2064 × 2752 | App Store iPad 13 吋（**必填**，專案支援 iPad） |
+| `store/screenshots/apple-duo-outer/`、`apple-duo-inner/` | 1398 × 2034、2007 × 2853 | App Store「iPhone Duo」外螢幕、內螢幕（2027 年 4 月起必填；傳了才有「Made for iPhone Duo」）。照九九用 466×678、669×951 的畫面拍 |
 | `store/screenshots/google-phone/` | 1080 × 2160 | Google Play 手機 |
 | `store/graphic/feature-<語言>.png` | 1024 × 500 | Google Play 主圖 |
 | `store/hero/universal-5244x2950.png` | 5244 × 2950 | App Store「標題和搜尋結果」素材（選填；傳這一張通用的就好，上傳後用「預覽」看兩種裁切）。另有 `title-3840x1646.png`、`search-3840x2560.png` 可以分開傳。ChatGPT 生成的 3D 劇照風主視覺（原圖 `art/hero-raw/hero.png`，`tools/make-hero.py` 放大、裁切） |

@@ -191,7 +191,7 @@ h1.two{white-space:normal;line-height:1.05;font-size:12px}
 .pet-card small{font-size:12px;color:var(--muted);font-weight:700;text-align:center;text-wrap:balance}
 .gear{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px}
 .gear-t{flex-basis:100%;text-align:center;font-size:13px;color:var(--muted);font-weight:700}
-.gear button{width:84px;min-height:70px;border-radius:14px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;padding:6px 4px;text-align:center;line-height:1.2}
+.gear button{width:min(84px,calc((100% - 24px) / 4));min-width:70px;min-height:70px;border-radius:14px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;padding:6px 4px;text-align:center;line-height:1.2}
 .gear button .emo{font-size:26px;line-height:1}
 .gear button[aria-pressed=true]{border-color:var(--hour);background:#e4efff}
 .gear button[aria-disabled=true]{opacity:.5}

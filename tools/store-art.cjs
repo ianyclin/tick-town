@@ -10,10 +10,12 @@ const langs = (process.argv[2] || 'zh-Hant,en,ja,ko,es').split(',');
 const SAVE = (lang, sound = false) => JSON.stringify({ set: { lang, sound, music: sound, chime: sound, level: 2 }, hinted: true, tut: true, free: 7 * 60 + 20, best: { days: 9, reads: 4, matches: 2 }, town: { lit: [], seen: 8 },
   pet: { kind: 'squirrel', fed: 120, acorn: sound ? 80 : 14, wear: { head: 'bow', face: '', neck: '' } }, daily: { badges: 3, streak: 2 },
   facts: Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`r:${i % 12 + 1}:${(i * 5) % 60}`, { n: 3, w: 0, err: 0.05, t: 2000 }]).concat([['r:7:50', { n: 3, w: 2, err: 0.6, t: 4000 }], ['r:2:55', { n: 2, w: 1, err: 0.4, t: 4000 }], ['r:9:45', { n: 2, w: 1, err: 0.3, t: 3000 }]])) });
-const DEVICES = [['apple-iphone-6.3', 402, 874, 3], ['apple-ipad-13', 1032, 1376, 2], ['google-phone', 360, 720, 3]];
+// iPhone Duo 照九九：外螢幕 466×678、內螢幕 669×951（×3 = App Store Connect 要的 1398×2034、2007×2853）
+const DEVICES = [['apple-iphone-6.3', 402, 874, 3], ['apple-ipad-13', 1032, 1376, 2], ['apple-duo-outer', 466, 678, 3], ['apple-duo-inner', 669, 951, 3], ['google-phone', 360, 720, 3]]
+  .filter(d => !process.env.TT_DEVS || process.env.TT_DEVS.split(',').includes(d[0]));
 const SHOTS = ['day', 'read', 'order', 'versus', 'match', 'menu', 'map', 'pet'];   // 前三張最重要：撥鐘（故事）、錯哪裡練哪裡、新玩法
 const SHOT_H = 0.78;   // 遊戲畫面佔整張的高度（同九九）
-const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'tt-shots-'));
+const TMP = process.env.TT_RAW || fs.mkdtempSync(path.join(require('os').tmpdir(), 'tt-shots-'));
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const home = async p => { await p.evaluate(() => { const s = [...document.querySelectorAll('.screen')].find(e => !e.hidden && e.id !== 's-menu'); const h = s && s.querySelector('[data-home]'); if (h) h.click(); document.querySelectorAll('.overlay').forEach(o => o.hidden = true); }); await wait(350); };
 const SHOTFN = {
