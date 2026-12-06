@@ -77,8 +77,8 @@ In-app purchase (one non-consumable, ticktown.unlock_all): Town Day, What time?,
 Fastest path to the purchase screen: Settings (gear icon, top right) -> For grown-ups -> Unlock all games -> "View" -> solve the parental gate -> purchase card (price, Buy, Restore purchase, Use a promo code).
 Parental gate: solve the arithmetic shown, e.g. 5 + 2 x 13 = 31 (multiply first). Three wrong answers lock it for 30 seconds.
 
-The only links that leave the app are the privacy policy (About page) and a link to the author's other app (9x9 Meteor Squad, in About and at the bottom of the Progress report). Both are behind the same parental gate.
-Acorns (used to feed the pet) are earned only by answering questions and cannot be bought.
+The only links that leave the app are the privacy policy (About page) and a link to the author's other app (9x9 Meteor Squad, in About and in Settings for grown-ups). Both are behind the same parental gate.
+Acorns (spent on treats that care for and grow the pet) are earned only by answering questions and cannot be bought.
 ```
 
 > 不要在備註裡提「網頁版免費」（4.2 最低功能的風險）。送審前付費協議、銀行、稅表要全部「有效」，而且**要在 TestFlight 看到購買鈕上的價錢**，不然審核員看到讀不到商品會退件。
