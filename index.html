@@ -139,6 +139,25 @@ h1.two{white-space:normal;line-height:1.05;font-size:12px}
 .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt-row button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:16px}
 .opt-row button[aria-pressed=true]{border-color:var(--hour);background:#e4efff;color:var(--hour)}
+.opt-row.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.opt-row.g3 button{font-size:15px;padding:0 4px;line-height:1.2}
+/* 誰先誰後：4 張卡排 2×2，從最早點到最晚；點對的變綠、左上角出現第幾 */
+.ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:min(380px,calc((100vh - 240px) * .95));max-width:min(380px,calc((100cqh - 240px) * .95));margin-top:4px}
+.ocard{position:relative;aspect-ratio:1;border-radius:20px;background:var(--panel);border:2px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;min-height:44px;color:var(--ink);overflow:hidden}
+.ocard svg{width:76%;height:auto;aspect-ratio:1;flex:0 1 auto;min-height:0;overflow:visible}
+.ocard .dg{font-family:var(--f-num);font-size:clamp(28px,10vw,44px);font-size:clamp(28px,10cqw,44px);color:var(--hour)}
+.ocard .wd{font-weight:900;font-size:clamp(15px,4.8vw,21px);font-size:clamp(15px,4.8cqw,21px);text-align:center;line-height:1.3;text-wrap:balance}
+.ocard .oper{font-weight:900;font-size:14px;line-height:1.1;color:var(--muted)}
+.ocard .onum{position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:50%;background:var(--mint);color:#fff;font-family:var(--f-num);font-size:20px;font-weight:400;display:none;place-items:center}
+.ocard.done{background:#dff7ea;border-color:var(--mint)}.ocard.done .onum{display:grid}
+.ocard.no{animation:tilt .5s ease}.ocard.glow{border-color:#ffb340;box-shadow:0 0 0 5px rgba(255,190,60,.55)}
+@media (prefers-reduced-motion:reduce){.ocard.no{animation:none}}
+/* 兩個人一起的快問快答：鐘小一點，下面三張答案卡；點錯那一邊停一下 */
+#s-versus.quick .half .clock-wrap{width:min(46vw,22vh,220px);width:min(46cqw,22cqh,220px)}
+.vopts{max-width:380px}.vopts .opt{min-height:54px;font-size:26px}.vopts.lock .opt{opacity:.45}
+@media (max-height:700px){#s-versus.quick .half .clock-wrap{width:min(42vw,19vh,180px);width:min(42cqw,19cqh,180px)}.vopts .opt{min-height:46px;font-size:22px}}
+/* 記憶翻牌（兩個人）：上面是兩個人的分數，輪到誰誰亮 */
+.vmscore{display:flex;gap:8px}.vmp{display:flex;align-items:center;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:999px;min-height:44px;padding:0 12px 0 6px;font-family:var(--f-num);font-size:22px;opacity:.6}
+.vmp.on{opacity:1;border-color:var(--mint);box-shadow:0 0 0 3px rgba(80,200,140,.35)}.vmp .emo{font-size:24px}
 @media (max-height:700px){.half .clock-wrap{width:min(56vw,29vh,220px);width:min(56cqw,29cqh,220px)}.robot{font-size:44px}.vtask{font-size:14px}.vtask b{font-size:20px}}
 .help h4{margin:10px 0 4px;font-size:17px;color:var(--hour)}
 .help ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55}
@@ -213,15 +232,6 @@ h1.two{white-space:normal;line-height:1.05;font-size:12px}
 .m-lock.locked{background:#e8dccb;color:#7a6a5a}
 .buy-msg{font-size:14px;font-weight:700;color:var(--hour);text-align:center;min-height:1em}
 .rules{margin:0;padding-left:1.2em;text-align:left;line-height:1.6}
-#s-shop .clock-wrap{width:min(66vw,36vh,320px);width:min(66cqw,36cqh,320px)}
-.tag{position:relative;background:#fff8dc;border:3px solid #d9a441;border-radius:14px;padding:6px 22px 6px 30px;font-family:var(--f-num);font-size:38px;line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.1);transform:rotate(-3deg);margin-top:-6px;min-width:120px;text-align:center}
-.tag::before{content:'';position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid #d9a441}
-.tag.words{font-family:var(--f-zh);font-size:24px;font-weight:900}
-.tag.no{animation:tilt .5s ease}.tag.fixed{background:#e8f8e3;border-color:#5cb85c;transform:rotate(0)}
-.shop-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px}
-.shop-btns .btn{min-height:64px;font-size:22px}
-@media (prefers-reduced-motion:reduce){.tag.no{animation:none}}
-@media (max-height:640px){#s-shop .clock-wrap{width:min(56vw,30vh,240px);width:min(56cqw,30cqh,240px)}.tag{font-size:30px}.shop-btns .btn{min-height:54px;font-size:19px}}
 .bubble.over{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;z-index:4;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px;max-height:calc(100% - 140px);overflow-y:auto}
 .bubble.over .btn{align-self:center;min-width:140px}
 .bubble.good.over{bottom:auto;top:50%;transform:translate(-50%,-50%);width:auto;min-width:200px}
@@ -331,7 +341,7 @@ h1{color:#fff;text-shadow:0 2px 0 #e58aa2,0 4px 0 rgba(150,70,95,.35),0 6px 10px
 .mode[data-mode=day]{--m1:#ffe3c4;--m2:#ffc999;--m3:#e9a06a}
 .mode[data-mode=read]{--m1:#d6eeff;--m2:#aedbff;--m3:#7fb5e6}
 .mode[data-mode=match]{--m1:#fff3b0;--m2:#ffe07a;--m3:#e5b740}
-.mode[data-mode=shop]{--m1:#e6dcff;--m2:#cdbdf5;--m3:#a48fdc}
+.mode[data-mode=order]{--m1:#e6dcff;--m2:#cdbdf5;--m3:#a48fdc}
 .mode[data-mode=versus]{--m1:#d3f6de;--m2:#a8e8bf;--m3:#72c693}
 .mode .emo{font-size:34px;background:rgba(255,255,255,.6);border-radius:50%;padding:5px;box-shadow:inset 0 2px 3px rgba(120,80,60,.14),0 1px 0 rgba(255,255,255,.7)}
 .m-lock{background:linear-gradient(180deg,#8fe3b6,#66cf9c);color:#1f4a35;box-shadow:0 2px 0 #46a878,inset 0 1px 1px rgba(255,255,255,.7);top:-10px}
@@ -353,9 +363,6 @@ h1{color:#fff;text-shadow:0 2px 0 #e58aa2,0 4px 0 rgba(150,70,95,.35),0 6px 10px
 .opt{border:0;background:var(--pan);box-shadow:0 4px 0 #e3ccb4,0 9px 12px rgba(110,70,60,.2),inset 0 3px 3px #fff,inset 0 -4px 6px rgba(200,145,105,.2);color:var(--ink)}
 .opt.no{opacity:.45;box-shadow:var(--clay-in);border:0}
 .opt.yes{background:linear-gradient(180deg,#e6fbef,#bff0d5);box-shadow:0 4px 0 #58bd8b,0 0 0 4px rgba(102,207,156,.45),var(--clay-c)}
-.tag{background:linear-gradient(180deg,#fffbe6,#ffefb8);border:0;box-shadow:0 4px 0 #dcb04e,0 9px 12px rgba(110,70,60,.22),inset 0 3px 3px #fff,inset 0 -4px 6px rgba(215,160,45,.22)}
-.tag::before{background:#bfe6ff;border:0;box-shadow:var(--clay-in)}
-.tag.fixed{background:linear-gradient(180deg,#e6fbef,#bff0d5);box-shadow:0 4px 0 #58bd8b,0 9px 12px rgba(50,130,90,.22),var(--clay-c)}
 /* 配對的卡片 */
 .mcard .f{border:0;border-radius:20px;box-shadow:0 4px 0 #e3ccb4,0 8px 10px rgba(110,70,60,.2),inset 0 3px 3px #fff,inset 0 -4px 6px rgba(200,145,105,.2)}
 .mcard .bk{background:linear-gradient(180deg,#ffd9e2,#ffb7c9);box-shadow:0 4px 0 #e58aa2,0 8px 10px rgba(150,70,95,.22),var(--clay-c)}
@@ -383,9 +390,10 @@ h1{color:#fff;text-shadow:0 2px 0 #e58aa2,0 4px 0 rgba(150,70,95,.35),0 6px 10px
 .rep-head b{font-size:16px;line-height:1.3;display:block}.rep-head b::first-letter{text-transform:uppercase}.rep-head small{font-size:12px;color:#c0392b;font-weight:700}
 .rep-err p i{font-style:normal;font-weight:900;color:#245f9e;margin-right:6px;font-size:12px;background:#dcecff;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .rep-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#f3e3d2;box-shadow:var(--clay-in)}.rep-bar i{display:block}.rep-bar .s{background:#ffd84a}.rep-bar .l{background:#ffc070}.rep-bar .w{background:#ff9d8f}
-.promo{display:flex;align-items:center;gap:10px;background:var(--pan);box-shadow:var(--clay-s);border-radius:18px;padding:10px 12px;text-align:left}
+.promo{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--pan);box-shadow:var(--clay-s);border-radius:18px;padding:10px 12px;text-align:left}
 .promo img{width:56px;height:56px;border-radius:13px;flex:none;box-shadow:0 3px 6px rgba(110,70,60,.25)}
-.promo div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.promo small{font-size:12px;color:var(--muted);font-weight:700}.promo b{font-size:17px}.promo span{font-size:13px;color:var(--muted)}
+@media (max-width:420px){.promo{grid-template-columns:56px minmax(0,1fr)}.promo .setbtn{grid-column:1/-1;justify-self:end}}   /* 窄手機：按鈕放到下一行，名字和介紹才不會擠成一字一行 */
+.promo div{min-width:0;display:flex;flex-direction:column;line-height:1.3}.promo small{font-size:12px;color:var(--muted);font-weight:700}.promo b{font-size:17px}.promo span{font-size:13px;color:var(--muted)}
 #pet-show,#pet-pick{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}   /* 寵物頁：蛋、名字、進度條、餵食鈕都置中 */
 .pet-nm{display:flex;align-items:center;justify-content:center;gap:8px}.pet-nm .link-btn{min-height:44px;padding:0 14px;font-size:14px;color:var(--ink);text-shadow:none}
 .pname-egg{width:120px;height:120px;margin:0 auto}.pname-egg svg{width:100%;height:100%;overflow:visible}
@@ -467,7 +475,7 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
     <button class="mode" type="button" data-mode="day"><span class="emo" data-ic="house"></span><span data-t="mode.day"></span></button>
     <button class="mode" type="button" data-mode="read"><span class="emo" data-ic="alarm"></span><span data-t="mode.read"></span></button>
     <button class="mode" type="button" data-mode="match" id="go-match"><span class="m-lock" hidden></span><span class="emo" data-ic="cards"></span><span data-t="mode.match"></span></button>
-    <button class="mode" type="button" data-mode="shop" id="go-shop"><span class="m-lock" hidden></span><span class="emo" data-ic="wrench"></span><span data-t="mode.shop"></span></button>
+    <button class="mode" type="button" data-mode="order" id="go-order"><span class="m-lock" hidden></span><span class="emo" data-ic="sun"></span><span data-t="mode.order"></span></button>
     <button class="mode" type="button" data-mode="versus" id="go-versus"><span class="m-lock" hidden></span><span class="emo" data-ic="two"></span><span data-t="mode.versus"></span></button>
   </div>
 </section>
@@ -498,21 +506,19 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
   <div class="bubble" id="read-hint" hidden></div>
 </section>
 
-<section class="screen" id="s-shop" hidden>
-  <div class="top"><button class="link-btn" type="button" data-home data-t="back"></button><div class="lights" id="shop-prog" aria-live="polite"></div></div>
-  <div class="task"><span class="emo" id="shop-emo" data-av="owl"></span><div class="say" id="shop-say"></div></div>
-  <div class="clock-wrap" id="clock5"></div>
-  <div class="tag" id="shop-tag" aria-live="polite"></div>
-  <div class="shop-btns"><button class="btn sb-yes" type="button" id="shop-yes"><span aria-hidden="true" data-ic="check"></span> <span data-t="shop.yes"></span></button><button class="btn alt sb-fix" type="button" id="shop-fix"><span aria-hidden="true" data-ic="wrench"></span> <span data-t="shop.fix"></span></button></div>
-  <div class="bubble" id="shop-hint" hidden></div>
+<section class="screen" id="s-order" hidden>
+  <div class="top"><button class="link-btn" type="button" data-home data-t="back"></button><div class="lights" id="order-prog" aria-live="polite"></div></div>
+  <div class="task"><span class="emo" id="order-emo" data-av="owl"></span><div class="say" id="order-say"></div></div>
+  <div class="ogrid" id="ogrid"></div>
+  <div class="bubble" id="order-hint" aria-live="polite" hidden></div>
 </section>
 
-<div class="overlay" id="o-sdone" hidden>
+<div class="overlay" id="o-odone" hidden>
   <div class="card">
-    <div class="big" id="sdone-stars" data-ic="star"></div>
-    <h3 style="margin:0;text-align:center;font-size:24px" id="sdone-h"></h3>
-    <button class="btn" type="button" id="sdone-again" data-t="read.again"></button>
-    <button class="btn alt" type="button" id="sdone-home" data-t="home"></button>
+    <div class="big" id="odone-stars" data-ic="star"></div>
+    <h3 style="margin:0;text-align:center;font-size:24px" id="odone-h"></h3>
+    <button class="btn" type="button" id="odone-again" data-t="read.again"></button>
+    <button class="btn alt" type="button" id="odone-home" data-t="home"></button>
   </div>
 </div>
 
@@ -535,25 +541,35 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
 
 <section class="screen" id="s-versus" hidden>
   <div class="half" id="v-top">
-    <div class="vtask" id="v-task2"><span class="emo" id="v-emo2" data-av="robot"></span><span data-t="vs.task"></span><b id="v-t2"></b></div>
+    <div class="vtask" id="v-task2"><span class="emo" id="v-emo2" data-av="robot"></span><span class="vt" data-t="vs.task"></span><b id="v-t2"></b></div>
     <div class="clock-wrap" id="clockB"></div>
+    <div class="opts vopts" id="v-optsB" hidden></div>
     <div class="robot" id="v-robot" data-ic="robot" hidden></div>
     <div class="vbar" id="v-bar" hidden><i></i></div>
   </div>
   <div class="vmid"><button class="link-btn" type="button" data-home data-ta="back"><span class="vhome" data-ic="house"></span><span data-t="back"></span></button><div class="vscore"><span id="v-emoA" class="emo" data-av="bear"></span><span class="dots" id="v-dotsA"></span><span>:</span><span class="dots" id="v-dotsB"></span><span id="v-emoB" class="emo" data-av="robot"></span></div><span></span></div>
   <div class="half" id="v-bottom">
-    <div class="vtask" id="v-task1"><span class="emo" id="v-emo1" data-av="bear"></span><span data-t="vs.task"></span><b id="v-t1"></b></div>
+    <div class="vtask" id="v-task1"><span class="emo" id="v-emo1" data-av="bear"></span><span class="vt" data-t="vs.task"></span><b id="v-t1"></b></div>
     <div class="clock-wrap" id="clockA"></div>
+    <div class="opts vopts" id="v-optsA" hidden></div>
   </div>
+</section>
+
+<section class="screen" id="s-vmem" hidden>
+  <div class="top"><button class="link-btn" type="button" data-home data-t="back"></button><div class="vmscore"><span class="vmp" id="vm-pA"><span class="emo" data-av="bear"></span><b id="vm-sA">0</b></span><span class="vmp" id="vm-pB"><span class="emo" id="vm-avB" data-av="robot"></span><b id="vm-sB">0</b></span></div></div>
+  <div class="task"><span class="emo" id="vm-emo" data-av="bear"></span><div class="say" id="vm-say" aria-live="polite"></div></div>
+  <div class="mgrid" id="vmgrid"></div>
 </section>
 
 <div class="overlay" id="o-vs" hidden>
   <div class="card">
     <h3 style="margin:0;text-align:center;font-size:24px" data-t="vs.title"></h3>
+    <div class="lab" data-t="vs.game"></div>
+    <div class="opt-row g3" id="vs-game"><button type="button" data-game="set" aria-pressed="true" data-t="vs.g.set"></button><button type="button" data-game="quick" aria-pressed="false" data-t="vs.g.quick"></button><button type="button" data-game="mem" aria-pressed="false" data-t="vs.g.mem"></button></div>
     <div class="lab" data-t="vs.who"></div>
     <div class="opt-row" id="vs-opp"><button type="button" data-opp="cpu" aria-pressed="true" data-t="vs.opp.cpu"></button><button type="button" data-opp="human" aria-pressed="false" data-t="vs.opp.human"></button></div>
     <div class="row" id="vs-hardrow" hidden><span class="lab" data-t="vs.hard"></span><button class="sw" type="button" id="vs-hard" aria-pressed="false" data-t="off"></button></div>
-    <p data-t="vs.rule"></p>
+    <p id="vs-rule"></p>
     <button class="btn" type="button" id="vs-start" data-t="vs.start"></button>
     <button class="btn alt" type="button" id="vs-cancel" data-t="home"></button>
   </div>
@@ -636,6 +652,7 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
     <div class="row"><span class="lab"><span data-t="set.backup"></span><small class="sub" data-t="set.backupD"></small></span><button class="setbtn" type="button" id="go-backup" data-t="set.backupGo"></button></div>
     <div class="row"><span class="lab" id="set-resetP"></span><button class="danger" type="button" id="set-reset" data-t="set.reset"></button></div>
     <div class="row"><span class="lab"><span data-t="set.del"></span><small class="sub" id="set-delD"></small></span><button class="danger" type="button" id="set-del" data-t="set.delGo"></button></div>
+    <div class="promo"><img src="assets/promo/jiujiu.webp" alt=""><div><small data-t="promo.t"></small><b data-t="promo.name"></b><span data-t="promo.d"></span></div><button class="setbtn" type="button" data-promo="jiujiu" data-t="promo.go"></button></div>
     <div class="legal" data-t="legal"></div>
   </div>
 </div>
@@ -698,7 +715,6 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
   <div class="card report">
     <div class="hhead"><h3 id="rep-title"></h3><button class="xbtn" type="button" id="rep-close" data-ta="close" data-ic="close"></button></div>
     <div id="rep-body" class="btn-col"></div>
-    <div class="promo"><img src="assets/promo/jiujiu.webp" alt=""><div><small data-t="promo.t"></small><b data-t="promo.name"></b><span data-t="promo.d"></span></div><button class="setbtn" type="button" data-promo="jiujiu" data-t="promo.go"></button></div>
     <p class="legal" data-t="rep.note"></p>
   </div>
 </div>
@@ -743,7 +759,7 @@ img.av{height:1.25em;width:auto;display:block;flex:none;filter:drop-shadow(0 2px
     <h4 data-t="help.dayT"></h4><ul data-th="help.day"></ul><ul data-th="help.day3" class="more"></ul>
     <h4 data-t="help.readT"></h4><ul data-th="help.read"></ul><ul data-th="help.read3" class="more"></ul>
     <h4 data-t="help.matchT"></h4><ul data-th="help.match"></ul>
-    <h4 data-t="help.shopT"></h4><ul data-th="help.shop"></ul>
+    <h4 data-t="help.orderT"></h4><ul data-th="help.order"></ul>
     <h4 data-t="help.vsT"></h4><ul data-th="help.vs"></ul>
     <h4 data-t="help.mapT"></h4><ul data-th="help.map"></ul>
     <h4 data-t="help.questT"></h4><ul data-th="help.quest"></ul>
@@ -813,10 +829,9 @@ const STR = {
     // 時刻的說法
     't.oclock': '{h} 點', 't.half': '{h} 點半', 't.hm': '{h} 點 {m} 分',
     'read.say24': '{who}問：現在是{p}。用 24 小時制怎麼寫？', 'read.sayDur': '{who}{t1} 出門，鐘上是到的時間。走了幾分鐘？', 'hint.ok': '知道了', 'u.min': '{n} 分', 'u.h24': '24 小時制', 'hint.ampm': '{p}的時刻，24 小時制要加 12：{h} + 12 = {H}。', 'hint.ampmAm': '{p}的時刻，24 小時制不用加 12，就是 {h} 點。', 'hint.ampmSet': '{H} 點就是{p} {h} 點（{H} − 12 = {h}），烏龜要指著 {h}。', 'hint.minOne': '從 {m5} 分開始，一小格是 1 分鐘。數數看兔子又走了幾小格！',
-    'hint.dur1': '從 {t1} 到 {t2}，數數看兔子走了幾分鐘。', 'help.read3': '<li>選「過了多久」時，還會問 24 小時制（下午 3 點 = 15 點），和「幾點出門、幾點到，走了幾分鐘」。</li>', 'help.day3': '<li>選「過了多久」時，有些時刻會寫成 24 小時制：15:20 就是下午 3:20，烏龜指著 3。</li>', 'about.level3': '選「過了多久」時還會練：24 小時制（讀鐘時寫成 15:20，撥鐘時看到 15:20 要撥到 3:20）、從幾點到幾點過了幾分鐘（跨過整點時，提示會畫一條時間線：先走到整點，再走剩下的）、1 分鐘的小格。',
+    'hint.dur1': '從 {t1} 到 {t2}，數數看兔子走了幾分鐘。', 'help.read3': '<li>選「過了多久」時，還會問 24 小時制（下午 3 點 = 15 點）、「幾點出門、幾點到，走了幾分鐘」，和「公車幾點來，還要等幾分鐘」。</li>', 'help.day3': '<li>選「過了多久」時，有些時刻會寫成 24 小時制：15:20 就是下午 3:20，烏龜指著 3。</li>', 'about.level3': '選「過了多久」時還會練：24 小時制（讀鐘時寫成 15:20，撥鐘時看到 15:20 要撥到 3:20）、從幾點到幾點過了幾分鐘（跨過整點時，提示會畫一條時間線：先走到整點，再走剩下的）、1 分鐘的小格。',
     'town.new': '小鎮多了{x}！', 'deco.flowers': '一片花', 'deco.tree': '一棵大樹', 'deco.bench': '一張長椅', 'deco.swing': '鞦韆', 'deco.fountain': '噴水池', 'deco.bakery': '麵包店', 'deco.windmill': '風車', 'deco.balloon': '熱氣球', 'help.townT': '小鎮', 'help.town': '<li>撥對時間，動物會從家裡走出去做事。</li><li>每玩完一次，小鎮就長大一點：花、大樹、長椅、鞦韆、噴水池、麵包店、風車、熱氣球。</li><li>鐘樓上的鐘，跟主選單的鐘一起走。</li>',
-    'mode.shop': '修鐘店', 'menu.now': '跳到現在的時間', 'shop.say': '{who}的修鐘店：這個鐘的標籤對嗎？', 'shop.yes': '對', 'shop.fix': '要修', 'shop.good': '對！標籤沒錯。', 'shop.fixed': '修好了！', 'shop.oops': '標籤寫的是虛線的時間，跟鐘不一樣喔。', 'shop.wasOk': '這個標籤其實是對的！再看一次烏龜和兔子。', 'shop.done': '今天修了 {n} 個鐘！', 'shop.doneAll': '全部都看對了！好厲害的修鐘師傅！', 'q.shop': '在修鐘店看 {n} 個鐘', 'help.shopT': '修鐘店', 'help.shop': '<li>每個鐘都掛著一張標籤。標籤寫的時間跟鐘一樣，就按「對」；不一樣就按「要修」。</li><li>看錯了也沒關係：虛線會告訴你標籤寫的是哪個時間。</li><li>一輪 10 個鐘。</li>',
-    'lock.trialN': '試玩 {n} 次', 'lock.locked': '', 'lock.title': '{name}的試玩用完囉！', 'lock.p': '小鎮的一天、幾點了、星圖和寵物都可以一直玩喔！', 'lock.ask': '給大人看', 'lock.ok': '好', 'trial.start': '免費試玩！還可以再試玩 {n} 次', 'trial.last': '免費試玩！這是最後一次', 'gate.buy': '要購買或使用優惠碼，請大人先回答這一題。', 'buy.title': '解鎖全部遊戲', 'buy.list': '<li>{g}，三個遊戲都可以一直玩。</li><li><b>一次購買，永久使用</b>：不是訂閱，沒有廣告，也沒有其他要買的東西。</li><li>這台裝置上的每個玩家都能玩。</li>', 'buy.thanks': '你的支持，讓作者能繼續做新的練習遊戲。謝謝！', 'buy.go': '購買 {p}', 'buy.goNoP': '購買', 'buy.restore': '恢復購買', 'buy.code': '使用優惠碼', 'buy.later': '之後再說', 'buy.codeAnd': '按「購買」後，在 Google Play 付款畫面點付款方式，選「兌換代碼」輸入優惠碼。', 'buy.wait': '跟商店連線中…', 'buy.done': '解鎖了！三個遊戲都可以一直玩囉！', 'buy.owned': '已經解鎖了，謝謝你的支持！', 'buy.noProd': '現在讀不到商店的商品，請稍後再試。', 'buy.codeOld': '這台裝置不能在 App 裡兌換，請到 App Store 的帳號頁面兌換代碼。', 'buy.pending': '付款還在處理中，完成後就會解鎖。', 'buy.fail': '購買沒有完成，可以再試一次。', 'buy.none': '這個帳號沒有找到購買紀錄。', 'buy.offline': '連不上商店，等一下再試。', 'set.unlock': '解鎖全部遊戲', 'set.unlockD': '小鎮的一天、幾點了免費；一次購買解鎖另外三個遊戲，學習報告也多出例子和練習建議', 'set.unlockOk': '三個遊戲都解鎖了', 'set.unlockGo': '看看', 'about.privLink': '隱私權政策',
+    'mode.order': '誰先誰後', 'order.say': '{who}：從最早的開始，一張一張點到最晚！', 'order.more': '這張是 {t}，還有更早的喔！', 'order.done': '{n} 組都排好了！', 'order.doneAll': '全部一次就排對！太厲害了！', 'q.order': '在「誰先誰後」排好 {n} 組', 'help.orderT': '誰先誰後', 'help.order': '<li>有 4 張卡，每張是一個時間：指針鐘、數字鐘或文字。</li><li>從<b>最早</b>的開始點，一張一張點到最晚的。點對的會出現 1、2、3、4。</li><li>點錯沒關係，會告訴你那張是幾點，再找更早的。</li><li>選「過了多久」時，時間會跨上午、下午：指針鐘下面寫時段，數字鐘用 24 小時制（15:20 就是下午 3:20）。</li><li>一輪 5 組。</li>', 'vs.game': '玩什麼？', 'vs.g.set': '轉時鐘', 'vs.g.quick': '快問快答', 'vs.g.mem': '記憶翻牌', 'vs.taskQ': '幾點？', 'vs.rule.quick': '看鐘，點出正確的時刻。先點對的人拿一分，5 分就贏了！點錯要等一下才能再點。', 'vs.rule.mem': '輪流翻兩張牌，一樣的時刻就拿走，還可以再翻一次。配到最多的人贏！', 'vm.turn': '輪到{who}翻牌', 'vm.tie': '平手！再比一次？', 'read.sayWait': '{who}看鐘：現在幾點？公車 {t2} 來，還要等幾分鐘？', 'read.bus': '公車', 'menu.now': '跳到現在的時間', 'lock.trialN': '試玩 {n} 次', 'lock.locked': '', 'lock.title': '{name}的試玩用完囉！', 'lock.p': '小鎮的一天、幾點了、星圖和寵物都可以一直玩喔！', 'lock.ask': '給大人看', 'lock.ok': '好', 'trial.start': '免費試玩！還可以再試玩 {n} 次', 'trial.last': '免費試玩！這是最後一次', 'gate.buy': '要購買或使用優惠碼，請大人先回答這一題。', 'buy.title': '解鎖全部遊戲', 'buy.list': '<li>{g}，三個遊戲都可以一直玩。</li><li><b>一次購買，永久使用</b>：不是訂閱，沒有廣告，也沒有其他要買的東西。</li><li>這台裝置上的每個玩家都能玩。</li>', 'buy.thanks': '你的支持，讓作者能繼續做新的練習遊戲。謝謝！', 'buy.go': '購買 {p}', 'buy.goNoP': '購買', 'buy.restore': '恢復購買', 'buy.code': '使用優惠碼', 'buy.later': '之後再說', 'buy.codeAnd': '按「購買」後，在 Google Play 付款畫面點付款方式，選「兌換代碼」輸入優惠碼。', 'buy.wait': '跟商店連線中…', 'buy.done': '解鎖了！三個遊戲都可以一直玩囉！', 'buy.owned': '已經解鎖了，謝謝你的支持！', 'buy.noProd': '現在讀不到商店的商品，請稍後再試。', 'buy.codeOld': '這台裝置不能在 App 裡兌換，請到 App Store 的帳號頁面兌換代碼。', 'buy.pending': '付款還在處理中，完成後就會解鎖。', 'buy.fail': '購買沒有完成，可以再試一次。', 'buy.none': '這個帳號沒有找到購買紀錄。', 'buy.offline': '連不上商店，等一下再試。', 'set.unlock': '解鎖全部遊戲', 'set.unlockD': '小鎮的一天、幾點了免費；一次購買解鎖另外三個遊戲，學習報告也多出例子和練習建議', 'set.unlockOk': '三個遊戲都解鎖了', 'set.unlockGo': '看看', 'about.privLink': '隱私權政策',
     'p.night': '半夜', 'p.morning': '早上', 'p.noon': '中午', 'p.afternoon': '下午', 'p.evening': '晚上',
     'ampm.am': '上午', 'ampm.pm': '下午',
     // 小鎮的作息
@@ -849,7 +864,7 @@ const STR = {
     'help.dayT': '小鎮的一天', 'help.day': '<li>動物們一天有 7 件事。看牠要幾點做，把鐘撥好。</li><li>撥對了，牠就出門，牠家的燈會亮。</li><li>撥錯沒關係，等一下會有虛線告訴你正確的位置，再撥一次就好。</li><li>你容易搞混的時刻，動物們會多約幾次，可以多練幾次。</li><li>7 盞燈全亮，小鎮會放煙火！</li>',
     'help.readT': '幾點了？', 'help.read': '<li>看鐘，從三張卡片裡選出正確的時刻。</li><li>選錯沒關係，可以再選。</li><li>讀得很熟的時刻，會改成按數字打出來：先打幾點，再打幾分，按「好了」。</li>',
     'help.matchT': '配對', 'help.match': '<li>翻兩張牌，找出一樣的時刻。</li><li>指針鐘、數字鐘、文字，三種樣子都可能出現。</li>',
-    'help.vsT': '兩個人一起', 'help.vs': '<li>上下各一座鐘，各撥各的，先撥對的拿一分，5 分就贏。</li><li>可以跟機器人比，也可以跟另一個人比（上面那座是倒過來的）。</li>',
+    'help.vsT': '兩個人一起', 'help.vs': '<li>有三種玩法：<b>轉時鐘</b>（各撥各的鐘，先撥對的拿一分）、<b>快問快答</b>（看鐘，先點對時刻的拿一分）、<b>記憶翻牌</b>（輪流翻牌，配到最多的贏）。</li><li>可以跟機器人比，也可以跟另一個人比（轉時鐘和快問快答時，上面那半是倒過來的）。</li>',
     'help.mapT': '星圖', 'help.map': '<li>每個時刻一顆星，讀對、撥對幾次就會亮。</li><li>裡面那圈是 1 點，最外面是 12 點，一片是 5 分。</li><li>點一片，看那幾分的題哪些亮了。</li>',
     'help.questT': '今日任務', 'help.quest': '<li>每天 3 個任務，做完徽章 +1。</li><li>沒做完也沒關係。</li>',
     'about.title': '關於',
@@ -892,11 +907,10 @@ const STR = {
     legal: '© ianyclin · No ads · No internet needed',
     't.oclock': "{h} o'clock", 't.half': 'half past {h}', 't.hm': '{h}:{mm}',
     'read.say24': '{who} asks: It\'s {p}. What is it in 24-hour time?', 'read.sayDur': '{who} left at {t1} and got there at the clock time. How many minutes?', 'hint.ok': 'Got it', 'u.min': '{n} min', 'u.h24': '24-hour time', 'hint.ampm': 'In the {p}, 24-hour time adds 12: {h} + 12 = {H}.', 'hint.ampmAm': 'In the {p}, 24-hour time stays the same: {h}.',
-    'hint.ampmSet': '{H} is {h} in the {p} ({H} − 12 = {h}). Tortoise points at {h}.', 'hint.minOne': 'Start at {m5}. Each little tick is 1 minute. Count how many more ticks Rabbit went!', 'hint.dur1': 'From {t1} to {t2}: count how many minutes Rabbit went.', 'help.read3': '<li>With "How long?", you also get 24-hour time (3 PM = 15:00) and "left at…, got there at…, how many minutes?"</li>',
+    'hint.ampmSet': '{H} is {h} in the {p} ({H} − 12 = {h}). Tortoise points at {h}.', 'hint.minOne': 'Start at {m5}. Each little tick is 1 minute. Count how many more ticks Rabbit went!', 'hint.dur1': 'From {t1} to {t2}: count how many minutes Rabbit went.', 'help.read3': '<li>With "How long?", you also get 24-hour time (3 PM = 15:00), "left at…, got there at…, how many minutes?", and "the bus comes at…, how many minutes to wait?"</li>',
     'help.day3': '<li>With "How long?", some times are in 24-hour time: 15:20 means 3:20 PM, so Tortoise points at 3.</li>', 'about.level3': 'Level 3 also practices 24-hour time (write 15:20 when reading; set 3:20 when you see 15:20), minutes from one time to another (when it passes the hour, the hint draws a timeline: first to the hour, then the rest), and the little 1-minute ticks.',
     'town.new': 'The town got {x}!', 'deco.flowers': 'some flowers', 'deco.tree': 'a big tree', 'deco.bench': 'a bench', 'deco.swing': 'a swing', 'deco.fountain': 'a fountain', 'deco.bakery': 'a bakery', 'deco.windmill': 'a windmill', 'deco.balloon': 'a hot air balloon', 'help.townT': 'The town', 'help.town': '<li>Set the time right and an animal walks out of its house.</li><li>Every game you finish makes the town grow: flowers, a big tree, a bench, a swing, a fountain, a bakery, a windmill, a hot air balloon.</li><li>The clock tower shows the same time as the menu clock.</li>',
-    'mode.shop': 'Fix-it Shop', 'menu.now': 'Jump to the time now', 'shop.say': '{who}\'s Fix-it Shop: Is this clock\'s tag right?', 'shop.yes': 'Right', 'shop.fix': 'Fix it', 'shop.good': 'Yes! The tag is right.', 'shop.fixed': 'Fixed!', 'shop.oops': 'The tag says the dotted time. That is not what the clock says.', 'shop.wasOk': 'This tag was actually right! Look at Tortoise and Rabbit again.', 'shop.done': 'You checked {n} clocks today!', 'shop.doneAll': 'All of them right! What a clock fixer!', 'q.shop': 'Check {n} clocks at the Fix-it Shop', 'help.shopT': 'Fix-it Shop', 'help.shop': '<li>Each clock has a tag. If the tag shows the same time as the clock, tap "Right". If not, tap "Fix it".</li><li>Got it wrong? No problem: the dotted hands show what the tag says.</li><li>10 clocks in a round.</li>',
-    'lock.trialN': v => `${v.n} ${v.n === 1 ? 'try' : 'tries'}`, 'lock.locked': '', 'lock.title': 'No more free tries of {name}!', 'lock.p': 'You can always play Town Day, What time?, the star map and your pet!', 'lock.ask': 'For grown-ups', 'lock.ok': 'OK', 'trial.start': v => `Free try! ${v.n} more ${v.n === 1 ? 'try' : 'tries'} left`, 'trial.last': 'Free try! This is the last one', 'gate.buy': 'To buy or use a promo code, a grown-up needs to answer this first.', 'buy.title': 'Unlock all games', 'buy.list': '<li>Play all three games ({g}) as much as you like.</li><li><b>One purchase, yours to keep</b>: no subscription, no ads, nothing else to buy.</li><li>Every player on this device can play.</li>', 'buy.thanks': 'Your support helps the author keep making new practice games. Thank you!', 'buy.go': 'Buy for {p}', 'buy.goNoP': 'Buy', 'buy.restore': 'Restore purchase', 'buy.code': 'Use a promo code', 'buy.later': 'Not now', 'buy.codeAnd': 'Tap "Buy", then on the Google Play payment screen tap the payment method and choose "Redeem code".', 'buy.wait': 'Talking to the store…', 'buy.done': 'Unlocked! Play all three games anytime!', 'buy.owned': 'All unlocked. Thank you for your support!', 'buy.noProd': 'The store item isn\'t available right now. Please try again later.', 'buy.codeOld': 'This device can\'t redeem codes in the app. Please redeem it from your account page in the App Store.', 'buy.pending': 'The payment is still processing. The games unlock when it goes through.', 'buy.fail': 'The purchase did not go through. You can try again.', 'buy.none': 'No purchase found for this account.', 'buy.offline': 'Cannot reach the store. Try again later.', 'set.unlock': 'Unlock all games', 'set.unlockD': 'Town Day and What time? are free. One purchase unlocks the other three games and adds examples and practice tips to the progress report', 'set.unlockOk': 'All three games are unlocked', 'set.unlockGo': 'View', 'about.privLink': 'Privacy policy',
+    'mode.order': 'In order', 'order.say': '{who}: Tap the earliest time first, then the next, all the way to the latest!', 'order.more': 'That one is {t}. There is an earlier one!', 'order.done': 'You put all {n} sets in order!', 'order.doneAll': 'All right on the first try! Amazing!', 'q.order': 'Put {n} sets in order', 'help.orderT': 'In order', 'help.order': '<li>There are 4 cards. Each one is a time: a clock, digital numbers, or words.</li><li>Tap the <b>earliest</b> one first, then the next, all the way to the latest. The ones you get right show 1, 2, 3, 4.</li><li>Wrong tap? No problem: it tells you what time that card is. Find an earlier one.</li><li>With "How long?", times go from morning to evening: clocks say AM or PM, and digital times use 24-hour time (15:20 means 3:20 PM).</li><li>5 sets in a round.</li>', 'vs.game': 'Which game?', 'vs.g.set': 'Set it', 'vs.g.quick': 'Quick quiz', 'vs.g.mem': 'Memory', 'vs.taskQ': 'What time?', 'vs.rule.quick': 'Look at the clock and tap the right time. First to tap it gets a point. 5 points wins! Tap a wrong one and you wait a moment.', 'vs.rule.mem': 'Take turns flipping two cards. Same time? Keep them and go again. Most pairs wins!', 'vm.turn': '{who}\'s turn', 'vm.tie': 'It\'s a tie! Play again?', 'read.sayWait': '{who}: The bus comes at {t2}. Look at the clock. How many minutes to wait?', 'read.bus': 'Bus', 'menu.now': 'Jump to the time now', 'lock.trialN': v => `${v.n} ${v.n === 1 ? 'try' : 'tries'}`, 'lock.locked': '', 'lock.title': 'No more free tries of {name}!', 'lock.p': 'You can always play Town Day, What time?, the star map and your pet!', 'lock.ask': 'For grown-ups', 'lock.ok': 'OK', 'trial.start': v => `Free try! ${v.n} more ${v.n === 1 ? 'try' : 'tries'} left`, 'trial.last': 'Free try! This is the last one', 'gate.buy': 'To buy or use a promo code, a grown-up needs to answer this first.', 'buy.title': 'Unlock all games', 'buy.list': '<li>Play all three games ({g}) as much as you like.</li><li><b>One purchase, yours to keep</b>: no subscription, no ads, nothing else to buy.</li><li>Every player on this device can play.</li>', 'buy.thanks': 'Your support helps the author keep making new practice games. Thank you!', 'buy.go': 'Buy for {p}', 'buy.goNoP': 'Buy', 'buy.restore': 'Restore purchase', 'buy.code': 'Use a promo code', 'buy.later': 'Not now', 'buy.codeAnd': 'Tap "Buy", then on the Google Play payment screen tap the payment method and choose "Redeem code".', 'buy.wait': 'Talking to the store…', 'buy.done': 'Unlocked! Play all three games anytime!', 'buy.owned': 'All unlocked. Thank you for your support!', 'buy.noProd': 'The store item isn\'t available right now. Please try again later.', 'buy.codeOld': 'This device can\'t redeem codes in the app. Please redeem it from your account page in the App Store.', 'buy.pending': 'The payment is still processing. The games unlock when it goes through.', 'buy.fail': 'The purchase did not go through. You can try again.', 'buy.none': 'No purchase found for this account.', 'buy.offline': 'Cannot reach the store. Try again later.', 'set.unlock': 'Unlock all games', 'set.unlockD': 'Town Day and What time? are free. One purchase unlocks the other three games and adds examples and practice tips to the progress report', 'set.unlockOk': 'All three games are unlocked', 'set.unlockGo': 'View', 'about.privLink': 'Privacy policy',
     'p.night': 'night', 'p.morning': 'morning', 'p.noon': 'noon', 'p.afternoon': 'afternoon', 'p.evening': 'evening',
     'ampm.am': 'AM', 'ampm.pm': 'PM',
     back: '‹ Menu', home: 'Back to menu',
@@ -928,7 +942,7 @@ const STR = {
     'help.dayT': "Town's Day", 'help.day': '<li>The animals have 7 things to do each day. Set the clock to the right time.</li><li>Set it right and the animal goes out. Its house lights up.</li><li>Got it wrong? No worries. Dotted hands will show the right spot. Try again!</li><li>Times that trick you come up more often, so you get more practice.</li><li>Light all 7 and the town sets off fireworks!</li>',
     'help.readT': 'What time?', 'help.read': '<li>Look at the clock and pick the right time from three cards.</li><li>Picked wrong? Just pick again.</li><li>Times you know well switch to typing: type the hour, then the minutes, then tap "Done".</li>',
     'help.matchT': 'Match', 'help.match': '<li>Flip two cards and find the same time.</li><li>Clocks, digital times and words can all show up.</li>',
-    'help.vsT': 'Two players', 'help.vs': '<li>Two clocks, one on each side. Set yours right first to get a point. 5 points wins.</li><li>Play against the robot, or a friend (the top clock is upside down for them).</li>',
+    'help.vsT': 'Two players', 'help.vs': '<li>Three games: <b>Set it</b> (set your own clock; first one right gets a point), <b>Quick quiz</b> (look at the clock; first to tap the right time gets a point), and <b>Memory</b> (take turns flipping cards; most pairs wins).</li><li>Play against the robot, or a friend (in Set it and Quick quiz, the top half is upside down for them).</li>',
     'help.mapT': 'Star map', 'help.map': '<li>Every time has a star. Read it or set it right a few times and it lights up.</li><li>The inner ring is 1 o\'clock, the outer ring is 12. Each slice is 5 minutes.</li><li>Tap a slice to see which times are lit.</li>',
     'help.questT': 'Missions', 'help.quest': '<li>3 missions a day. Finish them all for a badge.</li><li>Didn\'t finish? That\'s fine too.</li>',
     'about.title': 'About',
@@ -973,10 +987,9 @@ const STR = {
     legal: '© ianyclin・広告なし・ネットふよう',
     't.oclock': '{h}時', 't.half': '{h}時半', 't.hm': '{h}時{m}分',
     'read.say24': '{who}が きいてるよ：いまは {p}。24時間せいで かくと？', 'read.sayDur': '{who}は {t1}に 出て、とけいの 時こくに ついたよ。なん分？', 'hint.ok': 'わかった', 'u.min': '{n}分', 'u.h24': '24時間せい', 'hint.ampm': '{p}の 時こくは、24時間せいだと 12を たすよ：{h} + 12 = {H}。', 'hint.ampmAm': '{p}の 時こくは、24時間せいでも そのまま {h}だよ。', 'hint.ampmSet': '{H}時は {p}{h}時（{H} − 12 = {h}）。かめは {h}を さすよ。',
-    'hint.minOne': '{m5}分から、小さい めもり 1つが 1分。うさぎが あと いくつ すすんだか かぞえてね！', 'hint.dur1': '{t1}から {t2}まで、うさぎが なん分 すすんだか かぞえてね。', 'help.read3': '<li>「たった時間」では、24時間せい（ごご3時 = 15時）や「なん時に 出て、なん時に ついた？ なん分？」も 出るよ。</li>', 'help.day3': '<li>「たった時間」では、24時間せいで かいて ある 時こくも あるよ：15:20は ごご3:20。かめは 3を さすよ。</li>', 'about.level3': 'レベル3では、24時間制（読むときは 15:20 と書く、15:20 を見たら 3:20 に合わせる）、ある時刻から別の時刻まで何分か（ちょうどの時刻をまたぐときは、まずちょうどの時刻まで、次に残りという時間の線をヒントで描きます）、1分の小さい目もりも練習します。',
+    'hint.minOne': '{m5}分から、小さい めもり 1つが 1分。うさぎが あと いくつ すすんだか かぞえてね！', 'hint.dur1': '{t1}から {t2}まで、うさぎが なん分 すすんだか かぞえてね。', 'help.read3': '<li>「たった時間」では、24時間せい（ごご3時 = 15時）や「なん時に 出て、なん時に ついた？ なん分？」、「バスは なん時に 来る？ あと なん分 まつ？」も 出るよ。</li>', 'help.day3': '<li>「たった時間」では、24時間せいで かいて ある 時こくも あるよ：15:20は ごご3:20。かめは 3を さすよ。</li>', 'about.level3': 'レベル3では、24時間制（読むときは 15:20 と書く、15:20 を見たら 3:20 に合わせる）、ある時刻から別の時刻まで何分か（ちょうどの時刻をまたぐときは、まずちょうどの時刻まで、次に残りという時間の線をヒントで描きます）、1分の小さい目もりも練習します。',
     'town.new': 'まちに {x}が できたよ！', 'deco.flowers': 'お花', 'deco.tree': '大きな 木', 'deco.bench': 'ベンチ', 'deco.swing': 'ブランコ', 'deco.fountain': 'ふんすい', 'deco.bakery': 'パンやさん', 'deco.windmill': 'ふうしゃ', 'deco.balloon': 'ききゅう', 'help.townT': 'まち', 'help.town': '<li>時こくを あわせると、どうぶつが おうちから 出かけるよ。</li><li>ゲームを 1つ おえるたびに、まちが 大きく なるよ：お花、大きな 木、ベンチ、ブランコ、ふんすい、パンやさん、ふうしゃ、ききゅう。</li><li>とけいとうの とけいは、メニューの とけいと いっしょに うごくよ。</li>',
-    'mode.shop': 'とけい やさん', 'menu.now': 'いまの 時こくに する', 'shop.say': '{who}の とけいやさん：この とけいの ふだ、あってる？', 'shop.yes': 'あってる', 'shop.fix': 'なおす', 'shop.good': 'そう！ ふだは あってるよ。', 'shop.fixed': 'なおったよ！', 'shop.oops': 'ふだに かいて あるのは てんせんの 時こく。とけいと ちがうよ。', 'shop.wasOk': 'この ふだは あってたよ！ かめと うさぎを もういちど 見てね。', 'shop.done': 'きょうは {n}こ なおしたよ！', 'shop.doneAll': 'ぜんぶ せいかい！ すごい とけいやさん！', 'q.shop': 'とけいやさんで {n}こ 見る', 'help.shopT': 'とけいやさん', 'help.shop': '<li>とけいに ふだが ついてるよ。ふだの 時こくが とけいと おなじなら「あってる」、ちがったら「なおす」を おしてね。</li><li>まちがえても だいじょうぶ。てんせんが ふだの 時こくを おしえて くれるよ。</li><li>1かいで とけい 10こ。</li>',
-    'lock.trialN': 'あと{n}', 'lock.locked': '', 'lock.title': '{name}の おためしは おしまい！', 'lock.p': 'まちの一日、いま何時？、星マップ、ペットは いつでも あそべるよ！', 'lock.ask': 'おうちの人むけ', 'lock.ok': 'わかった', 'trial.start': 'おためし！ あと {n}かい ためせるよ', 'trial.last': 'おためし！ これが さいごだよ', 'gate.buy': '購入やコードの入力には、大人の方がこの問題に答えてください。', 'buy.title': 'すべてのゲームを解除', 'buy.list': '<li>{g}の3つのゲームが、いつでも遊べるようになります。</li><li><b>1回の購入でずっと使えます</b>：サブスクリプションではなく、広告もほかの課金もありません。</li><li>この端末のすべてのプレイヤーが遊べます。</li>', 'buy.thanks': 'ご支援が、新しい練習ゲームづくりの力になります。ありがとうございます！', 'buy.go': '{p}で購入', 'buy.goNoP': '購入', 'buy.restore': '購入を復元', 'buy.code': 'コードを使う', 'buy.later': 'あとで', 'buy.codeAnd': '「購入」をタップし、Google Play の支払い画面で支払い方法をタップして「コードを利用」を選んでください。', 'buy.wait': 'ストアに接続中…', 'buy.done': 'ひらいたよ！ 3つの ゲームが いつでも あそべるよ！', 'buy.owned': '解除済みです。ご支援ありがとうございます！', 'buy.noProd': 'いまストアの商品を読み込めません。しばらくしてからお試しください。', 'buy.codeOld': 'この端末ではアプリ内でコードを使えません。App Store のアカウントページから引き換えてください。', 'buy.pending': 'お支払いを処理中です。完了するとゲームが解除されます。', 'buy.fail': '購入が完了しませんでした。もう一度お試しください。', 'buy.none': 'このアカウントの購入履歴が見つかりません。', 'buy.offline': 'ストアに接続できません。しばらくしてからお試しください。', 'set.unlock': 'ぜんぶの ゲームを ひらく', 'set.unlockD': 'まちの一日・いま何時？は 無料です。1回の購入で ほかの 3つの ゲームが 遊べて、学習レポートに 例と 練習の しかたも 出ます', 'set.unlockOk': '3つの ゲームが ぜんぶ あそべるよ', 'set.unlockGo': 'みる', 'about.privLink': 'プライバシーポリシー',
+    'mode.order': 'ならべて', 'order.say': '{who}：いちばん はやい 時こくから じゅんに タップしてね！', 'order.more': 'これは {t}。もっと はやいのが あるよ！', 'order.done': '{n}かい ぜんぶ ならべたよ！', 'order.doneAll': 'ぜんぶ いっぱつで できた！すごい！', 'q.order': '「ならべて」で {n}かい ならべる', 'help.orderT': 'ならべて', 'help.order': '<li>カードが 4まい。とけい、すうじ、ことばの どれかで 時こくが かいて あるよ。</li><li><b>いちばん はやい</b> 時こくから じゅんに タップしよう。あたると 1、2、3、4 が でるよ。</li><li>まちがえても だいじょうぶ。その カードが なん時か おしえて くれるから、もっと はやいのを さがそう。</li><li>「たった時間」では、ごぜんと ごごが まざるよ。とけいの 下に じかんたいが かいて あって、すうじは 24時間せい（15:20 は ごご3時20分）。</li><li>1かいで 5もん。</li>', 'vs.game': 'なにで あそぶ？', 'vs.g.set': 'まわして', 'vs.g.quick': 'はやおし', 'vs.g.mem': 'カードめくり', 'vs.taskQ': 'なん時？', 'vs.rule.quick': 'とけいを 見て、正しい 時こくを タップ。さきに あてた 人が 1点、5点で かち！まちがえると すこし まってね。', 'vs.rule.mem': 'じゅんばんに 2まい めくろう。おなじ 時こくなら もらえて、もう 1かい。いちばん 多く とった 人が かち！', 'vm.turn': '{who}の ばん', 'vm.tie': 'ひきわけ！もう 1かい？', 'read.sayWait': '{who}：バスは {t2}に 来るよ。とけいを 見て、あと なん分 まつ？', 'read.bus': 'バス', 'menu.now': 'いまの 時こくに する', 'lock.trialN': 'あと{n}', 'lock.locked': '', 'lock.title': '{name}の おためしは おしまい！', 'lock.p': 'まちの一日、いま何時？、星マップ、ペットは いつでも あそべるよ！', 'lock.ask': 'おうちの人むけ', 'lock.ok': 'わかった', 'trial.start': 'おためし！ あと {n}かい ためせるよ', 'trial.last': 'おためし！ これが さいごだよ', 'gate.buy': '購入やコードの入力には、大人の方がこの問題に答えてください。', 'buy.title': 'すべてのゲームを解除', 'buy.list': '<li>{g}の3つのゲームが、いつでも遊べるようになります。</li><li><b>1回の購入でずっと使えます</b>：サブスクリプションではなく、広告もほかの課金もありません。</li><li>この端末のすべてのプレイヤーが遊べます。</li>', 'buy.thanks': 'ご支援が、新しい練習ゲームづくりの力になります。ありがとうございます！', 'buy.go': '{p}で購入', 'buy.goNoP': '購入', 'buy.restore': '購入を復元', 'buy.code': 'コードを使う', 'buy.later': 'あとで', 'buy.codeAnd': '「購入」をタップし、Google Play の支払い画面で支払い方法をタップして「コードを利用」を選んでください。', 'buy.wait': 'ストアに接続中…', 'buy.done': 'ひらいたよ！ 3つの ゲームが いつでも あそべるよ！', 'buy.owned': '解除済みです。ご支援ありがとうございます！', 'buy.noProd': 'いまストアの商品を読み込めません。しばらくしてからお試しください。', 'buy.codeOld': 'この端末ではアプリ内でコードを使えません。App Store のアカウントページから引き換えてください。', 'buy.pending': 'お支払いを処理中です。完了するとゲームが解除されます。', 'buy.fail': '購入が完了しませんでした。もう一度お試しください。', 'buy.none': 'このアカウントの購入履歴が見つかりません。', 'buy.offline': 'ストアに接続できません。しばらくしてからお試しください。', 'set.unlock': 'ぜんぶの ゲームを ひらく', 'set.unlockD': 'まちの一日・いま何時？は 無料です。1回の購入で ほかの 3つの ゲームが 遊べて、学習レポートに 例と 練習の しかたも 出ます', 'set.unlockOk': '3つの ゲームが ぜんぶ あそべるよ', 'set.unlockGo': 'みる', 'about.privLink': 'プライバシーポリシー',
     'p.night': 'よなか', 'p.morning': 'あさ', 'p.noon': 'ひる', 'p.afternoon': 'ごご', 'p.evening': 'よる',
     'ampm.am': 'ごぜん', 'ampm.pm': 'ごご',
     back: '‹ メニュー', home: 'メニューへ',
@@ -1008,7 +1021,7 @@ const STR = {
     'help.dayT': 'まちの一日', 'help.day': '<li>どうぶつたちは 一日に 7つ やることが あるよ。何時に するか 見て、とけいを あわせよう。</li><li>あわせられたら、どうぶつは 出かけて、おうちの あかりが つくよ。</li><li>まちがえても だいじょうぶ。てんせんが ただしい ばしょを おしえてくれるよ。</li><li>まちがえやすい 時こくは、なんども 出てくるよ。たくさん れんしゅう できるね。</li><li>7つ ぜんぶ ついたら、はなびが あがるよ！</li>',
     'help.readT': 'いま何時？', 'help.read': '<li>とけいを 見て、3まいの カードから ただしい 時こくを えらぼう。</li><li>まちがえても、もういちど えらべるよ。</li><li>よく よめる 時こくは、すうじで うつように なるよ：何時、何分の じゅんに うって「できた」。</li>',
     'help.matchT': 'ペアさがし', 'help.match': '<li>2まい めくって、おなじ 時こくを さがそう。</li><li>はりの とけい、すうじの とけい、ことば、3つの かたちが 出るよ。</li>',
-    'help.vsT': 'ふたりで', 'help.vs': '<li>上と下に とけいが 1つずつ。早く あわせた人が 1点。5点で かち。</li><li>ロボットとも、ともだちとも あそべるよ（上の とけいは さかさまだよ）。</li>',
+    'help.vsT': 'ふたりで', 'help.vs': '<li>あそびかたは 3つ：<b>まわして</b>（じぶんの とけいを あわせて、早く できた人が 1点）、<b>はやおし</b>（とけいを 見て、さきに 正しい 時こくを タップした人が 1点）、<b>カードめくり</b>（じゅんばんに めくって、多く とった 人が かち）。</li><li>ロボットとも、ともだちとも あそべるよ（まわしてと はやおしでは、上の はんぶんが さかさまだよ）。</li>',
     'help.mapT': '星マップ', 'help.map': '<li>どの 時こくにも 星が 1つ。何回か 正かいすると 光るよ。</li><li>内がわが 1時、いちばん外が 12時。1まいが 5分。</li><li>タップすると、その 分の もんだいが どれだけ 光ったか わかるよ。</li>',
     'help.questT': '今日の ミッション', 'help.quest': '<li>毎日 3つの ミッション。ぜんぶ できたら バッジ +1。</li><li>できなくても だいじょうぶ。</li>',
     'about.title': 'このアプリについて',
@@ -1052,10 +1065,9 @@ const STR = {
     legal: '© ianyclin · 광고 없음 · 인터넷 필요 없음',
     't.oclock': '{h}시', 't.half': '{h}시 반', 't.hm': '{h}시 {m}분',
     'read.say24': '{who}가 물어봐: {p} 시각이야. 24시간제로 어떻게 쓸까?', 'read.sayDur': '{who}가 {t1}에 나가서 시계 시각에 도착했어. 몇 분?', 'hint.ok': '알겠어', 'u.min': '{n}분', 'u.h24': '24시간제', 'hint.ampm': '{p} 시각은 24시간제로 쓰면 12를 더해: {h} + 12 = {H}.', 'hint.ampmAm': '{p} 시각은 24시간제로 써도 그대로 {h}시.', 'hint.ampmSet': '{H}시 = {p} {h}시 ({H} − 12 = {h}). 거북이 자리: {h}.',
-    'hint.minOne': '{m5}분부터 작은 눈금 하나가 1분이야. 토끼가 몇 칸 더 갔는지 세어 봐!', 'hint.dur1': '{t1}부터 {t2}까지 토끼가 몇 분 갔는지 세어 봐.', 'help.read3': '<li>"얼마나 지났지?"를 고르면 24시간제(오후 3시 = 15시)와 "몇 시에 나가서 몇 시에 도착했어? 몇 분?"도 나와.</li>', 'help.day3': '<li>"얼마나 지났지?"에서는 24시간제로 쓴 시각도 있어: 15:20 = 오후 3:20. 거북이 자리는 3이야.</li>', 'about.level3': '3단계에서는 24시간제(읽을 때는 15:20으로 쓰기, 15:20을 보면 3:20으로 맞추기), 어떤 시각부터 다른 시각까지 몇 분인지(정각을 넘어갈 때는 힌트로 먼저 정각까지, 그다음 나머지를 시간 막대로 그려 줍니다), 1분짜리 작은 눈금도 연습합니다.',
+    'hint.minOne': '{m5}분부터 작은 눈금 하나가 1분이야. 토끼가 몇 칸 더 갔는지 세어 봐!', 'hint.dur1': '{t1}부터 {t2}까지 토끼가 몇 분 갔는지 세어 봐.', 'help.read3': '<li>"얼마나 지났지?"를 고르면 24시간제(오후 3시 = 15시), "몇 시에 나가서 몇 시에 도착했어? 몇 분?", "버스가 몇 시에 와? 몇 분 기다려?"도 나와.</li>', 'help.day3': '<li>"얼마나 지났지?"에서는 24시간제로 쓴 시각도 있어: 15:20 = 오후 3:20. 거북이 자리는 3이야.</li>', 'about.level3': '3단계에서는 24시간제(읽을 때는 15:20으로 쓰기, 15:20을 보면 3:20으로 맞추기), 어떤 시각부터 다른 시각까지 몇 분인지(정각을 넘어갈 때는 힌트로 먼저 정각까지, 그다음 나머지를 시간 막대로 그려 줍니다), 1분짜리 작은 눈금도 연습합니다.',
     'town.new': '마을에 {x} 생겼어!', 'deco.flowers': '꽃밭이', 'deco.tree': '큰 나무가', 'deco.bench': '벤치가', 'deco.swing': '그네가', 'deco.fountain': '분수가', 'deco.bakery': '빵집이', 'deco.windmill': '풍차가', 'deco.balloon': '열기구가', 'help.townT': '마을', 'help.town': '<li>시간을 맞게 맞추면 동물이 집에서 나와 일하러 가.</li><li>게임을 하나 끝낼 때마다 마을이 조금씩 커져: 꽃밭, 큰 나무, 벤치, 그네, 분수, 빵집, 풍차, 열기구.</li><li>시계탑의 시계는 메뉴의 시계랑 같이 움직여.</li>',
-    'mode.shop': '시계 수리점', 'menu.now': '지금 시각으로', 'shop.say': '{who}의 시계 수리점: 이 시계의 이름표가 맞을까?', 'shop.yes': '맞아', 'shop.fix': '고쳐', 'shop.good': '맞아! 이름표가 맞아.', 'shop.fixed': '고쳤다!', 'shop.oops': '이름표에 쓴 건 점선 시각이야. 시계랑 달라.', 'shop.wasOk': '이 이름표는 맞았어! 거북이랑 토끼를 다시 봐.', 'shop.done': '오늘 시계 {n}개를 봤어!', 'shop.doneAll': '다 맞혔어! 최고의 시계 수리공!', 'q.shop': '시계 수리점에서 시계 {n}개 보기', 'help.shopT': '시계 수리점', 'help.shop': '<li>시계마다 이름표가 붙어 있어. 이름표 시각이 시계랑 같으면 "맞아", 다르면 "고쳐"를 눌러.</li><li>틀려도 괜찮아. 점선이 이름표에 쓴 시각을 알려 줘.</li><li>한 판에 시계 10개.</li>',
-    'lock.trialN': '체험 {n}번', 'lock.locked': '', 'lock.title': '{name} 무료 체험이 끝났어!', 'lock.p': '마을의 하루, 몇 시야?, 별 지도, 펫은 언제든 할 수 있어!', 'lock.ask': '어른용', 'lock.ok': '좋아', 'trial.start': '무료 체험! {n}번 더 할 수 있어', 'trial.last': '무료 체험! 이번이 마지막이야', 'gate.buy': '구매하거나 프로모션 코드를 쓰려면 먼저 어른이 이 문제를 풀어 주세요.', 'buy.title': '모든 게임 열기', 'buy.list': '<li>세 게임({g})을 마음껏 할 수 있습니다.</li><li><b>한 번 구매로 계속 이용</b>: 구독 없음, 광고 없음, 추가 구매 없음.</li><li>이 기기의 모든 플레이어가 이용할 수 있습니다.</li>', 'buy.thanks': '구매해 주시면 제작자가 새 연습 게임을 계속 만드는 데 큰 힘이 됩니다. 감사합니다!', 'buy.go': '{p}에 구매', 'buy.goNoP': '구매', 'buy.restore': '구매 복원', 'buy.code': '프로모션 코드 사용', 'buy.later': '다음에', 'buy.codeAnd': '"구매"를 누른 뒤 Google Play 결제 화면에서 결제 수단을 누르고 "코드 사용"을 선택하세요.', 'buy.wait': '스토어에 연결 중…', 'buy.done': '열렸어! 세 게임을 언제든 할 수 있어!', 'buy.owned': '모두 열려 있습니다. 응원해 주셔서 감사합니다!', 'buy.noProd': '지금은 스토어 상품을 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'buy.codeOld': '이 기기에서는 앱 안에서 코드를 사용할 수 없습니다. App Store의 계정 페이지에서 사용해 주세요.', 'buy.pending': '결제가 아직 처리 중입니다. 완료되면 게임이 열립니다.', 'buy.fail': '구매가 완료되지 않았습니다. 다시 시도할 수 있습니다.', 'buy.none': '이 계정의 구매 내역이 없습니다.', 'buy.offline': '스토어에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'set.unlock': '모든 게임 열기', 'set.unlockD': '마을의 하루, 몇 시야?는 무료입니다. 한 번 구매하면 나머지 세 게임이 열리고, 학습 보고서에 예시와 연습 방법도 나옵니다', 'set.unlockOk': '세 게임이 모두 열렸어요', 'set.unlockGo': '보기', 'about.privLink': '개인정보 처리방침',
+    'mode.order': '순서대로', 'order.say': '{who}: 가장 이른 시각부터 차례로 눌러 줘!', 'order.more': '이건 {t}야. 더 이른 시각이 있어!', 'order.done': '{n}개 모두 정리했어!', 'order.doneAll': '전부 한 번에 맞혔어! 대단해!', 'q.order': '「순서대로」 {n}번 하기', 'help.orderT': '순서대로', 'help.order': '<li>카드가 4장 있어. 시계, 숫자, 글자 중 하나로 시각이 적혀 있어.</li><li><b>가장 이른</b> 시각부터 차례로 눌러. 맞히면 1, 2, 3, 4가 나와.</li><li>틀려도 괜찮아. 그 카드가 몇 시인지 알려 주니까 더 이른 걸 찾아 봐.</li><li>"얼마나 지났지?"를 고르면 오전과 오후가 섞여. 시계 밑에 시간대가 적혀 있고, 숫자는 24시간제야(15:20은 오후 3시 20분).</li><li>한 판에 5문제.</li>', 'vs.game': '무슨 게임?', 'vs.g.set': '시계 돌리기', 'vs.g.quick': '빨리 맞히기', 'vs.g.mem': '카드 뒤집기', 'vs.taskQ': '몇 시?', 'vs.rule.quick': '시계를 보고 맞는 시각을 눌러. 먼저 맞힌 사람이 1점, 5점이면 이겨! 틀리면 잠깐 기다려야 해.', 'vs.rule.mem': '번갈아 카드 2장을 뒤집어. 같은 시각이면 가져가고 한 번 더! 가장 많이 가져간 사람이 이겨!', 'vm.turn': '{who} 차례야', 'vm.tie': '비겼어! 한 번 더?', 'read.sayWait': '{who}: 버스는 {t2}에 와. 시계를 보고, 몇 분 더 기다려야 할까?', 'read.bus': '버스', 'menu.now': '지금 시각으로', 'lock.trialN': '체험 {n}번', 'lock.locked': '', 'lock.title': '{name} 무료 체험이 끝났어!', 'lock.p': '마을의 하루, 몇 시야?, 별 지도, 펫은 언제든 할 수 있어!', 'lock.ask': '어른용', 'lock.ok': '좋아', 'trial.start': '무료 체험! {n}번 더 할 수 있어', 'trial.last': '무료 체험! 이번이 마지막이야', 'gate.buy': '구매하거나 프로모션 코드를 쓰려면 먼저 어른이 이 문제를 풀어 주세요.', 'buy.title': '모든 게임 열기', 'buy.list': '<li>세 게임({g})을 마음껏 할 수 있습니다.</li><li><b>한 번 구매로 계속 이용</b>: 구독 없음, 광고 없음, 추가 구매 없음.</li><li>이 기기의 모든 플레이어가 이용할 수 있습니다.</li>', 'buy.thanks': '구매해 주시면 제작자가 새 연습 게임을 계속 만드는 데 큰 힘이 됩니다. 감사합니다!', 'buy.go': '{p}에 구매', 'buy.goNoP': '구매', 'buy.restore': '구매 복원', 'buy.code': '프로모션 코드 사용', 'buy.later': '다음에', 'buy.codeAnd': '"구매"를 누른 뒤 Google Play 결제 화면에서 결제 수단을 누르고 "코드 사용"을 선택하세요.', 'buy.wait': '스토어에 연결 중…', 'buy.done': '열렸어! 세 게임을 언제든 할 수 있어!', 'buy.owned': '모두 열려 있습니다. 응원해 주셔서 감사합니다!', 'buy.noProd': '지금은 스토어 상품을 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'buy.codeOld': '이 기기에서는 앱 안에서 코드를 사용할 수 없습니다. App Store의 계정 페이지에서 사용해 주세요.', 'buy.pending': '결제가 아직 처리 중입니다. 완료되면 게임이 열립니다.', 'buy.fail': '구매가 완료되지 않았습니다. 다시 시도할 수 있습니다.', 'buy.none': '이 계정의 구매 내역이 없습니다.', 'buy.offline': '스토어에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'set.unlock': '모든 게임 열기', 'set.unlockD': '마을의 하루, 몇 시야?는 무료입니다. 한 번 구매하면 나머지 세 게임이 열리고, 학습 보고서에 예시와 연습 방법도 나옵니다', 'set.unlockOk': '세 게임이 모두 열렸어요', 'set.unlockGo': '보기', 'about.privLink': '개인정보 처리방침',
     'p.night': '밤', 'p.morning': '아침', 'p.noon': '낮', 'p.afternoon': '오후', 'p.evening': '저녁',
     'ampm.am': '오전', 'ampm.pm': '오후',
     back: '‹ 메뉴', home: '메뉴로',
@@ -1087,7 +1099,7 @@ const STR = {
     'help.dayT': '마을의 하루', 'help.day': '<li>동물들은 하루에 할 일이 7개 있어. 몇 시에 하는지 보고 시계를 맞춰.</li><li>맞추면 동물이 나가고, 그 집에 불이 켜져.</li><li>틀려도 괜찮아. 점선이 맞는 자리를 알려 주니까 다시 해 봐!</li><li>자주 헷갈리는 시각은 더 자주 나와. 그만큼 더 연습할 수 있어.</li><li>7개가 다 켜지면 마을에서 불꽃놀이를 해!</li>',
     'help.readT': '몇 시야?', 'help.read': '<li>시계를 보고 카드 세 장 중에서 맞는 시각을 골라.</li><li>틀려도 다시 고르면 돼.</li><li>잘 아는 시각은 숫자로 쳐서 대답해: 시, 분 순서로 치고 "다 했어"를 눌러.</li>',
     'help.matchT': '짝 맞추기', 'help.match': '<li>두 장을 뒤집어서 같은 시각을 찾아.</li><li>시계, 숫자, 글자가 섞여 나와.</li>',
-    'help.vsT': '둘이서', 'help.vs': '<li>양쪽에 시계가 하나씩 있어. 먼저 맞추면 1점, 5점이면 이겨.</li><li>로봇이나 친구랑 할 수 있어 (친구는 위쪽 시계가 거꾸로야).</li>',
+    'help.vsT': '둘이서', 'help.vs': '<li>게임이 세 가지야: <b>시계 돌리기</b>(각자 시계를 맞춰서 먼저 맞추면 1점), <b>빨리 맞히기</b>(시계를 보고 맞는 시각을 먼저 누르면 1점), <b>카드 뒤집기</b>(번갈아 뒤집어서 가장 많이 가져가면 이겨).</li><li>로봇이나 친구랑 할 수 있어 (시계 돌리기와 빨리 맞히기에서는 친구 쪽 절반이 거꾸로야).</li>',
     'help.mapT': '별 지도', 'help.map': '<li>시각마다 별이 하나씩 있어. 몇 번 맞게 읽거나 맞추면 별이 켜져.</li><li>안쪽 고리가 1시, 바깥쪽 고리가 12시. 한 조각이 5분이야.</li><li>조각을 누르면 어떤 시각이 켜졌는지 보여.</li>',
     'help.questT': '미션', 'help.quest': '<li>하루에 미션 3개. 다 하면 배지를 받아.</li><li>다 못 해도 괜찮아.</li>',
     'about.title': '정보',
@@ -1130,11 +1142,10 @@ const STR = {
     legal: '© ianyclin · Sin anuncios · No necesita internet',
     't.oclock': '{art} {h} en punto', 't.half': '{art} {h} y media', 't.quarter': '{art} {h} y cuarto', 't.hm': '{art} {h} y {m}',
     'read.say24': '{who} pregunta: es {p}. ¿Cómo es en formato de 24 horas?', 'read.sayDur': '{who} salió a las {t1} y llegó a la hora del reloj. ¿Cuántos minutos?', 'hint.ok': 'Entendido', 'u.min': '{n} min', 'u.h24': 'formato 24 horas', 'hint.ampm': 'Si es {p}, en formato de 24 horas se suma 12: {h} + 12 = {H}.', 'hint.ampmAm': 'Si es {p}, en formato de 24 horas se queda igual: {h}.',
-    'hint.ampmSet': 'Las {H} son las {h} {p} ({H} − 12 = {h}). La tortuga apunta al {h}.', 'hint.minOne': 'Empieza en {m5}. Cada rayita es 1 minuto. ¡Cuenta cuántas rayitas más avanzó el conejo!', 'hint.dur1': 'De {t1} a {t2}: cuenta cuántos minutos avanzó el conejo.', 'help.read3': '<li>En "¿Cuánto tiempo?" también sale el formato de 24 horas (3 p. m. = 15:00) y "salió a las…, llegó a las…, ¿cuántos minutos?".</li>',
+    'hint.ampmSet': 'Las {H} son las {h} {p} ({H} − 12 = {h}). La tortuga apunta al {h}.', 'hint.minOne': 'Empieza en {m5}. Cada rayita es 1 minuto. ¡Cuenta cuántas rayitas más avanzó el conejo!', 'hint.dur1': 'De {t1} a {t2}: cuenta cuántos minutos avanzó el conejo.', 'help.read3': '<li>En "¿Cuánto tiempo?" también sale el formato de 24 horas (3 p. m. = 15:00), "salió a las…, llegó a las…, ¿cuántos minutos?" y "el autobús llega a las…, ¿cuántos minutos faltan?".</li>',
     'help.day3': '<li>En "¿Cuánto tiempo?" algunas horas están en formato de 24 horas: 15:20 son las 3:20 p. m., así que la tortuga apunta al 3.</li>', 'about.level3': 'El nivel 3 también practica el formato de 24 horas (escribir 15:20 al leer; poner 3:20 al ver 15:20), los minutos entre dos horas (si pasa por la hora en punto, la pista dibuja una línea de tiempo: primero hasta la hora en punto y luego el resto) y las rayitas de 1 minuto.',
     'town.new': '¡El pueblo tiene {x}!', 'deco.flowers': 'flores', 'deco.tree': 'un árbol grande', 'deco.bench': 'una banca', 'deco.swing': 'un columpio', 'deco.fountain': 'una fuente', 'deco.bakery': 'una panadería', 'deco.windmill': 'un molino', 'deco.balloon': 'un globo aerostático', 'help.townT': 'El pueblo', 'help.town': '<li>Si pones bien la hora, un animal sale de su casa.</li><li>Cada juego que terminas hace crecer el pueblo: flores, un árbol grande, una banca, un columpio, una fuente, una panadería, un molino y un globo aerostático.</li><li>El reloj de la torre marca la misma hora que el reloj del menú.</li>',
-    'mode.shop': 'El taller', 'menu.now': 'Ir a la hora de ahora', 'shop.say': 'El taller de {who}: ¿la etiqueta de este reloj está bien?', 'shop.yes': 'Bien', 'shop.fix': 'Arreglar', 'shop.good': '¡Sí! La etiqueta está bien.', 'shop.fixed': '¡Arreglado!', 'shop.oops': 'La etiqueta dice la hora punteada. No es la del reloj.', 'shop.wasOk': '¡Esta etiqueta estaba bien! Mira otra vez la tortuga y el conejo.', 'shop.done': '¡Revisaste {n} relojes hoy!', 'shop.doneAll': '¡Todos bien! ¡Qué buen relojero!', 'q.shop': 'Revisa {n} relojes en el taller', 'help.shopT': 'El taller', 'help.shop': '<li>Cada reloj tiene una etiqueta. Si la etiqueta dice la misma hora que el reloj, toca "Bien". Si no, toca "Arreglar".</li><li>¿Te equivocaste? No pasa nada: las agujas punteadas muestran lo que dice la etiqueta.</li><li>10 relojes por partida.</li>',
-    'lock.trialN': v => `${v.n} gratis`, 'lock.locked': '', 'lock.title': '¡Ya probaste {name}!', 'lock.p': '¡Siempre puedes jugar Día del pueblo, ¿Qué hora es?, el mapa y tu mascota!', 'lock.ask': 'Para adultos', 'lock.ok': 'OK', 'trial.start': v => `¡Prueba gratis! ${v.n === 1 ? 'Te queda' : 'Te quedan'} ${v.n}`, 'trial.last': '¡Prueba gratis! Es la última', 'gate.buy': 'Para comprar o usar un código promocional, primero un adulto debe responder esto.', 'buy.title': 'Desbloquear todos los juegos', 'buy.list': '<li>Juegue los tres juegos ({g}) todo lo que quiera.</li><li><b>Una sola compra, para siempre</b>: sin suscripción, sin anuncios, nada más que comprar.</li><li>Todos los jugadores de este dispositivo pueden jugar.</li>', 'buy.thanks': 'Su apoyo ayuda al autor a seguir creando juegos de práctica. ¡Gracias!', 'buy.go': 'Comprar por {p}', 'buy.goNoP': 'Comprar', 'buy.restore': 'Restaurar compra', 'buy.code': 'Usar código promocional', 'buy.later': 'Ahora no', 'buy.codeAnd': 'Toque "Comprar" y, en la pantalla de pago de Google Play, toque el método de pago y elija "Canjear código".', 'buy.wait': 'Conectando con la tienda…', 'buy.done': '¡Desbloqueado! Los tres juegos ya están disponibles.', 'buy.owned': 'Todo desbloqueado. ¡Gracias por su apoyo!', 'buy.noProd': 'El artículo no está disponible en la tienda en este momento. Inténtelo más tarde.', 'buy.codeOld': 'Este dispositivo no puede canjear códigos en la app. Canjéelo desde la página de su cuenta en el App Store.', 'buy.pending': 'El pago aún se está procesando. Los juegos se desbloquean cuando se complete.', 'buy.fail': 'La compra no se completó. Puede intentarlo de nuevo.', 'buy.none': 'No se encontró ninguna compra en esta cuenta.', 'buy.offline': 'No se puede conectar con la tienda. Inténtelo más tarde.', 'set.unlock': 'Desbloquear todos los juegos', 'set.unlockD': 'Día del pueblo y ¿Qué hora es? son gratis. Una compra desbloquea los otros tres juegos y agrega ejemplos y consejos al informe de avance', 'set.unlockOk': 'Los tres juegos están desbloqueados', 'set.unlockGo': 'Ver', 'about.privLink': 'Política de privacidad',
+    'mode.order': 'En orden', 'order.say': '{who}: ¡Toca primero la hora más temprana y sigue hasta la más tarde!', 'order.more': 'Esa es {t}. ¡Hay una más temprana!', 'order.done': '¡Ordenaste los {n} grupos!', 'order.doneAll': '¡Todo bien a la primera! ¡Genial!', 'q.order': 'Ordena {n} grupos en «En orden»', 'help.orderT': 'En orden', 'help.order': '<li>Hay 4 cartas. Cada una es una hora: un reloj, números o palabras.</li><li>Toca primero la <b>más temprana</b> y sigue hasta la más tarde. Las que aciertas muestran 1, 2, 3, 4.</li><li>¿Te equivocaste? No pasa nada: te dice qué hora es esa carta. Busca una más temprana.</li><li>En "¿Cuánto tiempo?" se mezclan la mañana y la tarde: los relojes dicen el momento del día y los números usan el formato de 24 horas (15:20 son las 3:20 de la tarde).</li><li>5 grupos por ronda.</li>', 'vs.game': '¿Qué juego?', 'vs.g.set': 'Gira el reloj', 'vs.g.quick': 'Rápido', 'vs.g.mem': 'Memoria', 'vs.taskQ': '¿Qué hora?', 'vs.rule.quick': 'Mira el reloj y toca la hora correcta. Quien acierta primero gana un punto. ¡Con 5 puntos ganas! Si fallas, esperas un momento.', 'vs.rule.mem': 'Por turnos, voltea dos cartas. ¿La misma hora? Te las quedas y sigues. ¡Gana quien tenga más parejas!', 'vm.turn': 'Turno de {who}', 'vm.tie': '¡Empate! ¿Otra vez?', 'read.sayWait': '{who}: El autobús llega a las {t2}. Mira el reloj. ¿Cuántos minutos faltan?', 'read.bus': 'Autobús', 'menu.now': 'Ir a la hora de ahora', 'lock.trialN': v => `${v.n} gratis`, 'lock.locked': '', 'lock.title': '¡Ya probaste {name}!', 'lock.p': '¡Siempre puedes jugar Día del pueblo, ¿Qué hora es?, el mapa y tu mascota!', 'lock.ask': 'Para adultos', 'lock.ok': 'OK', 'trial.start': v => `¡Prueba gratis! ${v.n === 1 ? 'Te queda' : 'Te quedan'} ${v.n}`, 'trial.last': '¡Prueba gratis! Es la última', 'gate.buy': 'Para comprar o usar un código promocional, primero un adulto debe responder esto.', 'buy.title': 'Desbloquear todos los juegos', 'buy.list': '<li>Juegue los tres juegos ({g}) todo lo que quiera.</li><li><b>Una sola compra, para siempre</b>: sin suscripción, sin anuncios, nada más que comprar.</li><li>Todos los jugadores de este dispositivo pueden jugar.</li>', 'buy.thanks': 'Su apoyo ayuda al autor a seguir creando juegos de práctica. ¡Gracias!', 'buy.go': 'Comprar por {p}', 'buy.goNoP': 'Comprar', 'buy.restore': 'Restaurar compra', 'buy.code': 'Usar código promocional', 'buy.later': 'Ahora no', 'buy.codeAnd': 'Toque "Comprar" y, en la pantalla de pago de Google Play, toque el método de pago y elija "Canjear código".', 'buy.wait': 'Conectando con la tienda…', 'buy.done': '¡Desbloqueado! Los tres juegos ya están disponibles.', 'buy.owned': 'Todo desbloqueado. ¡Gracias por su apoyo!', 'buy.noProd': 'El artículo no está disponible en la tienda en este momento. Inténtelo más tarde.', 'buy.codeOld': 'Este dispositivo no puede canjear códigos en la app. Canjéelo desde la página de su cuenta en el App Store.', 'buy.pending': 'El pago aún se está procesando. Los juegos se desbloquean cuando se complete.', 'buy.fail': 'La compra no se completó. Puede intentarlo de nuevo.', 'buy.none': 'No se encontró ninguna compra en esta cuenta.', 'buy.offline': 'No se puede conectar con la tienda. Inténtelo más tarde.', 'set.unlock': 'Desbloquear todos los juegos', 'set.unlockD': 'Día del pueblo y ¿Qué hora es? son gratis. Una compra desbloquea los otros tres juegos y agrega ejemplos y consejos al informe de avance', 'set.unlockOk': 'Los tres juegos están desbloqueados', 'set.unlockGo': 'Ver', 'about.privLink': 'Política de privacidad',
     'p.night': 'de la noche', 'p.morning': 'de la mañana', 'p.noon': 'del mediodía', 'p.afternoon': 'de la tarde', 'p.evening': 'de la noche',
     'ampm.am': 'a. m.', 'ampm.pm': 'p. m.',
     back: '‹ Menú', home: 'Volver al menú',
@@ -1166,7 +1177,7 @@ const STR = {
     'help.dayT': 'Día del pueblo', 'help.day': '<li>Los animales tienen 7 cosas que hacer cada día. Pon el reloj a la hora correcta.</li><li>Si aciertas, el animal sale y se enciende la luz de su casa.</li><li>¿Te equivocaste? No pasa nada. Las agujas punteadas te muestran el lugar. ¡Prueba otra vez!</li><li>Las horas que te confunden salen más seguido, así practicas más.</li><li>¡Con las 7 luces encendidas, el pueblo lanza fuegos artificiales!</li>',
     'help.readT': '¿Qué hora es?', 'help.read': '<li>Mira el reloj y elige la hora correcta entre tres cartas.</li><li>¿Elegiste mal? Elige otra vez.</li><li>Las horas que ya sabes bien se escriben con números: primero la hora, luego los minutos, y toca "Listo".</li>',
     'help.matchT': 'Parejas', 'help.match': '<li>Voltea dos cartas y busca la misma hora.</li><li>Pueden salir relojes, horas en números y palabras.</li>',
-    'help.vsT': 'Dos jugadores', 'help.vs': '<li>Dos relojes, uno para cada uno. El primero que pone bien el suyo gana un punto. Con 5 puntos ganas.</li><li>Juega contra el robot o un amigo (para tu amigo, el reloj de arriba está al revés).</li>',
+    'help.vsT': 'Dos jugadores', 'help.vs': '<li>Tres juegos: <b>Gira el reloj</b> (cada uno pone su reloj; el primero que acierta gana un punto), <b>Rápido</b> (mira el reloj; el primero que toca la hora correcta gana un punto) y <b>Memoria</b> (por turnos volteas cartas; gana quien tenga más parejas).</li><li>Juega contra el robot o un amigo (en Gira el reloj y Rápido, la mitad de arriba está al revés para tu amigo).</li>',
     'help.mapT': 'Mapa de estrellas', 'help.map': '<li>Cada hora tiene una estrella. Léela o ponla bien varias veces y se enciende.</li><li>El aro de adentro es la 1, el de afuera son las 12. Cada porción son 5 minutos.</li><li>Toca una porción para ver qué horas están encendidas.</li>',
     'help.questT': 'Misiones', 'help.quest': '<li>3 misiones al día. Termínalas todas y ganas una medalla.</li><li>¿No las terminaste? También está bien.</li>',
     'about.title': 'Acerca de',
@@ -1443,7 +1454,7 @@ const ART = (() => {
 // 圖從哪裡來：assets/clay/ 裡有的（CLAY 列出的，ChatGPT 生成的軟陶插畫）用檔案，沒有的用上面自己畫的
 const CLAY = new Set('bakery balloon bear bench bunny bush cloud1 cloud2 flowers fountain g-bow g-crown g-glasses g-hat g-scarf g-star house-0 house-1 house-2 house-3 house-4 house-5 i-acorn i-alarm i-bulb i-cards i-finger i-gear i-house i-lock i-map i-now i-party i-paw i-quest i-robot i-star i-starhappy i-trophy i-two i-wrench i-zzz i-cookie i-honey i-nut i-berry i-cake i-candy i-note g-wings g-cape pet-legend-0 pet-legend-1 pet-legend-2 pet-legend-3 pet-legend-4 pet-unicorn-0 pet-unicorn-1 pet-unicorn-2 pet-unicorn-3 pet-unicorn-4 pet-phoenix-0 pet-phoenix-1 pet-phoenix-2 pet-phoenix-3 pet-phoenix-4 moon owl p-backpack p-ball p-bath p-book p-books p-bowl p-pot p-riceball pet-bear-0 pet-bear-1 pet-bear-2 pet-bear-3 pet-bear-4 pet-owl-0 pet-owl-1 pet-owl-2 pet-owl-3 pet-owl-4 pet-squirrel-0 pet-squirrel-1 pet-squirrel-2 pet-squirrel-3 pet-squirrel-4 rabbithead squirrel sun swing title tower tree turtle windmill'.split(' '));
 // 同一張圖的別名（圖示借用小東西、烏龜、月亮、蛋的圖）
-const CLAY_AS = { 'i-bowl': 'p-bowl', 'i-backpack': 'p-backpack', 'i-riceball': 'p-riceball', 'i-book': 'p-book', 'i-ball': 'p-ball', 'i-pot': 'p-pot', 'i-bath': 'p-bath', 'i-books': 'p-books', 'i-turtle': 'turtle', 'i-moon': 'moon', 'i-egg': 'pet-owl-0', zzz: 'i-zzz', rabbit: 'bunny' };
+const CLAY_AS = { 'i-sun': 'sun', 'i-bowl': 'p-bowl', 'i-backpack': 'p-backpack', 'i-riceball': 'p-riceball', 'i-book': 'p-book', 'i-ball': 'p-ball', 'i-pot': 'p-pot', 'i-bath': 'p-bath', 'i-books': 'p-books', 'i-turtle': 'turtle', 'i-moon': 'moon', 'i-egg': 'pet-owl-0', zzz: 'i-zzz', rabbit: 'bunny' };
 const clayName = name => { const n = CLAY_AS[name] || name; return CLAY.has(n) ? n : ''; };
 const artSrc = name => clayName(name) ? `assets/clay/${clayName(name)}.webp` : ART.url(name);
 const ic = name => `<img class="ic" src="${artSrc('i-' + name)}" alt="" aria-hidden="true" draggable="false">`;
@@ -1468,7 +1479,7 @@ const saveWho = () => { if (bkFrozen) return; try { localStorage.setItem(PKEY, J
 const whoCur = () => WHO.list.find(x => x.id === WHO.cur) || WHO.list[0];
 KEY = keyFor(WHO.cur);
 const ERRS = ['hourLate', 'minIndex', 'handSwap', 'halfHour', 'minNear', 'hourOff', 'minOne', 'carry', 'ampm', 'read12', 'other'];   // 撥鐘／讀鐘的錯法（minNear 差一格、hourOff 小時差很多、carry 跨整點、other 判不出來）
-const QIDS = ['day', 'read', 'set', 'star', 'match', 'vs', 'shop'];
+const QIDS = ['day', 'read', 'set', 'star', 'match', 'vs', 'order'];
 // ---------- 寵物資料：住在鐘樓的動物（圖在 ART.pet）
 const PET_KINDS = Object.create(null); Object.assign(PET_KINDS, { owl: { c: '#8a6fd1' }, squirrel: { c: '#e38b4f' }, bear: { c: '#8c5a3c' }, legend: { c: '#b39ddb', lock: { b: 10, s: 1 } }, unicorn: { c: '#f6a5c0', lock: { b: 15, s: 1 } }, phoenix: { c: '#f2994a', lock: { b: 20, s: 2 } } });
 // 隱藏寵物（傳說蛋）：徽章夠多、而且送過幾隻寵物回家才能選，一隻比一隻難（大約玩 10 天、2 週、3 週；養一隻到究極約一週，所以送回家的數量不能太多）；插畫還沒切進來的只顯示「即將登場」
@@ -1877,7 +1888,7 @@ const Town = (() => {
 
 // ---------- 小鎮會長大：玩完幾次就多一樣東西
 const DECOR = [{ id: 'flowers', at: 1 }, { id: 'tree', at: 2 }, { id: 'bench', at: 4 }, { id: 'swing', at: 6 }, { id: 'fountain', at: 9 }, { id: 'bakery', at: 13 }, { id: 'windmill', at: 18 }, { id: 'balloon', at: 24 }];
-const townPts = () => num(DB.best.days) * 2 + num(DB.best.reads) + num(DB.best.matches) + num(DB.best.vs) + num(DB.best.shops);
+const townPts = () => num(DB.best.days) * 2 + num(DB.best.reads) + num(DB.best.matches) + num(DB.best.vs) + num(DB.best.shops) + num(DB.best.orders);   // shops：1.0 以前的修鐘店，舊紀錄照樣算
 // 回到主選單時看看小鎮有沒有長大：有就說一聲、在那個東西上放煙火
 function townGrow() {
   const n = DECOR.filter(d => townPts() >= d.at).length, seen = num(DB.town.seen);
@@ -1941,12 +1952,12 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; for 
 // ---------- 模式（還在蓋）
 let toastT = 0;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; el.classList.toggle('mid', mode === 'versus'); clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2200); }
-$('#modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b) return; ac(); if (!paidGate(b.dataset.mode)) return; if (b.dataset.mode === 'day') { Day.start(); return; } if (b.dataset.mode === 'read') { Read.start(); return; } if (b.dataset.mode === 'match') { Match.start(); return; } if (b.dataset.mode === 'versus') { Versus.open(); return; } if (b.dataset.mode === 'shop') { Shop.start(); return; } toast(tx('soon')); SFX.ding(); });
+$('#modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b) return; ac(); if (!paidGate(b.dataset.mode)) return; if (b.dataset.mode === 'day') { Day.start(); return; } if (b.dataset.mode === 'read') { Read.start(); return; } if (b.dataset.mode === 'match') { Match.start(); return; } if (b.dataset.mode === 'versus') { Versus.open(); return; } if (b.dataset.mode === 'order') { Order.start(); return; } toast(tx('soon')); SFX.ding(); });
 
 // ---------- 畫面切換
 function show(name) { $$('.screen').forEach(sc => sc.hidden = sc.id !== 's-' + name); mode = name; Town.redraw(); $('#toast').hidden = true; if (name !== 'menu') SFX.chimeStop(); Music.track(name === 'menu' ? Music.forTime(clock.get().tot) : name === 'tut' || name === 'map' || name === 'pet' ? 'town' : 'play'); }
 $$('[data-home]').forEach(b => b.addEventListener('click', goHome));
-function goHome() { Day.stop(); Read.stop(); Match.stop(); Versus.stop(); Shop.stop(); show('menu'); refreshMenu(); showTime(clock.get().tot); fitTitle(); townGrow(); }
+function goHome() { Day.stop(); Read.stop(); Match.stop(); Versus.stop(); Order.stop(); show('menu'); refreshMenu(); showTime(clock.get().tot); fitTitle(); townGrow(); }
 
 // ---------- 粒子（慶祝用）
 const FX = (() => {
@@ -1989,63 +2000,77 @@ function classifySet(T, A) {
   return 'other';
 }
 
-// ---------- 貓頭鷹的修鐘店：鐘掛著標籤，標籤對就按「對」，不對就按「要修」。錯的標籤專挑孩子常犯的錯
-const clock5 = Clock($('#clock5'), { snap: 1, drag: false });
-const Shop = (() => {
-  const N = 10, WHOS = ['owl', 'bear', 'rabbit', 'squirrel'];
+// ---------- 誰先誰後：4 張卡（指針鐘、數字鐘、文字），從最早的點到最晚的。一輪 5 組
+// 等級 1、2 的 4 個時刻都在同一個半天（鐘面看不出上下午）；等級 2 常放一對「7:50 和 8:10」（時針快到 8 的 7:50 最容易看成 8 點多）；
+// 等級 3 跨上下午：指針鐘下面寫時段、數字鐘用 24 小時制，也常放一對「11:40 和 12:10／1:10」（過了中午鐘又從 1 開始）
+const Order = (() => {
+  const N = 5, CARDS = 4, WHOS = ['owl', 'bear', 'rabbit', 'squirrel'];
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuffle = a => a.sort(() => Math.random() - 0.5);
+  const pad = m => String(m).padStart(2, '0');
   let S = null;
-  const key = (h, m) => `r:${h % 12 || 12}:${m}`;
-  // 出題：照讀鐘的權重（錯過的、會誘發弱點的時刻多出）
-  function pick() {
-    const L = DB.set.level, step = L === 1 ? 30 : L === 3 ? 1 : 5, E = DB.errs, c = [];
-    for (let h = 1; h <= 12; h++) for (let m = 0; m < 60; m += step) {
-      let w = 1; const f = DB.facts[key(h, m)]; if (f) w += f.err * 6; else w += 0.5;
-      if (num(E.hourLate) > 0.1 && m >= 35) w += 3 * E.hourLate; if (num(E.minIndex) > 0.1 && m % 30 !== 0) w += 3 * E.minIndex; if (num(E.halfHour) > 0.1 && m === 30) w += 3 * E.halfHour; if (num(E.read12) > 0.1 && h === 12) w += 3 * E.read12;
-      if (S.recent.some(r => r[0] === h && r[1] === m)) w *= 0.05; c.push([h, m, w]);
+  function times() {
+    const L = DB.set.level, out = [], far = (t, g) => out.every(x => Math.abs(x - t) >= g);
+    const half = Math.random() < 0.5 ? [6, 11] : [13, 20];   // 早上 6～11 點、下午 1～8 點
+    if (L === 1) { while (out.length < CARDS) { const t = rnd(half[0], half[1]) * 60 + (Math.random() < 0.5 ? 0 : 30); if (far(t, 30)) out.push(t); } }
+    else if (L === 2) {
+      if (Math.random() < 0.6) { const h = rnd(half[0], half[1] - 1); out.push(h * 60 + rnd(10, 11) * 5, (h + 1) * 60 + rnd(1, 2) * 5); }
+      while (out.length < CARDS) { const t = rnd(half[0], half[1]) * 60 + rnd(0, 11) * 5; if (far(t, 10)) out.push(t); }
+    } else {
+      if (Math.random() < 0.6) out.push(rnd(10, 11) * 60 + rnd(7, 11) * 5, rnd(12, 13) * 60 + rnd(1, 6) * 5);
+      while (out.length < CARDS) { const t = rnd(6, 21) * 60 + rnd(0, 11) * 5; if (far(t, 15)) out.push(t); }
     }
-    let r = Math.random() * c.reduce((a, x) => a + x[2], 0); for (const x of c) { r -= x[2]; if (r <= 0) { S.recent.push(x); if (S.recent.length > 4) S.recent.shift(); return x; } } return c[0];
+    return out;
   }
-  const fmt = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
-  function start() { S = { i: 0, right: 0, recent: [], q: null }; show('shop'); $('#o-sdone').hidden = true; next(); }
-  function stop() { clock5.ghost(null); clock5.countStop(); S = null; }
-  function prog() { $('#shop-prog').innerHTML = `<span aria-hidden="true">${ic('wrench')}</span>${tx('read.prog', { n: S.i, t: N })}`; }
+  // 卡片的樣子：前兩個（容易搞混的那一對）一定是指針鐘，另外兩張是數字或文字（同一種最多兩張）。英文的文字跟數字差不多，只有整點半點才用；西班牙文加 15 分；等級 3 的英文不用文字（說不出上下午）
+  function reps(ts) {
+    const L = DB.set.level;
+    return ts.map((t, i) => { if (i < 2) return 'a'; const m = t % 60, r = ['d'];   /* 指針鐘已經有兩張了：同一種樣子最多兩張 */ if (LANG === 'en' ? (L !== 3 && m % 30 === 0) : LANG === 'es' ? m % 15 === 0 : true) r.push('w'); return r[rnd(0, r.length - 1)]; });
+  }
+  const say = t => { const w = timeWords(t); return DB.set.level !== 3 ? w.main : LANG === 'en' ? `${w.digital} ${w.ampm}` : timePhrase(w); };
+  function face(t, r) {
+    const L = DB.set.level, w = timeWords(t);
+    if (r === 'd') return `<span class="dg">${L === 3 ? `${Math.floor(t / 60)}:${pad(t % 60)}` : w.digital}</span>`;
+    if (r === 'w') return `<span class="wd">${esc(say(t))}</span>`;
+    const d = document.createElement('div'), c = Clock(d, { drag: false, snap: 1, ring: false }); c.set(Math.floor(t / 60), t % 60);
+    return d.innerHTML + (L === 3 ? `<span class="oper">${esc(w.period)}</span>` : '');
+  }
+  function start() { S = { i: 0, right: 0, q: null }; show('order'); $('#o-odone').hidden = true; Town.set(clock.get().tot); next(); }
+  function stop() { S = null; }
+  function prog() { $('#order-prog').innerHTML = `<span aria-hidden="true">${ic('sun')}</span>${tx('read.prog', { n: S.i + (S.q && S.q.done ? 1 : 0), t: N })}`; }
   function next() {
-    const [h, m] = pick(), who = WHOS[S.i % WHOS.length];
-    let tag = ['ok', h, m];
-    if (Math.random() < 0.55) { const o = Read.options(h, m).filter(x => x[0] !== 'ok'); if (o.length) tag = o[0]; }   // 一半多一點的標籤是錯的：錯法照孩子的弱點挑（同讀鐘的干擾卡）
-    const H = h === 12 ? 12 : h < 6 ? h + 12 : Math.random() < 0.5 ? h : h + 12;
-    S.q = { h, m, tag, who, at: now(), done: false, wrong: false };
-    clock5.set(H, m); clock5.ghost(null); clock5.countStop(); Town.set(H * 60 + m);
-    $('#shop-emo').innerHTML = av(who); $('#shop-say').textContent = tx('shop.say', { who: tx('who.' + who) });
-    const words = DB.set.level === 1 && LANG !== 'en' && Math.random() < 0.5, el = $('#shop-tag');   // 等級 1 有時候寫成文字（「7 點半」），練看字
-    el.className = 'tag' + (words ? ' words' : ''); el.textContent = words ? timeWords(tag[1] * 60 + tag[2]).main : fmt(tag[1], tag[2]);
-    $('#shop-hint').hidden = true; $('#shop-yes').disabled = false; $('#shop-fix').disabled = false; prog();
+    const ts = times(), rs = reps(ts), who = WHOS[S.i % WHOS.length];
+    const cards = shuffle(ts.map((t, i) => ({ t, r: rs[i], done: false })));
+    S.q = { cards, order: ts.slice().sort((a, b) => a - b), k: 0, miss: 0, step: 0, done: false };
+    $('#order-emo').innerHTML = av(who); $('#order-emo').className = 'emo'; $('#order-say').textContent = tx('order.say', { who: tx('who.' + who) });
+    $('#ogrid').innerHTML = cards.map((c, i) => `<button type="button" class="ocard" data-i="${i}" aria-label="${esc(say(c.t))}">${face(c.t, c.r)}<b class="onum" aria-hidden="true"></b></button>`).join('');
+    $('#order-hint').hidden = true; prog(); Town.redraw();
   }
-  function answer(sayOk) {
-    const q = S && S.q; if (!q || q.done) return; ac(); q.done = true; $('#shop-yes').disabled = true; $('#shop-fix').disabled = true;
-    const tagOk = q.tag[0] === 'ok', right = sayOk === tagOk, k = key(q.h, q.m), el = $('#shop-tag'), hint = $('#shop-hint');
-    if (right) {
-      S.right++; record(k, true, now() - q.at, null, tagOk ? inducible(q.h, q.m) : [q.tag[0]]); Pet.earn(1); Quest.add('read'); Quest.add('shop'); Quest.add('star'); SFX.ding();
-      if (!tagOk) { el.classList.add('fixed'); el.classList.remove('words'); el.textContent = fmt(q.h, q.m); SFX.bell(); }   // 修好：標籤換成對的時間
-      hint.className = 'bubble good'; hint.textContent = tx(tagOk ? 'shop.good' : 'shop.fixed'); hint.hidden = false;
-      const r = el.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 24); const emo = $('#shop-emo'); emo.classList.remove('jump'); void emo.offsetWidth; emo.classList.add('jump');
-      const me = S; setTimeout(() => { if (S !== me) return; if (++S.i < N) next(); else finish(); }, 1100); return;
+  function tap(i) {
+    const q = S && S.q; if (!q || q.done) return; const c = q.cards[i], el = $(`#ogrid .ocard[data-i="${i}"]`); if (!c || c.done) return;
+    const emo = $('#order-emo');
+    if (c.t === q.order[q.k]) {
+      c.done = true; q.k++; el.classList.add('done'); el.querySelector('.onum').textContent = q.k; $$('#ogrid .ocard.glow').forEach(e => e.classList.remove('glow')); $('#order-hint').hidden = true;
+      if (c.r === 'a' && !q.step) { const h = Math.floor(c.t / 60) % 12 || 12, m = c.t % 60; record(`r:${h}:${m}`, true, 0, null, inducible(h, m)); }   // 指針鐘一次就點對：讀對了
+      q.step = 0;
+      if (q.k < CARDS) { SFX.tick(); return; }
+      q.done = true; if (!q.miss) S.right++; prog(); SFX.ding(); Pet.earn(1); Quest.add('order');
+      const r = $('#ogrid').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 28); emo.classList.remove('jump'); void emo.offsetWidth; emo.classList.add('jump');
+      const me = S; setTimeout(() => { if (S !== me) return; if (++S.i < N) next(); else finish(); }, 1200);
+      return;
     }
-    // 看錯：錯的標籤說「對」→ 記成那一種錯，虛線畫出標籤寫的時間；對的標籤說「要修」→ 提醒再看一次
-    Quest.add('shop');
-    if (!tagOk) { record(k, false, 0, q.tag[0], null); clock5.ghost(q.tag[1], q.tag[2]); hint.textContent = tx('shop.oops') + ' ' + tx(['hourLate', 'halfHour', 'minIndex', 'handSwap', 'minNear', 'hourOff', 'read12'].includes(q.tag[0]) ? 'hint.' + q.tag[0] : 'hint.other', { h1: q.h, h2: q.h % 12 + 1 }); el.classList.add('no'); }
-    else { record(k, false, 0, 'other', null); hint.textContent = tx('shop.wasOk'); }
-    hint.className = 'bubble over'; hint.insertAdjacentHTML('beforeend', `<button type="button" class="btn" id="shop-hint-ok">${esc(tx('hint.ok'))}</button>`); hint.hidden = false;
-    const emo = $('#shop-emo'); emo.classList.remove('tilt'); void emo.offsetWidth; emo.classList.add('tilt'); SFX.hm();
+    // 點錯：說出那張是幾點，再找更早的；同一步錯兩次，最早的那張發亮
+    q.miss++; q.step++; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); SFX.hm();
+    const hint = $('#order-hint'); hint.className = 'bubble'; hint.textContent = tx('order.more', { t: say(c.t) }); hint.hidden = false;
+    if (q.step >= 2) { const j = q.cards.findIndex(x => !x.done && x.t === q.order[q.k]); $(`#ogrid .ocard[data-i="${j}"]`).classList.add('glow'); }
+    emo.classList.remove('tilt'); void emo.offsetWidth; emo.classList.add('tilt');
   }
   function finish() {
-    const all = S.right === N; $('#sdone-stars').innerHTML = ic(all ? 'starhappy' : S.right >= N / 2 ? 'star' : 'moon'); $('#sdone-h').textContent = all ? tx('shop.doneAll') : tx('shop.done', { n: N });
-    if (all) FX.confetti(70); $('#o-sdone').hidden = false; DB.best.shops = num(DB.best.shops) + 1; save();
+    const all = S.right === N; $('#odone-stars').innerHTML = ic(all ? 'starhappy' : 'star'); $('#odone-h').textContent = all ? tx('order.doneAll') : tx('order.done', { n: N });
+    if (all) FX.confetti(70); else FX.confetti(30); $('#o-odone').hidden = false; DB.best.orders = num(DB.best.orders) + 1; save();
   }
-  $('#shop-yes').addEventListener('click', () => answer(true)); $('#shop-fix').addEventListener('click', () => answer(false));
-  $('#shop-hint').addEventListener('click', e => { if (!e.target.closest('#shop-hint-ok') || !S) return; $('#shop-hint').hidden = true; clock5.ghost(null); if (++S.i < N) next(); else finish(); });
-  $('#sdone-again').addEventListener('click', start); $('#sdone-home').addEventListener('click', () => { $('#o-sdone').hidden = true; goHome(); });
-  return { start, stop, q: () => S && S.q };
+  $('#ogrid').addEventListener('click', e => { const b = e.target.closest('.ocard'); if (b) tap(+b.dataset.i); });
+  $('#odone-again').addEventListener('click', start); $('#odone-home').addEventListener('click', () => { $('#o-odone').hidden = true; goHome(); });
+  return { start, stop, s: () => S, tap };
 })();
 
 // ---------- 時間線：從 t1 到 t2（一天裡的分鐘），跨過整點就分兩段，先畫到整點、再畫剩下的；每段上面寫幾分
@@ -2175,8 +2200,8 @@ const Read = (() => {
     return shuffle([['ok', h, m], ...out]);
   }
   // 等級 3：這一題考什麼。一般讀鐘、24 小時制、走了幾分鐘；常搞錯上下午／忘了跨整點的孩子，那一種比較常出
-  let forceKind = '';   // 測試用：只出某一種題
-  function kind() { if (forceKind) return forceKind; if (DB.set.level !== 3) return 'clock'; const E = DB.errs, w = [['clock', 1.2], ['h24', 1 + 3 * num(E.ampm)], ['dur', 1 + 3 * num(E.carry)]]; if (S.lastKind) w.forEach(x => { if (x[0] === S.lastKind) x[1] *= 0.5; }); let r = Math.random() * w.reduce((a, x) => a + x[1], 0); for (const x of w) { r -= x[1]; if (r <= 0) return x[0]; } return 'clock'; }
+  let forceKind = '';   // 測試用：只出某一種題（'wait' 是 dur 的「還要等多久」問法）
+  function kind() { if (forceKind) return forceKind === 'wait' ? 'dur' : forceKind; if (DB.set.level !== 3) return 'clock'; const E = DB.errs, w = [['clock', 1.2], ['h24', 1 + 3 * num(E.ampm)], ['dur', 1 + 3 * num(E.carry)]]; if (S.lastKind) w.forEach(x => { if (x[0] === S.lastKind) x[1] *= 0.5; }); let r = Math.random() * w.reduce((a, x) => a + x[1], 0); for (const x of w) { r -= x[1]; if (r <= 0) return x[0]; } return 'clock'; }
   function pick24() {   // 早上 7 點到晚上 9 點，下午晚上多一點（要加 12 的才是重點）
     const c = []; for (let H = 7; H <= 21; H++) for (let m = 0; m < 60; m += 1) { const f = DB.facts[`a:${H}:${m}`]; let w = (H >= 13 ? 3 : 1) * (m % 5 === 0 ? 1 : 0.4) + (f ? f.err * 6 : 0); if (S.recent.some(r => r[0] % 12 === H % 12 && r[1] === m)) w *= 0.05; c.push([H, m, w]); }
     let r = Math.random() * c.reduce((a, x) => a + x[2], 0); for (const x of c) { r -= x[2]; if (r <= 0) { S.recent.push([x[0] % 12 || 12, x[1]]); if (S.recent.length > 4) S.recent.shift(); return x; } } return c[0];
@@ -2203,12 +2228,13 @@ const Read = (() => {
   }
   // 等級 3 的兩種題：都用鍵盤；鐘上是那個時刻（24 小時制）或到的時刻（走了幾分鐘）
   function nextL3(kd, who) {
-    let q; if (kd === 'h24') { const [H, m] = pick24(); q = { kind: 'h24', H, h: H % 12 || 12, m, T: H * 60 + m }; } else { const [t1, d] = pickDur(); const T = t1 + d; q = { kind: 'dur', t1, d, T, h: Math.floor(T / 60) % 12 || 12, m: T % 60 }; }
+    let q; if (kd === 'h24') { const [H, m] = pick24(); q = { kind: 'h24', H, h: H % 12 || 12, m, T: H * 60 + m }; } else { const [t1, d] = pickDur(); const T = t1 + d, wait = forceKind === 'wait' || (!forceKind && Math.random() < 0.5); q = { kind: 'dur', wait, t1, d, T, h: Math.floor((wait ? t1 : T) / 60) % 12 || 12, m: (wait ? t1 : T) % 60 }; }   // wait：鐘上是現在，寫出公車幾點來（還要等多久）；不然鐘上是到的時刻
     S.q = Object.assign(q, { who, keys: true, at: now(), fk: 0, wrong: false, typed: '' });
-    clock3.set(Math.floor(q.T / 60), q.T % 60); Town.set(q.T); clock3.ghost(null); clock3.countStop();
+    const onClock = q.wait ? q.t1 : q.T; clock3.set(Math.floor(onClock / 60), onClock % 60); Town.set(onClock); clock3.ghost(null); clock3.countStop();
     $('#read-emo').innerHTML = av(who); $('#read-emo').className = 'emo';
     const wT = timeWords(q.T);
     if (kd === 'h24') $('#read-say').textContent = tx('read.say24', { who: tx('who.' + who), p: wT.period });
+    else if (q.wait) { $('#read-say').textContent = tx('read.sayWait', { who: tx('who.' + who), t2: wT.digital }); $('#read-target').innerHTML = `<small>${esc(tx('read.bus'))}</small> ${wT.digital}`; $('#read-target').hidden = false; }
     else { const w1 = timeWords(q.t1); $('#read-say').textContent = tx('read.sayDur', { who: tx('who.' + who), t1: w1.digital }); $('#read-target').innerHTML = `${w1.digital}<small>→ ?</small>`; $('#read-target').hidden = false; }
     $('#read-hint').hidden = true; prog(); $('#read-opts').hidden = true; $('#read-pad').hidden = false; $('#clock3').classList.add('small'); renderPad(); fitRead();
   }
@@ -2298,12 +2324,12 @@ const Gate = (() => {
 $('#set-reset').addEventListener('click', () => Gate.open(() => { const lang = DB.set.lang; DB = fresh(); DB.set.lang = lang; DB.tut = true; save(); setRingAll(DB.set.ring); Music.start(); setLang(); renderSet(); clock.setSnap(5); clock.set(7, 0); showTime(clock.get().tot); Quest.ensure(); refreshMenu(); toast(tx('reset.done')); }, true));   // 只清目前這個人的紀錄（名字和其他人不動）
 
 // ---------- App 版解鎖（網頁版全部免費，照九九）
-// App 裡小鎮的一天、幾點了、星圖、寵物、每日任務免費；配對、修鐘店、兩個人一起各試玩 3 次，之後一次購買 ticktown.unlock_all（Capgo native-purchases，StoreKit 2／Play Billing，不經過第三方伺服器）。
+// App 裡小鎮的一天、幾點了、星圖、寵物、每日任務免費；配對、誰先誰後、兩個人一起各試玩 3 次，之後一次購買 ticktown.unlock_all（Capgo native-purchases，StoreKit 2／Play Billing，不經過第三方伺服器）。
 // 解鎖是整台裝置的（不分玩家），存在 UL_KEY；真正的依據是商店：每次開啟、回前景都會再問一次（重裝 app 也會自己回來）。購買在家長關卡（a + b × c）後面；孩子看得到的字不提價錢。
 const CAP = window.Capacitor;
 const APP = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
 const IOS = APP && CAP.getPlatform && CAP.getPlatform() === 'ios';
-const PAID = ['match', 'shop', 'versus'], UL_KEY = 'tick-town-unlock', IAP_ID = 'ticktown.unlock_all', TRIALS = 3;
+const PAID = ['match', 'order', 'versus'], UL_KEY = 'tick-town-unlock', IAP_ID = 'ticktown.unlock_all', TRIALS = 3;
 let UL = { ok: false, trial: {} };
 try { const u = JSON.parse(localStorage.getItem(UL_KEY) || 'null'); if (u && typeof u === 'object' && !Array.isArray(u)) { const tr = {}; if (u.trial && typeof u.trial === 'object') PAID.forEach(m => { const v = Math.round(num(u.trial[m])); if (v > 0) tr[m] = Math.min(TRIALS, v); }); UL = { ok: u.ok === true, trial: tr }; } } catch (e) {}
 const saveUL = () => { try { localStorage.setItem(UL_KEY, JSON.stringify(UL)); } catch (e) {} };
@@ -2380,7 +2406,7 @@ $('#about-privacy').addEventListener('click', () => Gate.open(() => { window.ope
 
 // ---------- 每日任務：每天 3 個，做完徽章 +1、連續天數；沒有懲罰、沒有過期提醒
 const Quest = (() => {
-  const POOL = [{ id: 'day', n: 1, em: 'house' }, { id: 'read', n: 8, em: 'alarm' }, { id: 'set', n: 5, em: 'turtle' }, { id: 'star', n: 2, em: 'star' }, { id: 'match', n: 1, em: 'cards' }, { id: 'vs', n: 1, em: 'two' }, { id: 'shop', n: 6, em: 'wrench' }];
+  const POOL = [{ id: 'day', n: 1, em: 'house' }, { id: 'read', n: 8, em: 'alarm' }, { id: 'set', n: 5, em: 'turtle' }, { id: 'star', n: 2, em: 'star' }, { id: 'match', n: 1, em: 'cards' }, { id: 'vs', n: 1, em: 'two' }, { id: 'order', n: 3, em: 'sun' }];
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const stars = () => { let n = 0; for (let h = 1; h <= 12; h++) for (let m = 0; m < 60; m += 5) if (StarMap.stateOf(h, m) === 'star') n++; return n; };
@@ -2469,60 +2495,149 @@ const Match = (() => {
   }
   $('#mgrid').addEventListener('click', e => { const b = e.target.closest('.mcard'); if (b) { ac(); flip(+b.dataset.i); } });
   $('#mdone-again').addEventListener('click', start); $('#mdone-home').addEventListener('click', () => { $('#o-mdone').hidden = true; goHome(); });
-  return { start, stop, s: () => S };
+  return { start, stop, s: () => S, times, reps, face };
 })();
 
-// ---------- 兩個人一起：上下分割，各撥各的鐘，先撥對拿一分，5 分贏；可以跟機器人比
+// ---------- 兩個人一起：三種玩法，都可以跟機器人或另一個人比
+//   轉時鐘：上下分割，各撥各的鐘，先撥對拿一分，5 分贏
+//   快問快答：上下各一座鐘（各自的題），點三張答案卡裡對的那張，先點對拿一分，5 分贏；點錯那一邊停 1 秒
+//   記憶翻牌：12 張牌（跟配對一樣），輪流翻兩張，配到的拿走、再翻一次；配到多的人贏
 const clockA = Clock($('#clockA'), { snap: 5, knob: 28 }), clockB = Clock($('#clockB'), { snap: 5, knob: 28 });   // 鐘比較小，把手大一點
 const Versus = (() => {
-  const WIN = 5, rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  let S = null, opp = 'cpu', hard = false, raf = 0;
+  const WIN = 5, PAIRS = 6, LOCK = 1000, rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuffle = a => a.sort(() => Math.random() - 0.5);
+  let S = null, M = null, opp = 'cpu', hard = false, game = 'set', raf = 0;
   const task = h => { const L = DB.set.level, step = h ? 1 : L === 1 ? 30 : L === 3 ? 1 : 5; const H = rnd(6, 21), m = Math.floor(Math.random() * (60 / step)) * step; return H * 60 + m; };
   const fmt = t => `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')}`;
+  const quick = () => game === 'quick', cpu = () => opp === 'cpu';
   function dots() { ['A', 'B'].forEach(k => { $('#v-dots' + k).innerHTML = Array.from({ length: WIN }, (_, i) => `<i class="${i < S.score[k] ? 'on' : ''}"></i>`).join(''); }); }
   function give(k) {
-    const t = task(k === 'B' && opp === 'human' && hard); S.t[k] = t; S.at[k] = now();
-    const c = k === 'A' ? clockA : clockB, start = (t + 180 + rnd(0, 300)) % 1440; c.set(Math.floor(start / 60), start % 60); $(k === 'A' ? '#v-t1' : '#v-t2').textContent = fmt(t);
-    if (k === 'B' && opp === 'cpu') cpuGo();
+    const t = task(k === 'B' && !cpu() && hard); S.t[k] = t; S.at[k] = now(); S.wrong[k] = false;
+    const c = k === 'A' ? clockA : clockB;
+    if (quick()) {   // 鐘就是題目；三張卡跟「幾點了」同一套（正確的＋兩張會這樣錯的）
+      c.set(Math.floor(t / 60), t % 60); $(k === 'A' ? '#v-t1' : '#v-t2').textContent = '';
+      const h = Math.floor(t / 60) % 12 || 12, m = t % 60, box = $('#v-opts' + k); box.classList.remove('lock');
+      if (!(k === 'B' && cpu())) box.innerHTML = Read.options(h, m).map(o => `<button type="button" class="opt" data-k="${k}" data-t="${o[0]}">${o[1]}:${String(o[2]).padStart(2, '0')}</button>`).join('');
+    } else { const start = (t + 180 + rnd(0, 300)) % 1440; c.set(Math.floor(start / 60), start % 60); $(k === 'A' ? '#v-t1' : '#v-t2').textContent = fmt(t); }
+    if (k === 'B' && cpu()) cpuGo();
   }
   function point(k) {
     S.score[k]++; dots(); SFX.ding(); const half = $(k === 'A' ? '#v-bottom' : '#v-top'); const r = half.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 24);
-    if (k === 'A') { const t = S.t.A; record(`s:${Math.floor(t / 60)}:${t % 60}`, true, now() - S.at.A, null, inducible(Math.floor(t / 60) % 12 || 12, t % 60)); S.times.push(now() - S.at.A); Quest.add('set'); Quest.add('star'); Pet.earn(1); }
+    if (k === 'A') {
+      const t = S.t.A, h = Math.floor(t / 60) % 12 || 12, ms = now() - S.at.A;
+      if (quick()) { if (!S.wrong.A) record(`r:${h}:${t % 60}`, true, ms, null, inducible(h, t % 60)); Quest.add('read'); }
+      else { record(`s:${Math.floor(t / 60)}:${t % 60}`, true, ms, null, inducible(h, t % 60)); Quest.add('set'); }
+      S.times.push(ms); Quest.add('star'); Pet.earn(1);
+    }
     if (S.score[k] >= WIN) { finish(k); return; } give(k);
   }
-  // 機器人：想的時間跟著孩子的速度（最近幾次撥對的時間 ×1.1），落後就快一點、領先就慢一點
+  // 機器人：想的時間跟著孩子的速度（最近幾次答對的時間 ×1.1），落後就快一點、領先就慢一點
   function cpuGo() {
-    cancelAnimationFrame(raf); const avg = S.times.length ? S.times.slice(-4).reduce((a, b) => a + b, 0) / Math.min(4, S.times.length) : 6000;
-    let d = clamp(avg * 1.1, 3000, 12000) * (S.score.A - S.score.B >= 2 ? 0.8 : S.score.B - S.score.A >= 2 ? 1.3 : 1) * (0.8 + Math.random() * 0.45);
+    cancelAnimationFrame(raf); const q = quick(), avg = S.times.length ? S.times.slice(-4).reduce((a, b) => a + b, 0) / Math.min(4, S.times.length) : q ? 4000 : 6000;
+    const d = clamp(avg * 1.1, q ? 1800 : 3000, q ? 9000 : 12000) * (S.score.A - S.score.B >= 2 ? 0.8 : S.score.B - S.score.A >= 2 ? 1.3 : 1) * (0.8 + Math.random() * 0.45);
     let t0 = now(); const from = clockB.get().tot, to = S.t.B, fw = ((to - from) % 1440 + 1440) % 1440, me = S; S.shift = d => { t0 += d; };
     $('#v-robot').classList.add('think');
-    const step = () => { if (S !== me) return; const k = Math.min(1, (now() - t0) / d); $('#v-bar i').style.width = Math.round(k * 100) + '%'; const cur = (from + fw * (k < 0.3 ? 0 : (k - 0.3) / 0.7)) % 1440; clockB.set(Math.floor(cur / 60), cur % 60); if (k < 1) raf = requestAnimationFrame(step); else { $('#v-robot').classList.remove('think'); clockB.set(Math.floor(to / 60), to % 60); point('B'); } };
+    const step = () => {
+      if (S !== me) return; const k = Math.min(1, (now() - t0) / d); $('#v-bar i').style.width = Math.round(k * 100) + '%';
+      if (!q) { const cur = (from + fw * (k < 0.3 ? 0 : (k - 0.3) / 0.7)) % 1440; clockB.set(Math.floor(cur / 60), cur % 60); }
+      if (k < 1) raf = requestAnimationFrame(step); else { $('#v-robot').classList.remove('think'); if (!q) clockB.set(Math.floor(to / 60), to % 60); point('B'); }
+    };
     raf = requestAnimationFrame(step);
   }
-  function start() {
-    S = { score: { A: 0, B: 0 }, t: {}, at: {}, times: [] }; $('#o-vs').hidden = true; $('#o-vdone').hidden = true; show('versus');
-    const cpu = opp === 'cpu'; $('#v-top').classList.toggle('flip', !cpu); $('#v-robot').hidden = !cpu; $('#v-bar').hidden = !cpu; clockB.drag = !cpu; $('#clockB').hidden = false;
-    $('#v-emoB').innerHTML = av(cpu ? 'robot' : 'rabbit'); $('#v-emo2').innerHTML = av(cpu ? 'robot' : 'rabbit'); clockA.setSnap(DB.set.level === 3 ? 1 : 5); clockB.setSnap(!cpu && hard ? 1 : DB.set.level === 3 ? 1 : 5); dots(); give('A'); give('B');
+  // 快問快答：點一張卡。對了拿分；錯了那一邊的卡變灰 1 秒（不能一直亂點）
+  function pick(btn) {
+    if (!S || !quick() || !btn) return; const k = btn.dataset.k, box = $('#v-opts' + k); if (box.classList.contains('lock') || btn.classList.contains('no')) return; ac();
+    if (btn.dataset.t === 'ok') { point(k); return; }
+    btn.classList.add('no'); box.classList.add('lock'); SFX.hm();
+    if (k === 'A' && !S.wrong.A) { const t = S.t.A; record(`r:${Math.floor(t / 60) % 12 || 12}:${t % 60}`, false, 0, btn.dataset.t, null); }
+    S.wrong[k] = true; const me = S, t = S.t[k]; setTimeout(() => { if (S === me && S.t[k] === t) box.classList.remove('lock'); }, LOCK);
   }
-  function stop() { cancelAnimationFrame(raf); S = null; }
+  function start() {
+    cancelAnimationFrame(raf); S = null; M = null; $('#o-vs').hidden = true; $('#o-vdone').hidden = true;
+    if (game === 'mem') { memStart(); return; }
+    S = { score: { A: 0, B: 0 }, t: {}, at: {}, times: [], wrong: {} }; show('versus');
+    const c = cpu(), q = quick(); $('#s-versus').classList.toggle('quick', q);
+    $('#v-top').classList.toggle('flip', !c); $('#v-robot').hidden = !c; $('#v-bar').hidden = !c; clockA.drag = !q; clockB.drag = !c && !q; $('#clockB').hidden = false;
+    $('#v-optsA').hidden = !q; $('#v-optsB').hidden = !q || c; $$('#s-versus .vt').forEach(e => { e.textContent = tx(q ? 'vs.taskQ' : 'vs.task'); });
+    $('#v-emoB').innerHTML = av(c ? 'robot' : 'rabbit'); $('#v-emo2').innerHTML = av(c ? 'robot' : 'rabbit'); clockA.setSnap(DB.set.level === 3 ? 1 : 5); clockB.setSnap(!c && hard ? 1 : DB.set.level === 3 ? 1 : 5); dots(); give('A'); give('B');
+  }
+  function stop() { cancelAnimationFrame(raf); S = null; M = null; }
   let hidAt = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = now(); else if (S && S.shift && hidAt) { S.shift(now() - hidAt); S.at.A += now() - hidAt; } hidAt = 0; });   // 切到背景的時間不算機器人在想、也不算孩子在撥
-  function finish(k) { cancelAnimationFrame(raf); const cpu = opp === 'cpu'; const win = k === 'A' || !cpu; $('#vdone-emo').innerHTML = ic(win ? 'trophy' : 'robot'); $('#vdone-h').textContent = k === 'A' ? tx('vs.win', { who: tx('vs.p1') }) : cpu ? tx('vs.cpuWin') : tx('vs.win', { who: tx('vs.p2') }); if (win) FX.confetti(60); $('#o-vdone').hidden = false; const me = S; S = null; DB.best.vs = num(DB.best.vs) + 1; save(); Quest.add('vs'); }
-  clockA.onChange = (tot, dragging) => { if (!S || dragging) return; if (tot % 720 === S.t.A % 720) point('A'); };
-  clockB.onChange = (tot, dragging) => { if (!S || dragging || opp === 'cpu') return; if (tot % 720 === S.t.B % 720) point('B'); };
+  function finish(k) {   // k：A 小隊長、B 機器人／挑戰者、T 平手
+    cancelAnimationFrame(raf); const c = cpu(), win = k === 'A' || (!c && k === 'B');
+    $('#vdone-emo').innerHTML = ic(k === 'T' ? 'star' : win ? 'trophy' : 'robot');
+    $('#vdone-h').textContent = k === 'T' ? tx('vm.tie') : k === 'A' ? tx('vs.win', { who: tx('vs.p1') }) : c ? tx('vs.cpuWin') : tx('vs.win', { who: tx('vs.p2') });
+    if (win) FX.confetti(60); $('#o-vdone').hidden = false; S = null; M = null; DB.best.vs = num(DB.best.vs) + 1; save(); Quest.add('vs');
+  }
+  clockA.onChange = (tot, dragging) => { if (!S || dragging || quick()) return; if (tot % 720 === S.t.A % 720) point('A'); };
+  clockB.onChange = (tot, dragging) => { if (!S || dragging || cpu() || quick()) return; if (tot % 720 === S.t.B % 720) point('B'); };
   clockA.onSnap = clockB.onSnap = () => SFX.tick();
-  function open() { $('#o-vs').hidden = false; $('#vs-hardrow').hidden = opp === 'cpu'; }
-  $('#vs-opp').addEventListener('click', e => { const b = e.target.closest('[data-opp]'); if (!b) return; opp = b.dataset.opp; $$('#vs-opp button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#vs-hardrow').hidden = opp === 'cpu'; });
+  // 兩個人的手指可能同時按：用 pointerdown（多指各自觸發），鍵盤／輔助工具走 click（detail 0）
+  $('#s-versus').addEventListener('pointerdown', e => pick(e.target.closest('.vopts .opt')));
+  $('#s-versus').addEventListener('click', e => { if (e.detail === 0) pick(e.target.closest('.vopts .opt')); });
+
+  // ---- 記憶翻牌（兩個人輪流）
+  const pname = k => k === 'A' ? tx('vs.p1') : cpu() ? tx('vs.cpu') : tx('vs.p2');
+  function memStart() {
+    const ts = Match.times(), cards = []; ts.forEach((t, i) => Match.reps(t[0], t[1]).forEach(r => cards.push({ t, r, i })));
+    M = { cards: shuffle(cards), open: [], score: { A: 0, B: 0 }, turn: 'A', lock: false, seen: new Map(), done: 0 };
+    $('#vmgrid').innerHTML = M.cards.map((c, i) => `<button type="button" class="mcard" data-i="${i}" aria-label="?"><div class="inner"><div class="f bk">${ic('paw')}</div><div class="f fr">${Match.face(c.t, c.r)}</div></div></button>`).join('');
+    $('#vm-avB').innerHTML = av(cpu() ? 'robot' : 'rabbit'); show('vmem'); Town.set(clock.get().tot); memTurn();
+  }
+  function memTurn() {
+    if (!M) return; ['A', 'B'].forEach(k => { $('#vm-p' + k).classList.toggle('on', M.turn === k); $('#vm-s' + k).textContent = M.score[k]; });
+    $('#vm-emo').innerHTML = av(M.turn === 'A' ? 'bear' : cpu() ? 'robot' : 'rabbit'); $('#vm-say').textContent = tx('vm.turn', { who: pname(M.turn) });
+    if (M.turn === 'B' && cpu() && M.done < PAIRS) { const me = M; setTimeout(() => { if (M === me && M.turn === 'B') cpuMem(); }, 900); }
+  }
+  const memEl = i => $(`#vmgrid .mcard[data-i="${i}"]`);
+  function remember(i) { if (Math.random() < 0.5) M.seen.set(i, M.cards[i].i); }   // 機器人只記得一半看過的牌，孩子才有機會贏
+  function memFlip(i, byCpu) {
+    if (!M || M.lock) return; if (M.turn === 'B' && cpu() && !byCpu) return;
+    const c = M.cards[i], el = memEl(i); if (!c || c.done || M.open.includes(i)) return;
+    el.classList.add('open'); M.open.push(i); SFX.tick(); remember(i);
+    if (M.open.length < 2) return;
+    const [ia, ib] = M.open, a = M.cards[ia], b = M.cards[ib], k = M.turn;
+    if (a.i === b.i) {
+      a.done = b.done = true; M.done++; M.score[k]++; M.open = []; memEl(ia).classList.add('done'); memEl(ib).classList.add('done'); M.seen.delete(ia); M.seen.delete(ib);
+      SFX.ding(); const r = el.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 20);
+      if (k === 'A') { Pet.earn(1); const an = a.r === 'a' ? a : b.r === 'a' ? b : null; if (an) record(`r:${an.t[0]}:${an.t[1]}`, true, 0, null, inducible(an.t[0], an.t[1])); }
+      if (M.done === PAIRS) { const me = M; memTurn(); setTimeout(() => { if (M === me) finish(M.score.A > M.score.B ? 'A' : M.score.B > M.score.A ? 'B' : 'T'); }, 800); return; }
+      memTurn(); return;   // 配到了：同一個人再翻
+    }
+    // 配錯：小隊長配錯而且一張是指針鐘、錯法看得出來，才算讀錯（跟配對一樣）
+    if (k === 'A') { const an = a.r === 'a' && b.r !== 'a' ? [a, b] : b.r === 'a' && a.r !== 'a' ? [b, a] : null; if (an) { const type = classifySet((an[0].t[0] % 12) * 60 + an[0].t[1], (an[1].t[0] % 12) * 60 + an[1].t[1]); if (['hourLate', 'halfHour', 'minIndex', 'handSwap', 'read12', 'minNear'].includes(type)) record(`r:${an[0].t[0]}:${an[0].t[1]}`, false, 0, type, null); } }
+    M.lock = true; SFX.hm(); const me = M;
+    setTimeout(() => { if (M !== me) return; M.open.forEach(j => memEl(j).classList.remove('open')); M.open = []; M.lock = false; M.turn = M.turn === 'A' ? 'B' : 'A'; memTurn(); }, 1100);
+  }
+  function cpuMem() {
+    const me = M, left = M.cards.map((c, i) => i).filter(i => !M.cards[i].done), known = [...M.seen].filter(([i]) => !M.cards[i].done);
+    const pair = known.find(([i, p]) => known.some(([j, q]) => j !== i && q === p));
+    const unseen = left.filter(i => !M.seen.has(i)), any = arr => arr[rnd(0, arr.length - 1)];
+    const first = pair ? pair[0] : any(unseen.length ? unseen : left);
+    memFlip(first, true);
+    setTimeout(() => {
+      if (M !== me) return; const p = M.cards[first].i, mate = [...M.seen].find(([j, q]) => j !== first && q === p && !M.cards[j].done);
+      const rest = left.filter(i => i !== first), restUnseen = rest.filter(i => !M.seen.has(i));
+      memFlip(mate ? mate[0] : any(restUnseen.length ? restUnseen : rest), true);
+    }, 800);
+  }
+  $('#vmgrid').addEventListener('click', e => { const b = e.target.closest('.mcard'); if (b) { ac(); memFlip(+b.dataset.i); } });
+
+  // ---- 開局的卡：玩什麼、跟誰比、大人加難
+  function rule() { $('#vs-rule').textContent = tx(game === 'quick' ? 'vs.rule.quick' : game === 'mem' ? 'vs.rule.mem' : 'vs.rule'); $('#vs-hardrow').hidden = cpu() || game === 'mem'; }
+  function open() { $('#o-vs').hidden = false; $$('#vs-game button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.game === game))); rule(); }
+  $('#vs-game').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (!b) return; game = b.dataset.game; $$('#vs-game button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); rule(); });
+  $('#vs-opp').addEventListener('click', e => { const b = e.target.closest('[data-opp]'); if (!b) return; opp = b.dataset.opp; $$('#vs-opp button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); rule(); });
   $('#vs-hard').addEventListener('click', () => { hard = !hard; $('#vs-hard').setAttribute('aria-pressed', String(hard)); $('#vs-hard').textContent = tx(hard ? 'on' : 'off'); });
   $('#vs-start').addEventListener('click', () => { ac(); start(); }); $('#vs-cancel').addEventListener('click', () => { $('#o-vs').hidden = true; });
   $('#vdone-again').addEventListener('click', () => { ac(); start(); }); $('#vdone-home').addEventListener('click', () => { $('#o-vdone').hidden = true; goHome(); });
   $('#s-versus').addEventListener('gesturestart', e => e.preventDefault());
-  return { open, start, stop, s: () => S, setOpp: o => { opp = o; } };
+  return { open, start, stop, s: () => S, m: () => M, setOpp: o => { opp = o; }, setGame: g => { game = g; }, flip: memFlip, pick };
 })();
 
 // ---------- 家長報告（設定的家長區）：這 7 天練了多少、最常搞混的是哪幾種錯（每一種附例子、遊戲裡怎麼練、在家怎麼練）、星圖點亮多少。只看這台裝置的紀錄
 const REP_ERRS = ['hourLate', 'minIndex', 'handSwap', 'halfHour', 'minOne', 'carry', 'ampm', 'read12'];   // 報告會講的錯法（差一格、小時看錯、判不出來的不講，沒有具體的建議）
 const REP_EX = { hourLate: [7, 50], minIndex: [7, 20], handSwap: [3, 40], halfHour: [6, 30], minOne: [4, 23], carry: [2, 50], ampm: [15, 20], read12: [12, 30] };   // 每種錯法旁邊那座小鐘的時刻
-const JIUJIU_URL = 'https://jiujiu.sanbaofang.com/';   // 九九流星隊（同一位作者）；打開前要過家長關卡；名字和一句話用 App Store 上各語言的名稱和副標題（九九 repo 的 store/listing.json）
+const JIUJIU_URL = IOS ? 'https://apps.apple.com/app/id6833805364' : 'https://jiujiu.sanbaofang.com/';   // 九九流星隊（同一位作者）：iPhone／iPad 的 App 開 App Store 頁，網頁版開九九的網頁版（任何裝置都能玩）；打開前要過家長關卡；名字和一句話用 App Store 上各語言的名稱和副標題（九九 repo 的 store/listing.json）
 const Report = (() => {
   function data(now = new Date()) {
     const key = i => { const d = new Date(now); d.setDate(d.getDate() - i); return dayKey(d); };
@@ -2847,7 +2962,7 @@ const Tut = (() => {
     $$('#tut-pick .pc').forEach(el => { const [h, m] = el.dataset.c.split(',').map(Number); Clock(el, { drag: false, ring: false }).set(h, m); });
     $('#tut-pick').hidden = false; $('#tut-note').hidden = false;
   }
-  function start(replay) { Day.stop(); Read.stop(); Match.stop(); Versus.stop(); $('#o-set').hidden = true; S = { i: 0, replay: !!replay }; show('tut'); step(0); }
+  function start(replay) { Day.stop(); Read.stop(); Match.stop(); Versus.stop(); Order.stop(); $('#o-set').hidden = true; S = { i: 0, replay: !!replay }; show('tut'); step(0); }
   function stop() { clear(); S = null; clock6.only = null; }
   clock6.onChange = (tot, dragging) => {
     if (!S || S.busy) return; Town.set(tot); const st = STEPS[S.i]; clear();
@@ -2981,7 +3096,7 @@ if (!DB.tut) Tut.start(false);
 if (askName) setTimeout(() => { if (mode !== 'tut' || !$('#o-who').hidden) return; WHO.asked = true; saveWho(); openWho(true); }, RM ? 400 : 1500);   // 開場動畫淡出後才跳出來
 clock.setSnap(DB.set.level === 3 ? 1 : 5); clock.set(Math.floor(DB.free / 60), DB.free % 60); showTime(clock.get().tot);
 document.fonts && document.fonts.ready.then(() => Town.resize());
-window.__tt = { Report, clock, clock2, clock3, DB: () => DB, Town, timeWords, Day, Read, Match, Versus, clockA, clockB, clock5, clock6, Shop, Tut, Music, SFX, WHO: () => WHO, keyFor, bkParse, Map: StarMap, Quest, Gate, Pet, petSVG, classifySet, timeline, townPts, townGrow, DECOR, UL: () => UL, APP };   // 給測試用
+window.__tt = { Report, clock, clock2, clock3, DB: () => DB, Town, timeWords, Day, Read, Match, Versus, clockA, clockB, clock6, Order, Tut, Music, SFX, WHO: () => WHO, keyFor, bkParse, Map: StarMap, Quest, Gate, Pet, petSVG, classifySet, timeline, townPts, townGrow, DECOR, UL: () => UL, APP };   // 給測試用
 })();
 </script>
 </body>

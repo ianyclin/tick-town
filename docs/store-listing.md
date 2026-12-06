@@ -17,11 +17,11 @@
 | 宣傳文字（Apple Promotional Text） | 46／170 | 幫小鎮的動物撥時鐘、讀時鐘、算時間。錯的時刻會多練幾次。沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 29／80 | 幫小鎮的動物撥時鐘、讀時鐘、算時間。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 59／100 | 時鐘,看時鐘,認識時鐘,時間,幾點幾分,24小時制,經過時間,小學,國小,一年級,二年級,三年級,數學遊戲,兒童,親子 |
-| 新功能（What's New） | 58／4000 | 第一版：小鎮的一天、幾點了、配對、修鐘店、兩個人一起；三年級的 24 小時制與經過時間；給家長的學習報告；五種語言。 |
+| 新功能（What's New） | 74／4000 | 第一版：小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（轉時鐘、快問快答、記憶翻牌）；三年級的 24 小時制與經過時間；給家長的學習報告；五種語言。 |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
-**完整說明：Apple 版（App Store Connect）**（1275／4000）
+**完整說明：Apple 版（App Store Connect）**（1328／4000）
 
 ```text
 滴答小鎮是給小學一到三年級練「看時鐘、撥時鐘、算時間」的遊戲。孩子只覺得在幫小鎮的動物做事，遊戲在背後記下「哪一種錯」，多出會那樣錯的時刻。
@@ -41,13 +41,13 @@
 ● 小鎮的一天：動物一天有 7 件事要做，幫牠把鐘撥好，牠就出門、家裡的燈亮起來。
 ● 幾點了？：看鐘選出正確的時刻，熟了改成自己打數字。
 ● 配對：指針鐘、數字鐘、文字翻牌配對。
-● 修鐘店：鐘上的標籤對不對？錯的標籤專挑孩子常犯的錯。
-● 兩個人一起：上下兩個鐘，比誰先撥對；也可以跟機器人比。
+● 誰先誰後：4 個鐘，從最早點到最晚，最容易搞混的 7:50 和 8:10 常常一起出現。
+● 兩個人一起：三種玩法，轉時鐘（比誰先撥對）、快問快答（看鐘搶答）、記憶翻牌（輪流翻牌配對）；也可以跟機器人比。
 
 【三個等級】
 ● 整點、半點（約一年級）
 ● 幾點幾分（約二年級，5 分一格）
-● 過了多久（約三年級，1 分一格、24 小時制、從幾點到幾點走了幾分鐘）
+● 過了多久（約三年級，1 分一格、24 小時制、從幾點到幾點走了幾分鐘、還要等多久）
 
 【錯了也不怕】
 沒有倒數、沒有扣血。撥錯時，動物只是歪頭「咦？」，虛線指針告訴你正確的位置；常把 2:50 看成 3:50 的孩子，遊戲會多出 x:50、x:55 的時刻，提示也會對症下藥（例如「烏龜還沒走到 3 喔」、跨過整點時畫一條時間線）。
@@ -61,7 +61,7 @@
 ● 沒有廣告、沒有追蹤、不收集任何資料，紀錄只存在這台裝置。
 ● 不用網路也能玩。
 ● 學習報告（設定的家長區）：這 7 天練了多少、最常搞混的是哪幾種錯。
-● 免費下載：小鎮的一天、幾點了、星圖、寵物、每日任務都免費；配對、修鐘店、兩個人一起各可試玩 3 次。想一直玩可以「一次購買」全部解鎖（不是訂閱，同一台裝置的每個孩子都能玩），同時會多出學習報告裡每一種錯的例子，以及在遊戲裡、在家可以怎麼練。付款由 App Store 處理。
+● 免費下載：小鎮的一天、幾點了、星圖、寵物、每日任務都免費；配對、誰先誰後、兩個人一起各可試玩 3 次。想一直玩可以「一次購買」全部解鎖（不是訂閱，同一台裝置的每個孩子都能玩），同時會多出學習報告裡每一種錯的例子，以及在遊戲裡、在家可以怎麼練。付款由 App Store 處理。
 ● 購買、外部連結都在家長關卡後面；孩子看得到的畫面不提價錢。
 ● 繁體中文、English、日本語、한국어、Español。
 
@@ -69,7 +69,7 @@
 ```
 
 
-**完整說明：Google 版（Play Console）**（1277／4000）
+**完整說明：Google 版（Play Console）**（1330／4000）
 
 ```text
 滴答小鎮是給小學一到三年級練「看時鐘、撥時鐘、算時間」的遊戲。孩子只覺得在幫小鎮的動物做事，遊戲在背後記下「哪一種錯」，多出會那樣錯的時刻。
@@ -89,13 +89,13 @@
 ● 小鎮的一天：動物一天有 7 件事要做，幫牠把鐘撥好，牠就出門、家裡的燈亮起來。
 ● 幾點了？：看鐘選出正確的時刻，熟了改成自己打數字。
 ● 配對：指針鐘、數字鐘、文字翻牌配對。
-● 修鐘店：鐘上的標籤對不對？錯的標籤專挑孩子常犯的錯。
-● 兩個人一起：上下兩個鐘，比誰先撥對；也可以跟機器人比。
+● 誰先誰後：4 個鐘，從最早點到最晚，最容易搞混的 7:50 和 8:10 常常一起出現。
+● 兩個人一起：三種玩法，轉時鐘（比誰先撥對）、快問快答（看鐘搶答）、記憶翻牌（輪流翻牌配對）；也可以跟機器人比。
 
 【三個等級】
 ● 整點、半點（約一年級）
 ● 幾點幾分（約二年級，5 分一格）
-● 過了多久（約三年級，1 分一格、24 小時制、從幾點到幾點走了幾分鐘）
+● 過了多久（約三年級，1 分一格、24 小時制、從幾點到幾點走了幾分鐘、還要等多久）
 
 【錯了也不怕】
 沒有倒數、沒有扣血。撥錯時，動物只是歪頭「咦？」，虛線指針告訴你正確的位置；常把 2:50 看成 3:50 的孩子，遊戲會多出 x:50、x:55 的時刻，提示也會對症下藥（例如「烏龜還沒走到 3 喔」、跨過整點時畫一條時間線）。
@@ -109,7 +109,7 @@
 ● 沒有廣告、沒有追蹤、不收集任何資料，紀錄只存在這台裝置。
 ● 不用網路也能玩。
 ● 學習報告（設定的家長區）：這 7 天練了多少、最常搞混的是哪幾種錯。
-● 免費下載：小鎮的一天、幾點了、星圖、寵物、每日任務都免費；配對、修鐘店、兩個人一起各可試玩 3 次。想一直玩可以「一次購買」全部解鎖（不是訂閱，同一台裝置的每個孩子都能玩），同時會多出學習報告裡每一種錯的例子，以及在遊戲裡、在家可以怎麼練。付款由 Google Play 處理。
+● 免費下載：小鎮的一天、幾點了、星圖、寵物、每日任務都免費；配對、誰先誰後、兩個人一起各可試玩 3 次。想一直玩可以「一次購買」全部解鎖（不是訂閱，同一台裝置的每個孩子都能玩），同時會多出學習報告裡每一種錯的例子，以及在遊戲裡、在家可以怎麼練。付款由 Google Play 處理。
 ● 購買、外部連結都在家長關卡後面；孩子看得到的畫面不提價錢。
 ● 繁體中文、English、日本語、한국어、Español。
 
@@ -125,11 +125,11 @@
 | 宣傳文字（Apple Promotional Text） | 129／170 | Help the town animals set, read and work out the time. Tricky times come back more often. No ads, no internet, no data collected. |
 | 簡短說明（Google Short description） | 70／80 | Help the town animals set and read clocks. No ads, no internet needed. |
 | 關鍵字（Apple Keywords） | 97／100 | clock,analog clock,hour,minute,24-hour,elapsed time,math,kids,1st grade,2nd grade,3rd grade,learn |
-| 新功能（What's New） | 164／4000 | First release: Town Day, What time?, Match, Fix-it Shop and Two players; 24-hour time and elapsed time for 3rd grade; a progress report for parents; five languages. |
+| 新功能（What's New） | 190／4000 | First release: Town Day, What time?, Match, In order and Two players (Set it, Quick quiz, Memory); 24-hour time and elapsed time for 3rd grade; a progress report for parents; five languages. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/en.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
-**完整說明：Apple 版（App Store Connect）**（3519／4000）
+**完整說明：Apple 版（App Store Connect）**（3640／4000）
 
 ```text
 Tick-Tock Town is a game for children in grades 1–3 to practice reading clocks, setting clocks and working out elapsed time. Kids just feel like they are helping the town animals, while the game quietly tracks which kind of mistake happens and shows more of the times that trigger it.
@@ -149,13 +149,13 @@ GAMES (Town Day and What time? are free; in the app, the other three can each be
 • Town Day: the animals have 7 things to do. Set the clock and they head out, and their house lights up.
 • What time?: read the clock and pick the right time; times you know well switch to typing.
 • Match: flip cards and match clocks, digital times and words.
-• Fix-it Shop: is the clock's tag right? Wrong tags are picked from your child's typical mistakes.
-• Two players: two clocks, first to set it right wins a point; play a friend or the robot.
+• In order: four clocks to tap from earliest to latest. Tricky pairs like 7:50 and 8:10 often show up together.
+• Two players: three games. Set it (first to set the clock wins a point), Quick quiz (read the clock and tap first) and Memory (take turns flipping pairs). Play a friend or the robot.
 
 THREE LEVELS
 • O'clock and half past (about 1st grade)
 • Hours and minutes (about 2nd grade, 5-minute steps)
-• How long? (about 3rd grade, 1-minute steps, 24-hour time, minutes from one time to another)
+• How long? (about 3rd grade, 1-minute steps, 24-hour time, minutes from one time to another, how long to wait)
 
 MISTAKES ARE OK
 No timers, no lives. A wrong answer just makes the animal tilt its head, and dotted hands show the right spot. If your child keeps reading 2:50 as 3:50, more x:50 and x:55 times appear, with hints aimed at that mistake ("Tortoise hasn't reached 3 yet!", or a timeline when the time passes the hour).
@@ -169,7 +169,7 @@ FOR PARENTS
 • No ads, no tracking, no data collected. Records stay on this device.
 • Works offline.
 • Progress report (For grown-ups, in Settings): how much your child practiced in the last 7 days and which mix-ups come up most.
-• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, Fix-it Shop and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by the App Store.
+• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, In order and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by the App Store.
 • Purchases and external links are behind a parent gate; children never see prices.
 • 繁體中文, English, 日本語, 한국어, Español.
 
@@ -177,7 +177,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3517／4000）
+**完整說明：Google 版（Play Console）**（3638／4000）
 
 ```text
 Tick-Tock Town is a game for children in grades 1–3 to practice reading clocks, setting clocks and working out elapsed time. Kids just feel like they are helping the town animals, while the game quietly tracks which kind of mistake happens and shows more of the times that trigger it.
@@ -197,13 +197,13 @@ GAMES (Town Day and What time? are free; in the app, the other three can each be
 • Town Day: the animals have 7 things to do. Set the clock and they head out, and their house lights up.
 • What time?: read the clock and pick the right time; times you know well switch to typing.
 • Match: flip cards and match clocks, digital times and words.
-• Fix-it Shop: is the clock's tag right? Wrong tags are picked from your child's typical mistakes.
-• Two players: two clocks, first to set it right wins a point; play a friend or the robot.
+• In order: four clocks to tap from earliest to latest. Tricky pairs like 7:50 and 8:10 often show up together.
+• Two players: three games. Set it (first to set the clock wins a point), Quick quiz (read the clock and tap first) and Memory (take turns flipping pairs). Play a friend or the robot.
 
 THREE LEVELS
 • O'clock and half past (about 1st grade)
 • Hours and minutes (about 2nd grade, 5-minute steps)
-• How long? (about 3rd grade, 1-minute steps, 24-hour time, minutes from one time to another)
+• How long? (about 3rd grade, 1-minute steps, 24-hour time, minutes from one time to another, how long to wait)
 
 MISTAKES ARE OK
 No timers, no lives. A wrong answer just makes the animal tilt its head, and dotted hands show the right spot. If your child keeps reading 2:50 as 3:50, more x:50 and x:55 times appear, with hints aimed at that mistake ("Tortoise hasn't reached 3 yet!", or a timeline when the time passes the hour).
@@ -217,7 +217,7 @@ FOR PARENTS
 • No ads, no tracking, no data collected. Records stay on this device.
 • Works offline.
 • Progress report (For grown-ups, in Settings): how much your child practiced in the last 7 days and which mix-ups come up most.
-• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, Fix-it Shop and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by Google Play.
+• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, In order and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by Google Play.
 • Purchases and external links are behind a parent gate; children never see prices.
 • 繁體中文, English, 日本語, 한국어, Español.
 
@@ -233,11 +233,11 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 129／170 | Help the town animals set, read and work out the time. Tricky times come back more often. No ads, no internet, no data collected. |
 | 簡短說明（Google Short description） | 70／80 | Help the town animals set and read clocks. No ads, no internet needed. |
 | 關鍵字（Apple Keywords） | 88／100 | clock,analog clock,hour,minute,24-hour,elapsed time,math,kids,year 2,year 3,year 4,learn |
-| 新功能（What's New） | 161／4000 | First release: Town Day, What time?, Match, Fix-it Shop and Two players; 24-hour time and elapsed time for Year 4; a progress report for parents; five languages. |
+| 新功能（What's New） | 187／4000 | First release: Town Day, What time?, Match, In order and Two players (Set it, Quick quiz, Memory); 24-hour time and elapsed time for Year 4; a progress report for parents; five languages. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/en.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
-**完整說明：Apple 版（App Store Connect）**（3509／4000）
+**完整說明：Apple 版（App Store Connect）**（3630／4000）
 
 ```text
 Tick-Tock Town is a game for children in Years 2–4 to practise reading clocks, setting clocks and working out elapsed time. Kids just feel like they are helping the town animals, while the game quietly tracks which kind of mistake happens and shows more of the times that trigger it.
@@ -257,13 +257,13 @@ GAMES (Town Day and What time? are free; in the app, the other three can each be
 • Town Day: the animals have 7 things to do. Set the clock and they head out, and their house lights up.
 • What time?: read the clock and pick the right time; times you know well switch to typing.
 • Match: flip cards and match clocks, digital times and words.
-• Fix-it Shop: is the clock's tag right? Wrong tags are picked from your child's typical mistakes.
-• Two players: two clocks, first to set it right wins a point; play a friend or the robot.
+• In order: four clocks to tap from earliest to latest. Tricky pairs like 7:50 and 8:10 often show up together.
+• Two players: three games. Set it (first to set the clock wins a point), Quick quiz (read the clock and tap first) and Memory (take turns flipping pairs). Play a friend or the robot.
 
 THREE LEVELS
 • O'clock and half past (about Year 2)
 • Hours and minutes (about Year 3, 5-minute steps)
-• How long? (about Year 4, 1-minute steps, 24-hour time, minutes from one time to another)
+• How long? (about Year 4, 1-minute steps, 24-hour time, minutes from one time to another, how long to wait)
 
 MISTAKES ARE OK
 No timers, no lives. A wrong answer just makes the animal tilt its head, and dotted hands show the right spot. If your child keeps reading 2:50 as 3:50, more x:50 and x:55 times appear, with hints aimed at that mistake ("Tortoise hasn't reached 3 yet!", or a timeline when the time passes the hour).
@@ -277,7 +277,7 @@ FOR PARENTS
 • No ads, no tracking, no data collected. Records stay on this device.
 • Works offline.
 • Progress report (For grown-ups, in Settings): how much your child practised in the last 7 days and which mix-ups come up most.
-• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, Fix-it Shop and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by the App Store.
+• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, In order and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by the App Store.
 • Purchases and external links are behind a parent gate; children never see prices.
 • 繁體中文, English, 日本語, 한국어, Español.
 
@@ -285,7 +285,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3507／4000）
+**完整說明：Google 版（Play Console）**（3628／4000）
 
 ```text
 Tick-Tock Town is a game for children in Years 2–4 to practise reading clocks, setting clocks and working out elapsed time. Kids just feel like they are helping the town animals, while the game quietly tracks which kind of mistake happens and shows more of the times that trigger it.
@@ -305,13 +305,13 @@ GAMES (Town Day and What time? are free; in the app, the other three can each be
 • Town Day: the animals have 7 things to do. Set the clock and they head out, and their house lights up.
 • What time?: read the clock and pick the right time; times you know well switch to typing.
 • Match: flip cards and match clocks, digital times and words.
-• Fix-it Shop: is the clock's tag right? Wrong tags are picked from your child's typical mistakes.
-• Two players: two clocks, first to set it right wins a point; play a friend or the robot.
+• In order: four clocks to tap from earliest to latest. Tricky pairs like 7:50 and 8:10 often show up together.
+• Two players: three games. Set it (first to set the clock wins a point), Quick quiz (read the clock and tap first) and Memory (take turns flipping pairs). Play a friend or the robot.
 
 THREE LEVELS
 • O'clock and half past (about Year 2)
 • Hours and minutes (about Year 3, 5-minute steps)
-• How long? (about Year 4, 1-minute steps, 24-hour time, minutes from one time to another)
+• How long? (about Year 4, 1-minute steps, 24-hour time, minutes from one time to another, how long to wait)
 
 MISTAKES ARE OK
 No timers, no lives. A wrong answer just makes the animal tilt its head, and dotted hands show the right spot. If your child keeps reading 2:50 as 3:50, more x:50 and x:55 times appear, with hints aimed at that mistake ("Tortoise hasn't reached 3 yet!", or a timeline when the time passes the hour).
@@ -325,7 +325,7 @@ FOR PARENTS
 • No ads, no tracking, no data collected. Records stay on this device.
 • Works offline.
 • Progress report (For grown-ups, in Settings): how much your child practised in the last 7 days and which mix-ups come up most.
-• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, Fix-it Shop and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by Google Play.
+• Free to download: Town Day, What time?, the star map, the pet and daily missions are free. Match, In order and Two players can each be tried 3 times. One purchase unlocks everything for good (not a subscription; every child on the device can play), and also adds an example of each mix-up to the progress report, with what to try in the game and at home. Payment is handled by Google Play.
 • Purchases and external links are behind a parent gate; children never see prices.
 • 繁體中文, English, 日本語, 한국어, Español.
 
@@ -341,11 +341,11 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 68／170 | まちの動物のために、時計を合わせたり読んだり、時間を計算したり。まちがえやすい時刻は多めに出ます。広告なし・ネット不要・データ収集なし。 |
 | 簡短說明（Google Short description） | 35／80 | まちの動物と時計を合わせて、読んで、時間を計算。広告なし・ネット不要。 |
 | 關鍵字（Apple Keywords） | 59／100 | 時計,とけい,時計の読み方,時刻,何時何分,24時間制,時間の計算,小学生,1年生,2年生,3年生,算数,知育,子ども |
-| 新功能（What's New） | 78／4000 | はじめての リリース：まちの一日、いま何時？、ペアさがし、とけいやさん、ふたりで。3年生の 24時間制と 時間の計算、保護者向けの 学習レポート、5か国語。 |
+| 新功能（What's New） | 94／4000 | はじめての リリース：まちの一日、いま何時？、ペアさがし、ならべて、ふたりで（まわして・はやおし・カードめくり）。3年生の 24時間制と 時間の計算、保護者向けの 学習レポート、5か国語。 |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/ja.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
-**完整說明：Apple 版（App Store Connect）**（1652／4000）
+**完整說明：Apple 版（App Store Connect）**（1704／4000）
 
 ```text
 チクタクタウンは、小学1～3年生が時計の読み方・合わせ方・時間の計算を練習するゲームです。子どもは、まちの動物のお手伝いをしているだけ。その裏で、ゲームは「どんなまちがいが多いか」を記録し、そのまちがいが起きやすい時刻を多めに出します。
@@ -365,13 +365,13 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● まちの一日：動物たちの1日7つの予定。時計を合わせると出かけて、家の明かりがつきます。
 ● いま何時？：時計を見て正しい時刻を選びます。慣れたら数字で入力。
 ● ペアさがし：アナログ時計、デジタル時計、文字でペアを作ります。
-● とけいやさん：時計の札は合っている？ まちがった札は、お子さまがよくするまちがいから選ばれます。
-● ふたりで：上下に2つの時計。先に合わせたほうが1点。ロボットとも対戦できます。
+● ならべて：4つの時計を、早い時刻から順にタップ。まちがえやすい 7:50 と 8:10 がよくいっしょに出ます。
+● ふたりで：3つの遊び。まわして（先に時計を合わせたほうが1点）、はやおし（時計を見て早押し）、カードめくり（交代でペアをさがす）。ロボットとも対戦できます。
 
 【3つのレベル】
 ● 何時・何時半（1年生くらい）
 ● 何時何分（2年生くらい、5分きざみ）
-● たった時間（3年生くらい、1分きざみ・24時間制・何時から何時まで何分）
+● たった時間（3年生くらい、1分きざみ・24時間制・何時から何時まで何分・あと何分まつ）
 
 【まちがえても大丈夫】
 タイマーもライフもありません。まちがえると動物が首をかしげ、点線の針が正しい位置を教えます。2:50 を 3:50 と読みがちなら x:50、x:55 の時刻が増え、ヒントもそのまちがいに合わせて出ます。
@@ -385,7 +385,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● 広告・トラッキングなし、データを収集しません。記録は端末の中だけ。
 ● オフラインで遊べます。
 ● 学習レポート（設定の「おうちの人へ」）：この7日間の練習量と、よくある間違いの種類がわかります。
-● 無料でダウンロード：まちの一日、いま何時？、星マップ、ペット、毎日のミッションは無料。ペアさがし、とけいやさん、ふたりでは それぞれ3回 お試しできます。1回の購入ですべてアンロック（サブスクリプションではありません。この端末のすべての子どもが遊べます）。学習レポートに、間違いごとの例と、ゲームやおうちでの練習方法も表示されるようになります。お支払いは App Store で行われます。
+● 無料でダウンロード：まちの一日、いま何時？、星マップ、ペット、毎日のミッションは無料。ペアさがし、ならべて、ふたりでは それぞれ3回 お試しできます。1回の購入ですべてアンロック（サブスクリプションではありません。この端末のすべての子どもが遊べます）。学習レポートに、間違いごとの例と、ゲームやおうちでの練習方法も表示されるようになります。お支払いは App Store で行われます。
 ● 購入と外部リンクは保護者向けの確認問題の後ろ。子どもに価格は表示されません。
 ● 繁體中文・English・日本語・한국어・Español。
 
@@ -393,7 +393,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（1654／4000）
+**完整說明：Google 版（Play Console）**（1706／4000）
 
 ```text
 チクタクタウンは、小学1～3年生が時計の読み方・合わせ方・時間の計算を練習するゲームです。子どもは、まちの動物のお手伝いをしているだけ。その裏で、ゲームは「どんなまちがいが多いか」を記録し、そのまちがいが起きやすい時刻を多めに出します。
@@ -413,13 +413,13 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● まちの一日：動物たちの1日7つの予定。時計を合わせると出かけて、家の明かりがつきます。
 ● いま何時？：時計を見て正しい時刻を選びます。慣れたら数字で入力。
 ● ペアさがし：アナログ時計、デジタル時計、文字でペアを作ります。
-● とけいやさん：時計の札は合っている？ まちがった札は、お子さまがよくするまちがいから選ばれます。
-● ふたりで：上下に2つの時計。先に合わせたほうが1点。ロボットとも対戦できます。
+● ならべて：4つの時計を、早い時刻から順にタップ。まちがえやすい 7:50 と 8:10 がよくいっしょに出ます。
+● ふたりで：3つの遊び。まわして（先に時計を合わせたほうが1点）、はやおし（時計を見て早押し）、カードめくり（交代でペアをさがす）。ロボットとも対戦できます。
 
 【3つのレベル】
 ● 何時・何時半（1年生くらい）
 ● 何時何分（2年生くらい、5分きざみ）
-● たった時間（3年生くらい、1分きざみ・24時間制・何時から何時まで何分）
+● たった時間（3年生くらい、1分きざみ・24時間制・何時から何時まで何分・あと何分まつ）
 
 【まちがえても大丈夫】
 タイマーもライフもありません。まちがえると動物が首をかしげ、点線の針が正しい位置を教えます。2:50 を 3:50 と読みがちなら x:50、x:55 の時刻が増え、ヒントもそのまちがいに合わせて出ます。
@@ -433,7 +433,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● 広告・トラッキングなし、データを収集しません。記録は端末の中だけ。
 ● オフラインで遊べます。
 ● 学習レポート（設定の「おうちの人へ」）：この7日間の練習量と、よくある間違いの種類がわかります。
-● 無料でダウンロード：まちの一日、いま何時？、星マップ、ペット、毎日のミッションは無料。ペアさがし、とけいやさん、ふたりでは それぞれ3回 お試しできます。1回の購入ですべてアンロック（サブスクリプションではありません。この端末のすべての子どもが遊べます）。学習レポートに、間違いごとの例と、ゲームやおうちでの練習方法も表示されるようになります。お支払いは Google Play で行われます。
+● 無料でダウンロード：まちの一日、いま何時？、星マップ、ペット、毎日のミッションは無料。ペアさがし、ならべて、ふたりでは それぞれ3回 お試しできます。1回の購入ですべてアンロック（サブスクリプションではありません。この端末のすべての子どもが遊べます）。学習レポートに、間違いごとの例と、ゲームやおうちでの練習方法も表示されるようになります。お支払いは Google Play で行われます。
 ● 購入と外部リンクは保護者向けの確認問題の後ろ。子どもに価格は表示されません。
 ● 繁體中文・English・日本語・한국어・Español。
 
@@ -449,11 +449,11 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 87／170 | 마을 동물들을 위해 시계를 맞추고, 읽고, 지난 시간을 계산해요. 자주 헷갈리는 시각은 더 자주 나와요. 광고 없음, 인터넷 필요 없음, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 38／80 | 마을 동물들과 시계를 맞추고 읽어요. 광고 없음, 인터넷 필요 없음. |
 | 關鍵字（Apple Keywords） | 55／100 | 시계,시계보기,시각,몇시몇분,24시간제,지난시간,초등학생,1학년,2학년,3학년,수학게임,어린이,교육 |
-| 新功能（What's New） | 85／4000 | 첫 버전: 마을의 하루, 몇 시야?, 짝 맞추기, 시계 수리점, 둘이서. 3학년용 24시간제와 지난 시간 계산, 부모님을 위한 학습 보고서, 5개 언어. |
+| 新功能（What's New） | 105／4000 | 첫 버전: 마을의 하루, 몇 시야?, 짝 맞추기, 순서대로, 둘이서(시계 돌리기·빨리 맞히기·카드 뒤집기). 3학년용 24시간제와 지난 시간 계산, 부모님을 위한 학습 보고서, 5개 언어. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/ko.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
-**完整說明：Apple 版（App Store Connect）**（1827／4000）
+**完整說明：Apple 版（App Store Connect）**（1901／4000）
 
 ```text
 째깍 마을은 초등학교 1~3학년이 시계 읽기, 시계 맞추기, 지난 시간 계산을 연습하는 게임입니다. 아이는 마을 동물을 돕는다고만 느끼고, 게임은 뒤에서 '어떤 종류의 실수'를 하는지 기록해 그 실수가 나오기 쉬운 시각을 더 자주 냅니다.
@@ -473,13 +473,13 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● 마을의 하루: 동물들의 하루 일 7가지. 시계를 맞추면 동물이 나가고 집에 불이 켜져요.
 ● 몇 시야?: 시계를 보고 맞는 시각을 골라요. 익숙해지면 숫자로 입력해요.
 ● 짝 맞추기: 바늘 시계, 숫자 시계, 글자로 짝을 찾아요.
-● 시계 수리점: 시계 이름표가 맞을까? 틀린 이름표는 아이가 자주 하는 실수에서 골라요.
-● 둘이서: 위아래 두 시계, 먼저 맞추면 1점. 로봇과도 할 수 있어요.
+● 순서대로: 시계 4개를 가장 이른 시각부터 차례로 눌러요. 헷갈리기 쉬운 7:50과 8:10이 자주 함께 나와요.
+● 둘이서: 세 가지 놀이. 시계 돌리기(먼저 맞추면 1점), 빨리 맞히기(시계 보고 먼저 누르기), 카드 뒤집기(번갈아 짝 찾기). 로봇과도 할 수 있어요.
 
 【세 단계】
 ● 정각과 반(1학년 정도)
 ● 몇 시 몇 분(2학년 정도, 5분 단위)
-● 얼마나 지났지?(3학년 정도, 1분 단위, 24시간제, 몇 시부터 몇 시까지 몇 분)
+● 얼마나 지났지?(3학년 정도, 1분 단위, 24시간제, 몇 시부터 몇 시까지 몇 분, 얼마나 기다려야 하는지)
 
 【틀려도 괜찮아요】
 시간 제한도, 목숨도 없어요. 틀리면 동물이 고개를 갸웃하고, 점선 바늘이 맞는 자리를 알려 줘요. 2:50을 3:50으로 읽는 아이에게는 x:50, x:55 시각이 더 나오고, 힌트도 그 실수에 맞춰 나와요.
@@ -493,7 +493,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● 광고, 추적, 데이터 수집이 없어요. 기록은 기기에만 저장돼요.
 ● 인터넷 없이 할 수 있어요.
 ● 학습 보고서(설정의 어른용): 최근 7일 동안의 연습량과 가장 자주 헷갈리는 실수를 볼 수 있습니다.
-● 무료 다운로드: 마을의 하루, 몇 시야?, 별 지도, 펫, 오늘의 미션은 무료입니다. 짝 맞추기, 시계 수리점, 둘이서는 각각 3번 체험할 수 있습니다. 한 번 구매로 모두 잠금 해제됩니다(구독이 아니며, 이 기기의 모든 아이가 이용할 수 있습니다). 학습 보고서에 실수마다 예시와 게임·집에서 연습하는 방법도 나타납니다. 결제는 App Store에서 처리됩니다.
+● 무료 다운로드: 마을의 하루, 몇 시야?, 별 지도, 펫, 오늘의 미션은 무료입니다. 짝 맞추기, 순서대로, 둘이서는 각각 3번 체험할 수 있습니다. 한 번 구매로 모두 잠금 해제됩니다(구독이 아니며, 이 기기의 모든 아이가 이용할 수 있습니다). 학습 보고서에 실수마다 예시와 게임·집에서 연습하는 방법도 나타납니다. 결제는 App Store에서 처리됩니다.
 ● 구매와 외부 링크는 어른 확인 뒤에 있어요. 아이에게 가격이 보이지 않아요.
 ● 繁體中文, English, 日本語, 한국어, Español.
 
@@ -501,7 +501,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（1829／4000）
+**完整說明：Google 版（Play Console）**（1903／4000）
 
 ```text
 째깍 마을은 초등학교 1~3학년이 시계 읽기, 시계 맞추기, 지난 시간 계산을 연습하는 게임입니다. 아이는 마을 동물을 돕는다고만 느끼고, 게임은 뒤에서 '어떤 종류의 실수'를 하는지 기록해 그 실수가 나오기 쉬운 시각을 더 자주 냅니다.
@@ -521,13 +521,13 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● 마을의 하루: 동물들의 하루 일 7가지. 시계를 맞추면 동물이 나가고 집에 불이 켜져요.
 ● 몇 시야?: 시계를 보고 맞는 시각을 골라요. 익숙해지면 숫자로 입력해요.
 ● 짝 맞추기: 바늘 시계, 숫자 시계, 글자로 짝을 찾아요.
-● 시계 수리점: 시계 이름표가 맞을까? 틀린 이름표는 아이가 자주 하는 실수에서 골라요.
-● 둘이서: 위아래 두 시계, 먼저 맞추면 1점. 로봇과도 할 수 있어요.
+● 순서대로: 시계 4개를 가장 이른 시각부터 차례로 눌러요. 헷갈리기 쉬운 7:50과 8:10이 자주 함께 나와요.
+● 둘이서: 세 가지 놀이. 시계 돌리기(먼저 맞추면 1점), 빨리 맞히기(시계 보고 먼저 누르기), 카드 뒤집기(번갈아 짝 찾기). 로봇과도 할 수 있어요.
 
 【세 단계】
 ● 정각과 반(1학년 정도)
 ● 몇 시 몇 분(2학년 정도, 5분 단위)
-● 얼마나 지났지?(3학년 정도, 1분 단위, 24시간제, 몇 시부터 몇 시까지 몇 분)
+● 얼마나 지났지?(3학년 정도, 1분 단위, 24시간제, 몇 시부터 몇 시까지 몇 분, 얼마나 기다려야 하는지)
 
 【틀려도 괜찮아요】
 시간 제한도, 목숨도 없어요. 틀리면 동물이 고개를 갸웃하고, 점선 바늘이 맞는 자리를 알려 줘요. 2:50을 3:50으로 읽는 아이에게는 x:50, x:55 시각이 더 나오고, 힌트도 그 실수에 맞춰 나와요.
@@ -541,7 +541,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 ● 광고, 추적, 데이터 수집이 없어요. 기록은 기기에만 저장돼요.
 ● 인터넷 없이 할 수 있어요.
 ● 학습 보고서(설정의 어른용): 최근 7일 동안의 연습량과 가장 자주 헷갈리는 실수를 볼 수 있습니다.
-● 무료 다운로드: 마을의 하루, 몇 시야?, 별 지도, 펫, 오늘의 미션은 무료입니다. 짝 맞추기, 시계 수리점, 둘이서는 각각 3번 체험할 수 있습니다. 한 번 구매로 모두 잠금 해제됩니다(구독이 아니며, 이 기기의 모든 아이가 이용할 수 있습니다). 학습 보고서에 실수마다 예시와 게임·집에서 연습하는 방법도 나타납니다. 결제는 Google Play에서 처리됩니다.
+● 무료 다운로드: 마을의 하루, 몇 시야?, 별 지도, 펫, 오늘의 미션은 무료입니다. 짝 맞추기, 순서대로, 둘이서는 각각 3번 체험할 수 있습니다. 한 번 구매로 모두 잠금 해제됩니다(구독이 아니며, 이 기기의 모든 아이가 이용할 수 있습니다). 학습 보고서에 실수마다 예시와 게임·집에서 연습하는 방법도 나타납니다. 결제는 Google Play에서 처리됩니다.
 ● 구매와 외부 링크는 어른 확인 뒤에 있어요. 아이에게 가격이 보이지 않아요.
 ● 繁體中文, English, 日本語, 한국어, Español.
 
@@ -557,11 +557,11 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 145／170 | Ayuda a los animales del pueblo a poner, leer y calcular la hora. Las horas difíciles salen más. Sin anuncios, sin internet, sin recopilar datos. |
 | 簡短說明（Google Short description） | 76／80 | Ayuda a los animales del pueblo a poner y leer relojes. Sin anuncios ni red. |
 | 關鍵字（Apple Keywords） | 97／100 | reloj,reloj analógico,minutos,24 horas,tiempo transcurrido,matemáticas,niños,primaria,1.º,2.º,3.º |
-| 新功能（What's New） | 173／4000 | Primera versión: Día del pueblo, ¿Qué hora es?, Parejas, El taller y A dos; formato de 24 horas y tiempo transcurrido para 3.º; informe de avance para padres; cinco idiomas. |
+| 新功能（What's New） | 205／4000 | Primera versión: Día del pueblo, ¿Qué hora es?, Parejas, En orden y A dos (Gira el reloj, Rápido, Memoria); formato de 24 horas y tiempo transcurrido para 3.º; informe de avance para padres; cinco idiomas. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/es.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
-**完整說明：Apple 版（App Store Connect）**（3675／4000）
+**完整說明：Apple 版（App Store Connect）**（3793／4000）
 
 ```text
 Pueblo Tictac es un juego para niños de 1.º a 3.º de primaria para practicar leer la hora, poner el reloj en hora y calcular cuánto tiempo pasó. Los niños solo sienten que ayudan a los animales del pueblo, mientras el juego registra qué tipo de error ocurre y muestra más las horas que lo provocan.
@@ -581,13 +581,13 @@ JUEGOS (Día del pueblo y ¿Qué hora es? son gratis; en la app, los otros tres 
 • Día del pueblo: los animales tienen 7 cosas que hacer. Pon el reloj y salen de casa, y se enciende su luz.
 • ¿Qué hora es?: lee el reloj y elige la hora correcta; las que ya sabes se escriben con números.
 • Parejas: voltea cartas y empareja relojes, horas en números y palabras.
-• El taller: ¿la etiqueta del reloj está bien? Las etiquetas equivocadas se eligen según los errores típicos de tu hijo o hija.
-• A dos: dos relojes; el primero que lo pone bien gana un punto. También contra el robot.
+• En orden: cuatro relojes para tocar de la hora más temprana a la más tarde. Pares que confunden, como 7:50 y 8:10, salen juntos a menudo.
+• A dos: tres juegos. Gira el reloj (el primero que lo pone bien gana un punto), Rápido (mira el reloj y toca primero) y Memoria (por turnos, busca parejas). También contra el robot.
 
 TRES NIVELES
 • En punto y media (aprox. 1.º)
 • Horas y minutos (aprox. 2.º, de 5 en 5)
-• ¿Cuánto tiempo? (aprox. 3.º, de minuto en minuto, formato de 24 horas, minutos entre dos horas)
+• ¿Cuánto tiempo? (aprox. 3.º, de minuto en minuto, formato de 24 horas, minutos entre dos horas, cuánto falta)
 
 EQUIVOCARSE ESTÁ BIEN
 Sin cuenta atrás ni vidas. Si se equivoca, el animal inclina la cabeza y las agujas punteadas muestran el lugar correcto. Si suele leer 2:50 como 3:50, salen más horas x:50 y x:55, con pistas pensadas para ese error.
@@ -601,7 +601,7 @@ PARA PADRES Y MADRES
 • Sin anuncios, sin rastreo, sin recopilar datos. El progreso se queda en el dispositivo.
 • Funciona sin internet.
 • Informe de avance (Para adultos, en Ajustes): cuánto practicó en los últimos 7 días y en qué se confunde más.
-• Descarga gratis: Día del pueblo, ¿Qué hora es?, el mapa de estrellas, la mascota y las misiones del día son gratis. Parejas, El taller y A dos se pueden probar 3 veces cada uno. Una sola compra lo desbloquea todo para siempre (no es una suscripción; todos los niños del dispositivo pueden jugar) y además agrega al informe un ejemplo de cada confusión y qué hacer en el juego y en casa. El pago lo procesa App Store.
+• Descarga gratis: Día del pueblo, ¿Qué hora es?, el mapa de estrellas, la mascota y las misiones del día son gratis. Parejas, En orden y A dos se pueden probar 3 veces cada uno. Una sola compra lo desbloquea todo para siempre (no es una suscripción; todos los niños del dispositivo pueden jugar) y además agrega al informe un ejemplo de cada confusión y qué hacer en el juego y en casa. El pago lo procesa App Store.
 • Las compras y los enlaces externos están detrás de una pregunta para adultos; los niños nunca ven precios.
 • 繁體中文, English, 日本語, 한국어, Español.
 
@@ -609,7 +609,7 @@ Política de privacidad: https://tick-town.sanbaofang.com/privacy/es.html
 ```
 
 
-**完整說明：Google 版（Play Console）**（3677／4000）
+**完整說明：Google 版（Play Console）**（3795／4000）
 
 ```text
 Pueblo Tictac es un juego para niños de 1.º a 3.º de primaria para practicar leer la hora, poner el reloj en hora y calcular cuánto tiempo pasó. Los niños solo sienten que ayudan a los animales del pueblo, mientras el juego registra qué tipo de error ocurre y muestra más las horas que lo provocan.
@@ -629,13 +629,13 @@ JUEGOS (Día del pueblo y ¿Qué hora es? son gratis; en la app, los otros tres 
 • Día del pueblo: los animales tienen 7 cosas que hacer. Pon el reloj y salen de casa, y se enciende su luz.
 • ¿Qué hora es?: lee el reloj y elige la hora correcta; las que ya sabes se escriben con números.
 • Parejas: voltea cartas y empareja relojes, horas en números y palabras.
-• El taller: ¿la etiqueta del reloj está bien? Las etiquetas equivocadas se eligen según los errores típicos de tu hijo o hija.
-• A dos: dos relojes; el primero que lo pone bien gana un punto. También contra el robot.
+• En orden: cuatro relojes para tocar de la hora más temprana a la más tarde. Pares que confunden, como 7:50 y 8:10, salen juntos a menudo.
+• A dos: tres juegos. Gira el reloj (el primero que lo pone bien gana un punto), Rápido (mira el reloj y toca primero) y Memoria (por turnos, busca parejas). También contra el robot.
 
 TRES NIVELES
 • En punto y media (aprox. 1.º)
 • Horas y minutos (aprox. 2.º, de 5 en 5)
-• ¿Cuánto tiempo? (aprox. 3.º, de minuto en minuto, formato de 24 horas, minutos entre dos horas)
+• ¿Cuánto tiempo? (aprox. 3.º, de minuto en minuto, formato de 24 horas, minutos entre dos horas, cuánto falta)
 
 EQUIVOCARSE ESTÁ BIEN
 Sin cuenta atrás ni vidas. Si se equivoca, el animal inclina la cabeza y las agujas punteadas muestran el lugar correcto. Si suele leer 2:50 como 3:50, salen más horas x:50 y x:55, con pistas pensadas para ese error.
@@ -649,7 +649,7 @@ PARA PADRES Y MADRES
 • Sin anuncios, sin rastreo, sin recopilar datos. El progreso se queda en el dispositivo.
 • Funciona sin internet.
 • Informe de avance (Para adultos, en Ajustes): cuánto practicó en los últimos 7 días y en qué se confunde más.
-• Descarga gratis: Día del pueblo, ¿Qué hora es?, el mapa de estrellas, la mascota y las misiones del día son gratis. Parejas, El taller y A dos se pueden probar 3 veces cada uno. Una sola compra lo desbloquea todo para siempre (no es una suscripción; todos los niños del dispositivo pueden jugar) y además agrega al informe un ejemplo de cada confusión y qué hacer en el juego y en casa. El pago lo procesa Google Play.
+• Descarga gratis: Día del pueblo, ¿Qué hora es?, el mapa de estrellas, la mascota y las misiones del día son gratis. Parejas, En orden y A dos se pueden probar 3 veces cada uno. Una sola compra lo desbloquea todo para siempre (no es una suscripción; todos los niños del dispositivo pueden jugar) y además agrega al informe un ejemplo de cada confusión y qué hacer en el juego y en casa. El pago lo procesa Google Play.
 • Las compras y los enlaces externos están detrás de una pregunta para adultos; los niños nunca ven precios.
 • 繁體中文, English, 日本語, 한국어, Español.
 
@@ -685,7 +685,7 @@ Tick-Tock Town is an offline clock-reading game for children in grades 1-3. It h
 
 First launch: a "Who's playing?" card asks for a name (type any name, or tap the X to skip; nothing leaves the device). Then a short hands-on tutorial starts (drag the clock hands three times). Tap "Skip" at the top right to go straight to "What do you want to practice?", pick any level, and the main menu opens.
 
-In-app purchase (one non-consumable, ticktown.unlock_all): Town Day, What time?, the star map, the pet and daily missions are free. Match, Fix-it Shop and Two players can each be played 3 times for free; after that a card asks the child to show a grown-up. Buying also adds the detailed advice (an example of each mistake, and what to try in the game and at home) to the parents' Progress report.
+In-app purchase (one non-consumable, ticktown.unlock_all): Town Day, What time?, the star map, the pet and daily missions are free. Match, In order and Two players (a collection of three two-player games) can each be played 3 times for free; after that a card asks the child to show a grown-up. Buying also adds the detailed advice (an example of each mistake, and what to try in the game and at home) to the parents' Progress report.
 
 Fastest path to the purchase screen: Settings (gear icon, top right) -> For grown-ups -> Unlock all games -> "View" -> solve the parental gate -> purchase card (price, Buy, Restore purchase, Use a promo code).
 Parental gate: solve the arithmetic shown, e.g. 5 + 2 x 13 = 31 (multiply first). Three wrong answers lock it for 30 seconds.
@@ -700,12 +700,12 @@ Acorns (used to feed the pet) are earned only by answering questions and cannot 
 
 | 語言 | 顯示名稱（上限 30） | 說明（上限 45 字元） |
 |---|---|---|
-| 繁體中文 | 解鎖全部遊戲 | 配對、修鐘店、兩個人一起可以一直玩，學習報告多出例子和建議。 |
+| 繁體中文 | 解鎖全部遊戲 | 配對、誰先誰後、兩個人一起可以一直玩，學習報告多出例子和建議。 |
 | English | Unlock all games | Play all 3 games anytime, plus report tips |
 | 日本語 | すべてのゲームをアンロック | 3つのゲームがいつでも遊べて、学習レポートに例とアドバイスが出ます。 |
 | 한국어 | 모든 게임 잠금 해제 | 세 게임을 마음껏 하고 학습 보고서에 예시와 조언이 나옵니다. |
 | Español | Desbloquear todo | Los 3 juegos sin límite y consejos |
-| 简体中文（zh-Hans） | 解锁全部游戏 | 配对、修钟店、两个人一起可以一直玩，学习报告多出例子和建议。 |
+| 简体中文（zh-Hans） | 解锁全部游戏 | 配对、谁先谁后、两个人一起可以一直玩，学习报告多出例子和建议。 |
 | English (U.K.)（en-GB） | Unlock all games | Play all 3 games anytime, plus report tips |
 
 > 簡體中文和英文（英國）只用在內購的顯示名稱與說明（App Store 的這兩種地區看得到）；遊戲本身沒有簡體中文，簡體中文的裝置會看到繁體中文。
@@ -713,12 +713,12 @@ Acorns (used to feed the pet) are earned only by answering questions and cannot 
 審查用截圖：`store/iap/purchase-zh-Hant.png`（1206 × 2622，`tools/iap-shot.cjs` 用遊戲本身產生，價錢是示意）。審查備註見下。
 
 ```text
-One non-consumable purchase that unlocks Match, Fix-it Shop and Two players (each can be tried 3 times for free) and adds the detailed advice to the parents' Progress report. To reach it: Settings (gear, top right) -> For grown-ups -> Unlock all games -> View -> solve the parental gate (e.g. 5 + 2 x 13 = 31). Restore purchase is on the same card.
+One non-consumable purchase that unlocks Match, In order and Two players (each can be tried 3 times for free) and adds the detailed advice to the parents' Progress report. To reach it: Settings (gear, top right) -> For grown-ups -> Unlock all games -> View -> solve the parental gate (e.g. 5 + 2 x 13 = 31). Restore purchase is on the same card.
 ```
 
 ## 五、截圖與圖形
 
-重做：先開本機伺服器（`python3 -m http.server 8124`），`node tools/store-art.cjs [語言,…]`。用真的遊戲、放好一份「玩了幾週」的存檔。每種語言 6 張：主選單、小鎮的一天、幾點了、配對、修鐘店、寵物（搜尋結果只顯示前三張）。
+重做：先開本機伺服器（`python3 -m http.server 8124`），`node tools/store-art.cjs [語言,…]`。用真的遊戲、放好一份「玩了幾週」的存檔。每種語言 7 張：主選單、小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（快問快答）、寵物（搜尋結果只顯示前三張）。
 
 | 資料夾 | 像素 | 用在 |
 |---|---|---|

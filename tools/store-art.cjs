@@ -27,7 +27,7 @@ const SAVE = lang => JSON.stringify({ set: { lang, sound: false, music: false, l
         .gr{position:absolute;left:0;right:0;bottom:-60px;height:140px;background:linear-gradient(#b4e89e,#8fd58a);border-radius:50% 50% 0 0}</style></head>
         <body><div class="gr"></div><div class="l"><img class="i" src="${URL.replace('index.html', '')}assets/icons/icon-512.png"><h1>${g.title}</h1><p>${g.tagline}</p><span class="badge">${g.badge}</span></div><div class="ph"><img src="data:image/png;base64,${shot}"></div></body></html>`);
       await p.waitForTimeout(800); fs.mkdirSync(path.join(ROOT, 'store/graphic'), { recursive: true }); await p.screenshot({ path: path.join(ROOT, `store/graphic/feature-${lang}.png`) }); await p.close(); }
-    // 截圖（六張：主選單、小鎮的一天、幾點了、配對、修鐘店、寵物；搜尋結果只顯示前三張）。尺寸是 App Store Connect 現在收的：
+    // 截圖（七張：主選單、小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（快問快答）、寵物；搜尋結果只顯示前三張）。尺寸是 App Store Connect 現在收的：
     // iPhone（動態島）1206×2622、iPad 13 吋 2064×2752（專案支援 iPad 就必填）；Google 手機 1080×2160（長短邊不超過 2:1）
     for (const [dev, vw, vh, sc] of [['apple-iphone-6.3', 402, 874, 3], ['apple-ipad-13', 1032, 1376, 2], ['google-phone', 360, 720, 3]]) {
       const dir = path.join(ROOT, 'store/screenshots', dev); fs.mkdirSync(dir, { recursive: true });
@@ -39,8 +39,9 @@ const SAVE = lang => JSON.stringify({ set: { lang, sound: false, music: false, l
       await p.click('[data-mode=day]'); await p.waitForTimeout(400); await snap(2); await p.evaluate(() => document.querySelector('#s-day [data-home]').click()); await p.waitForTimeout(300);
       await p.click('[data-mode=read]'); await p.waitForTimeout(400); await snap(3); await p.evaluate(() => document.querySelector('#s-read [data-home]').click()); await p.waitForTimeout(300);
       await p.click('[data-mode=match]'); await p.waitForTimeout(500); { const i = await p.evaluate(() => { const c = window.__tt.Match.s().cards; return c.findIndex((x, k) => k > 0 && x.i === c[0].i); }); await p.click('#mgrid .mcard[data-i="0"]'); await p.click(`#mgrid .mcard[data-i="${i}"]`); await p.waitForTimeout(900); } await snap(4); await p.evaluate(() => document.querySelector('#s-match [data-home]').click()); await p.waitForTimeout(300);   // 配對先配好一對，畫面上看得到牌面
-      await p.click('[data-mode=shop]'); await p.waitForTimeout(400); await snap(5); await p.evaluate(() => document.querySelector('#s-shop [data-home]').click()); await p.waitForTimeout(300);
-      await p.click('#go-pet'); await p.waitForTimeout(600); await snap(6);
+      await p.click('[data-mode=order]'); await p.waitForTimeout(400); await p.evaluate(() => { const q = window.__tt.Order.s().q; window.__tt.Order.tap(q.cards.findIndex(c => c.t === q.order[0])); }); await p.waitForTimeout(500); await snap(5); await p.evaluate(() => document.querySelector('#s-order [data-home]').click()); await p.waitForTimeout(300);   // 誰先誰後先點對第一張，看得到「1」
+      await p.click('[data-mode=versus]'); await p.click('[data-game=quick]'); await p.click('[data-opp=cpu]'); await p.click('#vs-start'); await p.waitForTimeout(1200); await snap(6); await p.evaluate(() => document.querySelector('#s-versus [data-home]').click()); await p.waitForTimeout(300);   // 兩個人一起：快問快答跟機器人
+      await p.click('#go-pet'); await p.waitForTimeout(600); await snap(7);
       await p.close();
     }
     console.log(lang, 'done');

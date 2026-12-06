@@ -13,7 +13,7 @@ const emoIn = t => [...t].filter(ch => EMO.test(ch) && !OKCH.test(ch));
   for (const lang of ['zh-Hant', 'en', 'ja', 'ko', 'es']) {
     const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     const failed = []; p.on('requestfailed', r => failed.push(r.url())); p.on('response', r => { if (r.status() >= 400) failed.push(r.url()); });
-    await p.addInitScript(`localStorage.setItem('tick-town-v1', JSON.stringify({ tut: true, hinted: true, set: { lang: '${lang}', sound: false, music: false, level: 3 }, pet: { kind: 'owl', acorn: 99, fed: 120, wear: { head: 'hat', face: 'glasses', neck: 'scarf' } }, daily: { badges: 20 }, best: { days: 20, reads: 9, matches: 9, vs: 9, shops: 9 } }));`);
+    await p.addInitScript(`localStorage.setItem('tick-town-v1', JSON.stringify({ tut: true, hinted: true, set: { lang: '${lang}', sound: false, music: false, level: 3 }, pet: { kind: 'owl', acorn: 99, fed: 120, wear: { head: 'hat', face: 'glasses', neck: 'scarf' } }, daily: { badges: 20 }, best: { days: 20, reads: 9, matches: 9, vs: 9, orders: 9 } }));`);
     await p.goto(URL); await p.waitForTimeout(2100);
     const check = async where => {
       const r = await p.evaluate(() => { const vis = e => !!(e.offsetWidth || e.offsetHeight); return { text: [...document.querySelectorAll('.screen:not([hidden]), .overlay:not([hidden]), #toast:not([hidden])')].map(e => e.innerText).join('\n'), broken: [...document.querySelectorAll('img')].filter(i => vis(i) && !(i.complete && i.naturalWidth > 0)).map(i => i.src.slice(0, 60)), imgs: [...document.querySelectorAll('img')].filter(vis).length }; });
@@ -26,7 +26,7 @@ const emoIn = t => [...t].filter(ch => EMO.test(ch) && !OKCH.test(ch));
     // 軟陶插畫有用上：針尖的烏龜和兔子、主選單鈕的圖示、小鎮的圖都是 assets/clay/ 的檔案
     ok(await p.evaluate(() => !!document.querySelector('#clock image[href*="clay/turtle"]') && !!document.querySelector('#clock image[href*="clay/rabbithead"]')), `${lang} 針尖是軟陶的烏龜和兔子`);
     ok(await p.evaluate(() => [...document.querySelectorAll('#modes img.ic')].every(i => /assets\/clay\//.test(i.getAttribute('src')))), `${lang} 主選單鈕的圖示是軟陶插畫`);
-    for (const m of ['day', 'read', 'match', 'shop']) { await p.click(`[data-mode=${m}]`); await p.waitForTimeout(350); await check(m); await p.click(`#s-${m} [data-home]`); await p.waitForTimeout(250); }
+    for (const m of ['day', 'read', 'match', 'order']) { await p.click(`[data-mode=${m}]`); await p.waitForTimeout(350); await check(m); await p.click(`#s-${m} [data-home]`); await p.waitForTimeout(250); }
     await p.click('[data-mode=versus]'); await p.waitForTimeout(200); await check('雙人選單'); await p.click('#vs-start'); await p.waitForTimeout(300); await check('雙人'); await p.click('#s-versus [data-home]'); await p.waitForTimeout(250);
     await p.click('#go-map'); await p.waitForTimeout(250); await check('星圖'); await p.click('#s-map [data-home]');
     await p.click('#go-quest'); await p.waitForTimeout(200); await check('今日任務'); await p.click('#quest-close');

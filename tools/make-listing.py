@@ -72,7 +72,7 @@ Tick-Tock Town is an offline clock-reading game for children in grades 1-3. It h
 
 First launch: a "Who's playing?" card asks for a name (type any name, or tap the X to skip; nothing leaves the device). Then a short hands-on tutorial starts (drag the clock hands three times). Tap "Skip" at the top right to go straight to "What do you want to practice?", pick any level, and the main menu opens.
 
-In-app purchase (one non-consumable, ticktown.unlock_all): Town Day, What time?, the star map, the pet and daily missions are free. Match, Fix-it Shop and Two players can each be played 3 times for free; after that a card asks the child to show a grown-up. Buying also adds the detailed advice (an example of each mistake, and what to try in the game and at home) to the parents' Progress report.
+In-app purchase (one non-consumable, ticktown.unlock_all): Town Day, What time?, the star map, the pet and daily missions are free. Match, In order and Two players (a collection of three two-player games) can each be played 3 times for free; after that a card asks the child to show a grown-up. Buying also adds the detailed advice (an example of each mistake, and what to try in the game and at home) to the parents' Progress report.
 
 Fastest path to the purchase screen: Settings (gear icon, top right) -> For grown-ups -> Unlock all games -> "View" -> solve the parental gate -> purchase card (price, Buy, Restore purchase, Use a promo code).
 Parental gate: solve the arithmetic shown, e.g. 5 + 2 x 13 = 31 (multiply first). Three wrong answers lock it for 30 seconds.
@@ -87,12 +87,12 @@ Acorns (used to feed the pet) are earned only by answering questions and cannot 
 
 | 語言 | 顯示名稱（上限 30） | 說明（上限 45 字元） |
 |---|---|---|
-| 繁體中文 | 解鎖全部遊戲 | 配對、修鐘店、兩個人一起可以一直玩，學習報告多出例子和建議。 |
+| 繁體中文 | 解鎖全部遊戲 | 配對、誰先誰後、兩個人一起可以一直玩，學習報告多出例子和建議。 |
 | English | Unlock all games | Play all 3 games anytime, plus report tips |
 | 日本語 | すべてのゲームをアンロック | 3つのゲームがいつでも遊べて、学習レポートに例とアドバイスが出ます。 |
 | 한국어 | 모든 게임 잠금 해제 | 세 게임을 마음껏 하고 학습 보고서에 예시와 조언이 나옵니다. |
 | Español | Desbloquear todo | Los 3 juegos sin límite y consejos |
-| 简体中文（zh-Hans） | 解锁全部游戏 | 配对、修钟店、两个人一起可以一直玩，学习报告多出例子和建议。 |
+| 简体中文（zh-Hans） | 解锁全部游戏 | 配对、谁先谁后、两个人一起可以一直玩，学习报告多出例子和建议。 |
 | English (U.K.)（en-GB） | Unlock all games | Play all 3 games anytime, plus report tips |
 
 > 簡體中文和英文（英國）只用在內購的顯示名稱與說明（App Store 的這兩種地區看得到）；遊戲本身沒有簡體中文，簡體中文的裝置會看到繁體中文。
@@ -100,12 +100,12 @@ Acorns (used to feed the pet) are earned only by answering questions and cannot 
 審查用截圖：`store/iap/purchase-zh-Hant.png`（1206 × 2622，`tools/iap-shot.cjs` 用遊戲本身產生，價錢是示意）。審查備註見下。
 
 ```text
-One non-consumable purchase that unlocks Match, Fix-it Shop and Two players (each can be tried 3 times for free) and adds the detailed advice to the parents' Progress report. To reach it: Settings (gear, top right) -> For grown-ups -> Unlock all games -> View -> solve the parental gate (e.g. 5 + 2 x 13 = 31). Restore purchase is on the same card.
+One non-consumable purchase that unlocks Match, In order and Two players (each can be tried 3 times for free) and adds the detailed advice to the parents' Progress report. To reach it: Settings (gear, top right) -> For grown-ups -> Unlock all games -> View -> solve the parental gate (e.g. 5 + 2 x 13 = 31). Restore purchase is on the same card.
 ```
 
 ## 五、截圖與圖形
 
-重做：先開本機伺服器（`python3 -m http.server 8124`），`node tools/store-art.cjs [語言,…]`。用真的遊戲、放好一份「玩了幾週」的存檔。每種語言 6 張：主選單、小鎮的一天、幾點了、配對、修鐘店、寵物（搜尋結果只顯示前三張）。
+重做：先開本機伺服器（`python3 -m http.server 8124`），`node tools/store-art.cjs [語言,…]`。用真的遊戲、放好一份「玩了幾週」的存檔。每種語言 7 張：主選單、小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（快問快答）、寵物（搜尋結果只顯示前三張）。
 
 | 資料夾 | 像素 | 用在 |
 |---|---|---|
