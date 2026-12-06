@@ -103,7 +103,7 @@ const CLIP = {
   },
   async pet(r) {
     const p = r.page; await p.click('#go-pet'); const start = r.t(); await wait(800);
-    await p.click('#pet-feed').catch(() => {}); await wait(1000); await p.click('#pet-feed').catch(() => {}); await wait(1400); return start;
+    await p.click('[data-care=cookie]').catch(() => {}); await wait(1000); await p.click('[data-care=berry]').catch(() => {}); await wait(1400); return start;
   },
 };
 

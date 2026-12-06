@@ -32,8 +32,8 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
     await p.waitForTimeout(700); await p.click('#badge-buy', { force: true }); await p.waitForTimeout(700); await p.click('#badge-buy', { force: true }); await p.waitForTimeout(300); d = await db(); ok(d.daily.badges === 15, `${lang} 一天只能換一次`);
     await p.click('[data-gear=wings]'); await p.waitForTimeout(100); d = await db(); ok(d.pet.wear.back === 'wings' && /data-g="wings"/.test(await p.innerHTML('#pet-stage')), `${lang} 戴上翅膀（畫在寵物後面）`);
     // 長到究極 → 放回家（確認卡、主要鈕是「再陪我一下」）
-    await p.click('#pet-feed'); await p.waitForTimeout(1700); ok(await p.isVisible('#pet-bye') && !(await p.isVisible('#pet-feed')), `${lang} 究極：出現「放回家」鈕`);
-    await p.click('[data-care=cake]'); await tick(); d = await db(); ok(d.pet.love === 12 && d.pet.fed === 500, `${lang} 究極以後照顧：愛心全額（+5）、不再長大`);
+    await p.click('[data-care=cookie]'); await p.waitForTimeout(1700); ok(await p.isVisible('#pet-bye'), `${lang} 究極：出現「放回家」鈕`);
+    await p.click('[data-care=cake]'); await tick(); d = await db(); ok(d.pet.love === 13 && d.pet.fed === 500, `${lang} 究極以後照顧：愛心全額（+5）、不再長大`);
     ok(/朋友|Friends|친구/.test(await p.textContent('#pet-love')), `${lang} 10 顆升到第 1 顆愛心：${(await p.textContent('#pet-love')).trim()}`);
     await p.click('#pet-bye'); await p.waitForTimeout(100); ok(await p.isVisible('#o-pbye'), `${lang} 先問要不要回家`);
     await p.click('#pbye-go'); d = await db(); ok(await p.isHidden('#o-pbye') === false && d.pet.kind === 'bear', `${lang} 卡片剛打開就按「回家」不算（防連點）`);
@@ -48,7 +48,7 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
     await p.click('#pname-ok'); await p.waitForTimeout(200); d = await db(); ok(d.pet.kind === 'legend' && d.pet.fed === 0 && d.pet.love === 0, `${lang} 養小星龍`);
     // 請夥伴回來：小星龍去休息、熊回來（進度留著）
     await p.click('#pet-alumni .alum[data-i="1"]'); await p.waitForTimeout(100); ok(await p.isVisible('#o-alum') && await p.isVisible('#alum-note'), `${lang} 夥伴卡：說明現在的會先去休息`);
-    await p.click('#alum-go'); await p.waitForTimeout(300); d = await db(); ok(d.pet.kind === 'bear' && d.pet.fed === 500 && d.pet.love === 12 && d.pet.released.some(r => r.kind === 'legend'), `${lang} 換回小熊（fed 500、愛心 12），小星龍到名單裡`);
+    await p.click('#alum-go'); await p.waitForTimeout(300); d = await db(); ok(d.pet.kind === 'bear' && d.pet.fed === 500 && d.pet.love === 13 && d.pet.released.some(r => r.kind === 'legend'), `${lang} 換回小熊（fed 500、愛心 13），小星龍到名單裡`);
     // 刪除寵物：設定 → 家長區 → 難的家長關卡
     await p.click('#s-pet [data-home]'); await p.click('#go-set'); await p.waitForTimeout(100); ok(await p.isVisible('#go-petdel'), `${lang} 設定有「刪除寵物」`);
     await p.click('#go-petdel'); await p.waitForTimeout(100); ok((await p.$$('#pdel-list .pdel')).length === 3, `${lang} 列出 3 隻（現在的＋2 隻夥伴）`);
