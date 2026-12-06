@@ -6,6 +6,7 @@
 ## 下一步（依序）
 
 1. **上架**：進度與交接在 `docs/HANDOFF.md`（版本頁填寫中、還沒送審）。程式這邊都準備好了，剩下要 Ian 操作的步驟在 `docs/launch.md`（裝 APK 試玩、母語者校對、定價、Mac 上 Xcode 建 iOS、App Store Connect 建內購 `ticktown.unlock_all`、TestFlight 沙盒測試、送審）。Android 照九九的決定之後再上。
+2. **iPhone Duo（1.1）**：照九九 CLAUDE.md 的「iPhone Duo」那段量版面（外 382×580～618、內 669×867～902、並排 385×571～609），`tools/store-art.cjs` 加 Duo 截圖尺寸（外 1398×2034、內 2007×2853）。2027 年 4 月起送審必附；1.0 沒做（Ian 2026-12-06 同意先送審）。
 
 ## 遲早要面對
 
