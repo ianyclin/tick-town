@@ -1,4 +1,4 @@
-// 商店圖：Google Play 主視覺（1024×500）與手機截圖（iPhone 6.9 吋 1320×2868、Android 手機 1080×1920），五種語言。
+// 商店圖：Google Play 主視覺（1024×500）與截圖（iPhone 1206×2622、iPad 13 吋、Android 手機 1080×2160），五種語言。說明字的字型在 store/fonts/（tools/make-caption-fonts.py）。
 // 用法：先開本機伺服器（python3 -m http.server 8124），再 node tools/store-art.cjs [語言,…]（預設全部）
 // 輸出 store/graphic/feature-<語言>.png、store/screenshots/<裝置>/<語言>-<n>.jpg。
 // 截圖用遊戲本身（Playwright），存檔先放好一點進度（小鎮長大、星圖有亮）讓畫面不空。
@@ -7,10 +7,61 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), URL = process.env.TT_URL || 'http://localhost:8124/index.html';
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'store/listing.json'), 'utf8'));
 const langs = (process.argv[2] || 'zh-Hant,en,ja,ko,es').split(',');
-const SAVE = lang => JSON.stringify({ set: { lang, sound: false, music: false, level: 2 }, hinted: true, tut: true, free: 7 * 60 + 20, best: { days: 9, reads: 4, matches: 2 }, town: { lit: [], seen: 8 },
-  pet: { kind: 'squirrel', fed: 120, acorn: 14, wear: { head: 'bow', face: '', neck: '' } }, daily: { badges: 3, streak: 2 },
-  facts: Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`r:${i % 12 + 1}:${(i * 5) % 60}`, { n: 3, w: 0, err: 0.05, t: 2000 }])) });
-(async () => {
+const SAVE = (lang, sound = false) => JSON.stringify({ set: { lang, sound, music: sound, chime: sound, level: 2 }, hinted: true, tut: true, free: 7 * 60 + 20, best: { days: 9, reads: 4, matches: 2 }, town: { lit: [], seen: 8 },
+  pet: { kind: 'squirrel', fed: 120, acorn: sound ? 80 : 14, wear: { head: 'bow', face: '', neck: '' } }, daily: { badges: 3, streak: 2 },
+  facts: Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`r:${i % 12 + 1}:${(i * 5) % 60}`, { n: 3, w: 0, err: 0.05, t: 2000 }]).concat([['r:7:50', { n: 3, w: 2, err: 0.6, t: 4000 }], ['r:2:55', { n: 2, w: 1, err: 0.4, t: 4000 }], ['r:9:45', { n: 2, w: 1, err: 0.3, t: 3000 }]])) });
+const DEVICES = [['apple-iphone-6.3', 402, 874, 3], ['apple-ipad-13', 1032, 1376, 2], ['google-phone', 360, 720, 3]];
+const SHOTS = ['day', 'read', 'order', 'versus', 'match', 'menu', 'map', 'pet'];   // 前三張最重要：撥鐘（故事）、錯哪裡練哪裡、新玩法
+const SHOT_H = 0.78;   // 遊戲畫面佔整張的高度（同九九）
+const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'tt-shots-'));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const home = async p => { await p.evaluate(() => { const s = [...document.querySelectorAll('.screen')].find(e => !e.hidden && e.id !== 's-menu'); const h = s && s.querySelector('[data-home]'); if (h) h.click(); document.querySelectorAll('.overlay').forEach(o => o.hidden = true); }); await wait(350); };
+const SHOTFN = {
+  day: async p => { await p.click('[data-mode=day]'); await wait(700); },
+  // 幾點了：要三張卡（熟的題會換成打數字），點一張錯的，讓提示出來
+  read: async p => {
+    await p.click('[data-mode=read]'); await wait(400);
+    for (let k = 0; k < 12 && await p.isHidden('#read-opts'); k++) await p.evaluate(() => { const T = window.__tt, q = T.Read.q(); delete T.DB().facts[`r:${q.h}:${q.m}`]; T.Read.start(); });
+    const bad = await p.$('#read-opts .opt[data-t=hourLate]') || await p.$('#read-opts .opt:not([data-t=ok])'); if (bad) await bad.click(); await wait(900);
+  },
+  order: async p => { await p.click('[data-mode=order]'); await wait(400); await p.evaluate(() => { const q = window.__tt.Order.s().q; window.__tt.Order.tap(q.cards.findIndex(c => c.t === q.order[0])); }); await wait(500); },
+  versus: async p => { await p.click('[data-mode=versus]'); await p.click('[data-game=quick]'); await p.click('[data-opp=cpu]'); await p.click('#vs-start'); await wait(1200); },
+  match: async p => { await p.click('[data-mode=match]'); await wait(500); const i = await p.evaluate(() => { const c = window.__tt.Match.s().cards; return c.findIndex((x, k) => k > 0 && x.i === c[0].i); }); await p.click('#mgrid .mcard[data-i="0"]'); await p.click(`#mgrid .mcard[data-i="${i}"]`); await wait(900); },
+  // 主選單：鐘撥到傍晚，小鎮的天空變橘
+  menu: async p => { await p.evaluate(() => { const c = window.__tt.clock; c.set(17, 40); c.onChange(c.get().tot, true); }); await wait(900); },
+  map: async p => { await p.click('#go-map'); await wait(800); },
+  pet: async p => { await p.click('#go-pet'); await wait(800); },
+};
+const capFont = n => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'store/fonts', n + '.woff2')).toString('base64');   // 用 data: 內嵌（setContent 的頁面是 about:blank）
+// 說明：天空漸層底，上面白色大字（粉紅陰影，同主視覺）＋咖啡色小字，遊戲畫面縮小、上方圓角、奶油色框放在下面
+async function caption(b, w, h, sc, lang, name, raw, out) {
+  const [t1, t2] = L[lang].shots[name];
+  const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: sc });
+  const fam = lang === 'ja' ? "'CapJa'" : "'Cap'", big = Math.min(w * 0.082, 64);
+  await p.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
+    @font-face{font-family:'Cap';font-weight:900;src:url(${capFont('cap-chiron-900')}) format('woff2')}
+    @font-face{font-family:'Cap';font-weight:700;src:url(${capFont('cap-chiron-700')}) format('woff2')}
+    @font-face{font-family:'CapJa';font-weight:900;src:url(${capFont('cap-zenmaru-900')}) format('woff2')}
+    @font-face{font-family:'CapJa';font-weight:700;src:url(${capFont('cap-zenmaru-700')}) format('woff2')}
+    html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
+    body{background:linear-gradient(170deg,#9fd6ff 0%,#cfe9ff 45%,#ffe3ec 100%);font-family:${fam},system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;position:relative}
+    .cap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 ${Math.round(w * 0.06)}px;box-sizing:border-box;width:100%;position:relative}
+    h1{margin:0;font-size:${big}px;line-height:1.2;font-weight:900;color:#5b3a2e;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.8);text-wrap:balance;word-break:${lang === 'ja' ? 'auto-phrase' : 'keep-all'};overflow-wrap:anywhere}
+    p{margin:${Math.round(big * 0.32)}px 0 0;font-size:${Math.round(big * 0.54)}px;line-height:1.3;font-weight:700;color:#b8506f;text-wrap:balance;word-break:${lang === 'ja' ? 'auto-phrase' : 'keep-all'};overflow-wrap:anywhere}
+    .shot{height:${Math.round(h * SHOT_H)}px;border-radius:${Math.round(w * 0.06)}px ${Math.round(w * 0.06)}px 0 0;border:${Math.max(4, Math.round(w * 0.016))}px solid #fffaf2;border-bottom:0;box-shadow:0 -8px 30px rgba(110,70,60,.22);display:block;position:relative}
+  </style></head><body>
+    <div class="cap"><h1>${t1}</h1><p>${t2}</p></div>
+    <img class="shot" src="data:image/png;base64,${fs.readFileSync(raw).toString('base64')}">
+  </body></html>`);
+  await p.evaluate(() => document.fonts.ready); await wait(150);
+  await p.evaluate(() => {   // 大字、小字最多兩行：放不下就縮
+    const lh = e => parseFloat(getComputedStyle(e).lineHeight);
+    for (const e of document.querySelectorAll('h1,p')) for (let i = 0; i < 30 && (e.offsetHeight > lh(e) * 2.1 || e.scrollWidth > e.clientWidth + 1); i++) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.95 + 'px';
+  });
+  await p.screenshot({ path: out, type: 'jpeg', quality: 88 }); await p.close();
+}
+module.exports = { SAVE, URL, L };
+if (require.main === module) (async () => {
   const b = await chromium.launch();
   for (const lang of langs) {
     const g = L[lang].graphic;
@@ -27,21 +78,19 @@ const SAVE = lang => JSON.stringify({ set: { lang, sound: false, music: false, l
         .gr{position:absolute;left:0;right:0;bottom:-60px;height:140px;background:linear-gradient(#b4e89e,#8fd58a);border-radius:50% 50% 0 0}</style></head>
         <body><div class="gr"></div><div class="l"><img class="i" src="${URL.replace('index.html', '')}assets/icons/icon-512.png"><h1>${g.title}</h1><p>${g.tagline}</p><span class="badge">${g.badge}</span></div><div class="ph"><img src="data:image/png;base64,${shot}"></div></body></html>`);
       await p.waitForTimeout(800); fs.mkdirSync(path.join(ROOT, 'store/graphic'), { recursive: true }); await p.screenshot({ path: path.join(ROOT, `store/graphic/feature-${lang}.png`) }); await p.close(); }
-    // 截圖（七張：主選單、小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（快問快答）、寵物；搜尋結果只顯示前三張）。尺寸是 App Store Connect 現在收的：
+    // 截圖（八張，照九九流星隊：上面一大一小兩行說明（listing.json 的 shots），遊戲畫面縮小放在下面；搜尋結果只顯示前三張）。尺寸是 App Store Connect 現在收的：
     // iPhone（動態島）1206×2622、iPad 13 吋 2064×2752（專案支援 iPad 就必填）；Google 手機 1080×2160（長短邊不超過 2:1）
-    for (const [dev, vw, vh, sc] of [['apple-iphone-6.3', 402, 874, 3], ['apple-ipad-13', 1032, 1376, 2], ['google-phone', 360, 720, 3]]) {
+    for (const [dev, vw, vh, sc] of DEVICES) {
       const dir = path.join(ROOT, 'store/screenshots', dev); fs.mkdirSync(dir, { recursive: true });
       const p = await b.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: sc });
       await p.addInitScript(`localStorage.setItem('tick-town-v1', ${JSON.stringify(SAVE(lang))});`);
       await p.goto(URL); await p.waitForTimeout(2300);
-      const snap = async n => p.screenshot({ path: path.join(dir, `${lang}-${n}.jpg`), type: 'jpeg', quality: 86 });
-      await snap(1);
-      await p.click('[data-mode=day]'); await p.waitForTimeout(400); await snap(2); await p.evaluate(() => document.querySelector('#s-day [data-home]').click()); await p.waitForTimeout(300);
-      await p.click('[data-mode=read]'); await p.waitForTimeout(400); await snap(3); await p.evaluate(() => document.querySelector('#s-read [data-home]').click()); await p.waitForTimeout(300);
-      await p.click('[data-mode=match]'); await p.waitForTimeout(500); { const i = await p.evaluate(() => { const c = window.__tt.Match.s().cards; return c.findIndex((x, k) => k > 0 && x.i === c[0].i); }); await p.click('#mgrid .mcard[data-i="0"]'); await p.click(`#mgrid .mcard[data-i="${i}"]`); await p.waitForTimeout(900); } await snap(4); await p.evaluate(() => document.querySelector('#s-match [data-home]').click()); await p.waitForTimeout(300);   // 配對先配好一對，畫面上看得到牌面
-      await p.click('[data-mode=order]'); await p.waitForTimeout(400); await p.evaluate(() => { const q = window.__tt.Order.s().q; window.__tt.Order.tap(q.cards.findIndex(c => c.t === q.order[0])); }); await p.waitForTimeout(500); await snap(5); await p.evaluate(() => document.querySelector('#s-order [data-home]').click()); await p.waitForTimeout(300);   // 誰先誰後先點對第一張，看得到「1」
-      await p.click('[data-mode=versus]'); await p.click('[data-game=quick]'); await p.click('[data-opp=cpu]'); await p.click('#vs-start'); await p.waitForTimeout(1200); await snap(6); await p.evaluate(() => document.querySelector('#s-versus [data-home]').click()); await p.waitForTimeout(300);   // 兩個人一起：快問快答跟機器人
-      await p.click('#go-pet'); await p.waitForTimeout(600); await snap(7);
+      for (const [i, name] of SHOTS.entries()) {
+        const raw = path.join(TMP, `${dev}-${lang}-${name}.png`);
+        await SHOTFN[name](p); await p.screenshot({ path: raw });
+        await home(p);
+        await caption(b, vw, vh, sc, lang, name, raw, path.join(dir, `${lang}-${i + 1}.jpg`));
+      }
       await p.close();
     }
     console.log(lang, 'done');

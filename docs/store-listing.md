@@ -718,7 +718,9 @@ One non-consumable purchase that unlocks Match, In order and Two players (each c
 
 ## 五、截圖與圖形
 
-重做：先開本機伺服器（`python3 -m http.server 8124`），`node tools/store-art.cjs [語言,…]`。用真的遊戲、放好一份「玩了幾週」的存檔。每種語言 7 張：主選單、小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（快問快答）、寵物（搜尋結果只顯示前三張）。
+重做：先開本機伺服器（`python3 -m http.server 8124`），`node tools/store-art.cjs [語言,…]`。用真的遊戲、放好一份「玩了幾週」的存檔。每種語言 8 張，上面有一大一小兩行字（`store/listing.json` 的 `shots`），下面是真的遊戲畫面：小鎮的一天、幾點了、誰先誰後、兩個人一起（快問快答）、配對、主選單、星圖、寵物（搜尋結果只顯示前三張）。標題的字型在 `store/fonts/`（`tools/make-caption-fonts.py` 切，改了標題要重跑）。
+
+**預覽影片**：`node tools/store-preview.cjs [--lang 語言,…]`，用真的遊戲錄 27 秒（小鎮的一天、幾點了、誰先誰後、快問快答、配對、寵物），886 × 1920、有聲音，下面的字是 `listing.json` 的 `preview`；輸出 `store/preview/<語言>/preview-886x1920.mp4`，傳到 App Store Connect「App 預覽」的 iPhone 那一格。
 
 | 資料夾 | 像素 | 用在 |
 |---|---|---|

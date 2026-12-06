@@ -15,7 +15,67 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
-    }
+    },
+    "shots": {
+      "day": [
+        "幫小鎮的動物撥時鐘",
+        "烏龜是時針，兔子是分針"
+      ],
+      "read": [
+        "錯哪裡，就多練哪裡",
+        "常把 7:50 看成 8:50，就多出這種時刻"
+      ],
+      "order": [
+        "誰先誰後？從早排到晚",
+        "比較早晚，分清楚上下午"
+      ],
+      "versus": [
+        "跟爸媽或機器人一起玩",
+        "轉時鐘、快問快答、記憶翻牌"
+      ],
+      "match": [
+        "指針、數字、文字翻牌配對",
+        "同一個時刻，三種說法"
+      ],
+      "menu": [
+        "主選單就是一座大時鐘",
+        "隨便撥，小鎮跟著從早上變成晚上"
+      ],
+      "map": [
+        "每個時刻一顆星",
+        "一眼看出哪裡還不熟"
+      ],
+      "pet": [
+        "答對得橡果，養寵物",
+        "沒有廣告，不用網路"
+      ]
+    },
+    "preview": [
+      [
+        "day",
+        "幫小鎮的動物撥時鐘"
+      ],
+      [
+        "read",
+        "錯哪裡，就多練哪裡"
+      ],
+      [
+        "order",
+        "誰先誰後？從早排到晚"
+      ],
+      [
+        "versus",
+        "跟爸媽或機器人一起玩"
+      ],
+      [
+        "match",
+        "指針、數字、文字翻牌配對"
+      ],
+      [
+        "pet",
+        "答對得橡果，養寵物"
+      ]
+    ]
   },
   "en": {
     "name": "Tick-Tock Town: Tortoise Clock",
@@ -33,7 +93,67 @@
     "stores": {
       "apple": "the App Store",
       "google": "Google Play"
-    }
+    },
+    "shots": {
+      "day": [
+        "Help the animals set the clock",
+        "Tortoise is the hour hand, Rabbit is the minute hand"
+      ],
+      "read": [
+        "More practice where mistakes happen",
+        "Mix up 7:50 and 8:50? More of those times come up"
+      ],
+      "order": [
+        "Which comes first?",
+        "Put times in order, from morning to night"
+      ],
+      "versus": [
+        "Play with a grown‑up or the robot",
+        "Set it, Quick quiz and Memory"
+      ],
+      "match": [
+        "Flip and match",
+        "Clocks, digital times and words"
+      ],
+      "menu": [
+        "The home screen is a big clock",
+        "Turn it and the town goes from morning to night"
+      ],
+      "map": [
+        "A star for every time",
+        "See at a glance what needs practice"
+      ],
+      "pet": [
+        "Earn acorns, raise a pet",
+        "No ads, works offline"
+      ]
+    },
+    "preview": [
+      [
+        "day",
+        "Help the animals set the clock"
+      ],
+      [
+        "read",
+        "More practice where mistakes happen"
+      ],
+      [
+        "order",
+        "Which comes first?"
+      ],
+      [
+        "versus",
+        "Play with a grown‑up or the robot"
+      ],
+      [
+        "match",
+        "Flip and match"
+      ],
+      [
+        "pet",
+        "Earn acorns, raise a pet"
+      ]
+    ]
   },
   "en-GB": {
     "name": "Clock Town: Tortoise & Rabbit",
@@ -51,7 +171,67 @@
     "stores": {
       "apple": "the App Store",
       "google": "Google Play"
-    }
+    },
+    "shots": {
+      "day": [
+        "Help the animals set the clock",
+        "Tortoise is the hour hand, Rabbit is the minute hand"
+      ],
+      "read": [
+        "More practice where mistakes happen",
+        "Mix up 7:50 and 8:50? More of those times come up"
+      ],
+      "order": [
+        "Which comes first?",
+        "Put times in order, from morning to night"
+      ],
+      "versus": [
+        "Play with a grown‑up or the robot",
+        "Set it, Quick quiz and Memory"
+      ],
+      "match": [
+        "Flip and match",
+        "Clocks, digital times and words"
+      ],
+      "menu": [
+        "The home screen is a big clock",
+        "Turn it and the town goes from morning to night"
+      ],
+      "map": [
+        "A star for every time",
+        "See at a glance what needs practice"
+      ],
+      "pet": [
+        "Earn acorns, raise a pet",
+        "No ads, works offline"
+      ]
+    },
+    "preview": [
+      [
+        "day",
+        "Help the animals set the clock"
+      ],
+      [
+        "read",
+        "More practice where mistakes happen"
+      ],
+      [
+        "order",
+        "Which comes first?"
+      ],
+      [
+        "versus",
+        "Play with a grown‑up or the robot"
+      ],
+      [
+        "match",
+        "Flip and match"
+      ],
+      [
+        "pet",
+        "Earn acorns, raise a pet"
+      ]
+    ]
   },
   "ja": {
     "name": "とけいタウン：カメとウサギ",
@@ -69,7 +249,67 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
-    }
+    },
+    "shots": {
+      "day": [
+        "まちの動物の時計を合わせよう",
+        "短い針はかめ、長い針はうさぎ"
+      ],
+      "read": [
+        "まちがえた所を、多めに練習",
+        "7:50 を 8:50 と読む子には、その時刻が多めに出ます"
+      ],
+      "order": [
+        "どれが先？早い順にならべよう",
+        "くらべっこで、午前・午後もしっかり"
+      ],
+      "versus": [
+        "おうちの人やロボットと対戦",
+        "まわして・はやおし・カードめくり"
+      ],
+      "match": [
+        "カードをめくってペアさがし",
+        "時計・数字・ことば、3つの形"
+      ],
+      "menu": [
+        "メニューは大きな時計",
+        "針を回すと、まちが朝から夜に変わる"
+      ],
+      "map": [
+        "時刻ごとに星がひとつ",
+        "苦手な時刻がひと目でわかる"
+      ],
+      "pet": [
+        "正解でどんぐり、ペットを育てよう",
+        "広告なし・ネット不要"
+      ]
+    },
+    "preview": [
+      [
+        "day",
+        "まちの|動物の|時計を|合わせよう"
+      ],
+      [
+        "read",
+        "まちがえた|所を、|多めに|練習"
+      ],
+      [
+        "order",
+        "どれが先？|早い順に|ならべよう"
+      ],
+      [
+        "versus",
+        "おうちの人や|ロボットと|対戦"
+      ],
+      [
+        "match",
+        "カードを|めくって|ペアさがし"
+      ],
+      [
+        "pet",
+        "正解で|どんぐり、|ペットを|育てよう"
+      ]
+    ]
   },
   "ko": {
     "name": "시계 마을: 거북이와 토끼",
@@ -87,7 +327,67 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
-    }
+    },
+    "shots": {
+      "day": [
+        "마을 동물들의 시계를 맞춰요",
+        "거북이는 시침, 토끼는 분침"
+      ],
+      "read": [
+        "틀린 곳을 더 연습해요",
+        "7:50을 8:50으로 읽으면 그런 시각이 더 나와요"
+      ],
+      "order": [
+        "뭐가 먼저일까? 순서대로",
+        "이른 시각부터 차례로 눌러요"
+      ],
+      "versus": [
+        "엄마 아빠나 로봇과 함께",
+        "시계 돌리기·빨리 맞히기·카드 뒤집기"
+      ],
+      "match": [
+        "카드를 뒤집어 짝 맞추기",
+        "시계, 숫자, 글자 세 가지 모양"
+      ],
+      "menu": [
+        "첫 화면은 커다란 시계",
+        "바늘을 돌리면 마을이 아침에서 밤으로"
+      ],
+      "map": [
+        "시각마다 별이 하나",
+        "어디가 약한지 한눈에 보여요"
+      ],
+      "pet": [
+        "맞히면 도토리, 펫을 키워요",
+        "광고 없음, 인터넷 없이도 OK"
+      ]
+    },
+    "preview": [
+      [
+        "day",
+        "마을 동물들의 시계를 맞춰요"
+      ],
+      [
+        "read",
+        "틀린 곳을 더 연습해요"
+      ],
+      [
+        "order",
+        "뭐가 먼저일까? 순서대로"
+      ],
+      [
+        "versus",
+        "엄마 아빠나 로봇과 함께"
+      ],
+      [
+        "match",
+        "카드를 뒤집어 짝 맞추기"
+      ],
+      [
+        "pet",
+        "맞히면 도토리, 펫을 키워요"
+      ]
+    ]
   },
   "es": {
     "name": "Pueblo Tictac: Leer la hora",
@@ -105,6 +405,66 @@
     "stores": {
       "apple": "App Store",
       "google": "Google Play"
-    }
+    },
+    "shots": {
+      "day": [
+        "Pon en hora los relojes del pueblo",
+        "La tortuga es la aguja corta; el conejo, la larga"
+      ],
+      "read": [
+        "Más práctica justo donde se equivoca",
+        "¿Confunde 7:50 con 8:50? Salen más horas así"
+      ],
+      "order": [
+        "¿Cuál va primero?",
+        "Ordena las horas de la mañana a la noche"
+      ],
+      "versus": [
+        "Juega con un adulto o con el robot",
+        "Gira el reloj, Rápido y Memoria"
+      ],
+      "match": [
+        "Voltea y busca parejas",
+        "Relojes, números y palabras"
+      ],
+      "menu": [
+        "El inicio es un gran reloj",
+        "Gíralo y el pueblo pasa de la mañana a la noche"
+      ],
+      "map": [
+        "Una estrella por cada hora",
+        "Ve de un vistazo qué falta practicar"
+      ],
+      "pet": [
+        "Gana bellotas y cuida una mascota",
+        "Sin anuncios y sin internet"
+      ]
+    },
+    "preview": [
+      [
+        "day",
+        "Pon en hora los relojes del pueblo"
+      ],
+      [
+        "read",
+        "Más práctica justo donde se equivoca"
+      ],
+      [
+        "order",
+        "¿Cuál va primero?"
+      ],
+      [
+        "versus",
+        "Juega con un adulto o con el robot"
+      ],
+      [
+        "match",
+        "Voltea y busca parejas"
+      ],
+      [
+        "pet",
+        "Gana bellotas y cuida una mascota"
+      ]
+    ]
   }
 }
