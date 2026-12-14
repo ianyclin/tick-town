@@ -17,7 +17,7 @@
 | 宣傳文字（Apple Promotional Text） | 46／170 | 幫小鎮的動物撥時鐘、讀時鐘、算時間。錯的時刻會多練幾次。沒有廣告、不用網路、不收集任何資料。 |
 | 簡短說明（Google Short description） | 29／80 | 幫小鎮的動物撥時鐘、讀時鐘、算時間。沒有廣告，也不用網路。 |
 | 關鍵字（Apple Keywords） | 59／100 | 時鐘,看時鐘,認識時鐘,時間,幾點幾分,24小時制,經過時間,小學,國小,一年級,二年級,三年級,數學遊戲,兒童,親子 |
-| 新功能（What's New） | 74／4000 | 第一版：小鎮的一天、幾點了、配對、誰先誰後、兩個人一起（轉時鐘、快問快答、記憶翻牌）；三年級的 24 小時制與經過時間；給家長的學習報告；五種語言。 |
+| 新功能（What's New） | 39／4000 | 「幾點了？」選錯小時時，提示改成先看烏龜（短針）指的數字，更好懂。其他小修正。 |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
@@ -125,7 +125,7 @@
 | 宣傳文字（Apple Promotional Text） | 129／170 | Help the town animals set, read and work out the time. Tricky times come back more often. No ads, no internet, no data collected. |
 | 簡短說明（Google Short description） | 70／80 | Help the town animals set and read clocks. No ads, no internet needed. |
 | 關鍵字（Apple Keywords） | 97／100 | clock,analog clock,hour,minute,24-hour,elapsed time,math,kids,1st grade,2nd grade,3rd grade,learn |
-| 新功能（What's New） | 190／4000 | First release: Town Day, What time?, Match, In order and Two players (Set it, Quick quiz, Memory); 24-hour time and elapsed time for 3rd grade; a progress report for parents; five languages. |
+| 新功能（What's New） | 131／4000 | Clearer hint in "What time?" when the hour is wrong: it now points straight to where the short hand (the tortoise) is. Small fixes. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/en.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
@@ -233,7 +233,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 129／170 | Help the town animals set, read and work out the time. Tricky times come back more often. No ads, no internet, no data collected. |
 | 簡短說明（Google Short description） | 70／80 | Help the town animals set and read clocks. No ads, no internet needed. |
 | 關鍵字（Apple Keywords） | 88／100 | clock,analog clock,hour,minute,24-hour,elapsed time,math,kids,year 2,year 3,year 4,learn |
-| 新功能（What's New） | 187／4000 | First release: Town Day, What time?, Match, In order and Two players (Set it, Quick quiz, Memory); 24-hour time and elapsed time for Year 4; a progress report for parents; five languages. |
+| 新功能（What's New） | 131／4000 | Clearer hint in "What time?" when the hour is wrong: it now points straight to where the short hand (the tortoise) is. Small fixes. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/en.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
@@ -341,7 +341,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 68／170 | まちの動物のために、時計を合わせたり読んだり、時間を計算したり。まちがえやすい時刻は多めに出ます。広告なし・ネット不要・データ収集なし。 |
 | 簡短說明（Google Short description） | 35／80 | まちの動物と時計を合わせて、読んで、時間を計算。広告なし・ネット不要。 |
 | 關鍵字（Apple Keywords） | 59／100 | 時計,とけい,時計の読み方,時刻,何時何分,24時間制,時間の計算,小学生,1年生,2年生,3年生,算数,知育,子ども |
-| 新功能（What's New） | 94／4000 | はじめての リリース：まちの一日、いま何時？、ペアさがし、ならべて、ふたりで（まわして・はやおし・カードめくり）。3年生の 24時間制と 時間の計算、保護者向けの 学習レポート、5か国語。 |
+| 新功能（What's New） | 78／4000 | 「いま 何時？」で 時間を まちがえた ときの ヒントを わかりやすく しました（みじかい はり＝カメが どこを さして いるか）。そのほか 小さな 修正。 |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/ja.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
@@ -449,7 +449,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 87／170 | 마을 동물들을 위해 시계를 맞추고, 읽고, 지난 시간을 계산해요. 자주 헷갈리는 시각은 더 자주 나와요. 광고 없음, 인터넷 필요 없음, 데이터 수집 없음. |
 | 簡短說明（Google Short description） | 38／80 | 마을 동물들과 시계를 맞추고 읽어요. 광고 없음, 인터넷 필요 없음. |
 | 關鍵字（Apple Keywords） | 55／100 | 시계,시계보기,시각,몇시몇분,24시간제,지난시간,초등학생,1학년,2학년,3학년,수학게임,어린이,교육 |
-| 新功能（What's New） | 105／4000 | 첫 버전: 마을의 하루, 몇 시야?, 짝 맞추기, 순서대로, 둘이서(시계 돌리기·빨리 맞히기·카드 뒤집기). 3학년용 24시간제와 지난 시간 계산, 부모님을 위한 학습 보고서, 5개 언어. |
+| 新功能（What's New） | 74／4000 | "몇 시야?"에서 시를 틀렸을 때 힌트가 더 쉬워졌어요. 짧은바늘(거북이)이 어디를 가리키는지 바로 알려 줘요. 그 밖의 작은 수정. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/ko.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
@@ -557,7 +557,7 @@ Privacy policy: https://tick-town.sanbaofang.com/privacy/en.html
 | 宣傳文字（Apple Promotional Text） | 145／170 | Ayuda a los animales del pueblo a poner, leer y calcular la hora. Las horas difíciles salen más. Sin anuncios, sin internet, sin recopilar datos. |
 | 簡短說明（Google Short description） | 76／80 | Ayuda a los animales del pueblo a poner y leer relojes. Sin anuncios ni red. |
 | 關鍵字（Apple Keywords） | 97／100 | reloj,reloj analógico,minutos,24 horas,tiempo transcurrido,matemáticas,niños,primaria,1.º,2.º,3.º |
-| 新功能（What's New） | 205／4000 | Primera versión: Día del pueblo, ¿Qué hora es?, Parejas, En orden y A dos (Gira el reloj, Rápido, Memoria); formato de 24 horas y tiempo transcurrido para 3.º; informe de avance para padres; cinco idiomas. |
+| 新功能（What's New） | 139／4000 | Pista más clara en "¿Qué hora es?" cuando la hora está mal: ahora señala dónde está la manecilla corta (la tortuga). Pequeñas correcciones. |
 | 隱私權政策網址 | | `https://tick-town.sanbaofang.com/privacy/es.html` |
 | 支援網址 | | `https://tick-town.sanbaofang.com/support/` |
 
