@@ -145,9 +145,9 @@ async function capPng(browser, lang, text, f) {
           '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', '-t', String(d), outp]);
         parts.push(outp); console.log(' ', lang, k, aud ? 'audio' : 'no audio');
       }
-      // 一整條音樂：進小鎮的一天（遊戲中的音樂）不動，錄 total + 2 秒
+      // 一整條音樂：停在主選單（白天的音樂盒 town，沒有鼓），錄 total + 2 秒。遊戲中的 play 有低音鼓，墊在整支影片下面太搶（Ian 2026-12-07）
       const total = plan.reduce((a, [k]) => a + SEC[k], 0);
-      const br = await rec(browser, lang, 'bed', true); await br.page.click('[data-mode=day]'); const bs = br.t() + 0.6; await wait((total + 2) * 1000);
+      const br = await rec(browser, lang, 'bed', true); const bs = br.t() + 0.6; await wait((total + 2) * 1000);
       const bed = (await done(br)).aud; if (!bed) console.error('  沒錄到音樂', lang);
       const list = path.join(tmp, `${lang}.txt`); fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
       const dir = path.join(root, 'store', 'preview', lang); fs.mkdirSync(dir, { recursive: true });
